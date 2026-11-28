@@ -15,5 +15,7 @@ export async function warmUpDeviceModel(): Promise<number> {
   } finally {
     s.destroy();
   }
+  const audioOpts = { expectedInputs: [{ type: 'audio' }], expectedOutputs: [{ type: 'text', languages: ['en'] }] };
+  if ((await lm.availability(audioOpts)) === 'available') (await lm.create(audioOpts)).destroy();
   return Math.round(performance.now() - t0);
 }

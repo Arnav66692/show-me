@@ -7,8 +7,8 @@ const common = { bundle: true, minify: true, format: 'iife', target: 'chrome139'
 const webDefine = { __APPCHECK_DEBUG_TOKEN__: JSON.stringify(webToken) };
 
 mkdirSync('dist/extension', { recursive: true });
-await build({ ...common, entryPoints: { sidepanel: 'src/extension/sidepanel.ts', content: 'src/extension/content.ts', background: 'src/extension/background.ts' }, outdir: 'dist/extension' });
-for (const f of ['manifest.json', 'sidepanel.html', 'panel.css']) cpSync(`src/extension/${f}`, `dist/extension/${f}`);
+await build({ ...common, entryPoints: { sidepanel: 'src/extension/sidepanel.ts', content: 'src/extension/content.ts', background: 'src/extension/background.ts', mic: 'src/extension/mic.ts' }, outdir: 'dist/extension' });
+for (const f of ['manifest.json', 'sidepanel.html', 'panel.css', 'mic.html']) cpSync(`src/extension/${f}`, `dist/extension/${f}`);
 cpSync('src/extension/icons', 'dist/extension/icons', { recursive: true });
 
 mkdir('dist/site');

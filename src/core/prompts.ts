@@ -38,3 +38,16 @@ export function parsePlan(text: string): string[] {
     .filter((l) => l.length >= 2)
     .slice(0, 8);
 }
+
+export const ANSWER_SCHEMA = {
+  type: 'object',
+  properties: { answer: { type: 'string' } },
+  required: ['answer'],
+} as const;
+
+export function answerPrompt(question: string, page: PageSnapshot): string {
+  return `A person who is not good with websites asks: ${question}
+They are on a page titled "${page.title}".
+${page.heading ? `Main heading: ${page.heading}\n` : ''}Page text: ${page.text ?? ''}
+Answer in one or two short plain sentences, as if talking to them out loud. Use the page text when it helps. No jargon.`;
+}

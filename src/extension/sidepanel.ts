@@ -1,4 +1,6 @@
-import { guideModels, planTask, deviceModelStatus, NotConfiguredError } from '../core/ai';
+import { guideModels, planTask, deviceModelStatus, NotConfiguredError, answerQuestion, transcribeInCloud } from '../core/ai';
+import { isQuestion, Recorder, transcribe } from '../core/voice';
+import { answerPrompt } from '../core/prompts';
 import { GuideError } from '../core/guide';
 import { explain, GuideSession, type PageAdapter } from '../core/session';
 import { LogView } from '../core/logview';
@@ -98,18 +100,66 @@ async function stop() {
   setStatus('Stopped.');
 }
 
-$('goal-form').addEventListener('submit', (e) => {
-  e.preventDefault();
-  const goal = goalEl.value.trim();
+async function answer(question: string) {
+  const tabId = await activeTabId();
+  const page = tabAdapter(tabId);
+  await toContent(tabId, { type: 'voice', state: 'processing' });
+  setStatus('Thinking on your laptop...');
+  const reply = await answerQuestion(answerPrompt(question, await page.snapshot()));
+  await toContent(tabId, { type: 'voice', state: 'idle' });
+  await toContent(tabId, { type: 'say', text: reply.text, source: reply.source });
+  setStatus(reply.source === 'on_device' ? 'Answered on this laptop.' : 'Answered in the cloud.');
+}
+
+function go(goal: string) {
   if (!goal) {
     setStatus('Type what you want to do first.', true);
     return;
   }
-  start(goal).catch((err) => {
+  const run = isQuestion(goal) ? answer(goal) : start(goal);
+  run.catch((err) => {
     setStatus(explain(err), true);
     startBtn.disabled = false;
   });
+}
+
+$('goal-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  go(goalEl.value.trim());
 });
+
+const recorder = new Recorder();
+let recording = false;
+
+async function pttDown() {
+  if (recording) return;
+  try {
+    await recorder.start();
+    recording = true;
+    setStatus('Listening...');
+  } catch {
+    setStatus('Allow the microphone once in the tab that just opened, then hold Control and Option again.', true);
+    await chrome.tabs.create({ url: chrome.runtime.getURL('mic.html') });
+  }
+}
+
+async function pttUp(tabId: number) {
+  if (!recording) {
+    await toContent(tabId, { type: 'voice', state: 'idle' }).catch(() => undefined);
+    return;
+  }
+  recording = false;
+  setStatus('Listening on your laptop...');
+  try {
+    const heard = await transcribe(await recorder.stop(), transcribeInCloud);
+    goalEl.value = heard.text;
+    await toContent(tabId, { type: 'voice', state: 'idle' });
+    go(heard.text);
+  } catch (err) {
+    await toContent(tabId, { type: 'voice', state: 'idle' }).catch(() => undefined);
+    setStatus(explain(err), true);
+  }
+}
 stopBtn.addEventListener('click', () => void stop());
 familyBtn.addEventListener('click', async () => {
   const s = session;
@@ -129,6 +179,11 @@ familyBtn.addEventListener('click', async () => {
 });
 
 chrome.runtime.onMessage.addListener((msg: FromContent, sender) => {
+  if (msg.type === 'ptt' && sender.tab?.id !== undefined) {
+    if (msg.down) void pttDown();
+    else void pttUp(sender.tab.id);
+    return;
+  }
   if (!session || sender.tab?.id !== sessionTab) return;
   if (msg.type === 'target-clicked' || msg.type === 'done') session.advance(1200);
   if (msg.type === 'reject') session.reject();

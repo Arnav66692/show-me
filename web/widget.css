@@ -45,3 +45,10 @@
 #show-me .relay-wait { margin: 0; font-size: 13px; color: var(--muted); }
 #show-me .relay-copy { padding: 7px 12px; font-size: 14px; }
 #show-me .meta-item.family { color: var(--green); }
+#show-me .sm-talk { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 14px; font-size: 17px; font-weight: 700; background: #141821; color: #fff; border-radius: 14px; touch-action: none; user-select: none; }
+#show-me .sm-talk:hover { background: #262b36; }
+#show-me .sm-talk.on { background: var(--blue); }
+#show-me .sm-dot { width: 10px; height: 10px; border-radius: 50%; background: #ff4d4d; box-shadow: 0 0 0 0 rgba(255,77,77,.5); }
+#show-me .sm-talk.on .sm-dot { background: #fff; animation: sm-pulse 1s ease-out infinite; }
+@keyframes sm-pulse { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,.6); } 100% { box-shadow: 0 0 0 10px rgba(255,255,255,0); } } /* design-lint-allow: glow */
+#show-me .sm-hint { margin: -4px 0 0; font-size: 12.5px; color: var(--muted); text-align: center; }

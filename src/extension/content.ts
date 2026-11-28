@@ -1,4 +1,5 @@
 import { InPageGuide } from '../core/in-page';
+import { bindPushToTalk, speak, stopSpeaking } from '../core/voice';
 import type { FromContent, ToContent } from './messages';
 
 declare global {
@@ -16,19 +17,43 @@ if (!window.__showMeLoaded) {
     { regular: chrome.runtime.getURL('fonts/hyperlegible-400.woff2'), bold: chrome.runtime.getURL('fonts/hyperlegible-700.woff2') },
   );
 
+  bindPushToTalk(window, {
+    onStart: () => {
+      stopSpeaking();
+      guide.setVoice('listening');
+      void send({ type: 'ptt', down: true });
+    },
+    onStop: () => {
+      guide.setVoice('processing');
+      void send({ type: 'ptt', down: false });
+    },
+  });
+
   chrome.runtime.onMessage.addListener((msg: ToContent, _sender, reply) => {
+    if (msg.type === 'voice') {
+      guide.setVoice(msg.state);
+      reply({ ok: true });
+      return false;
+    }
+    if (msg.type === 'say') {
+      speak(msg.text);
+      void guide.sayHere(msg.text, msg.source);
+      reply({ ok: true });
+      return false;
+    }
     if (msg.type === 'extract') {
       reply({ ok: true, snapshot: guide.snapshot() });
       return false;
     }
     if (msg.type === 'point') {
+      speak(msg.say);
       guide
         .point(msg.id, msg.say, msg.source, msg.rerouted)
         .then(() => reply({ ok: true }))
         .catch((err: unknown) => reply({ ok: false, error: err instanceof Error ? err.message : String(err) }));
       return true;
     }
-    guide.clear();
+    guide.clear(true);
     reply({ ok: true });
     return false;
   });

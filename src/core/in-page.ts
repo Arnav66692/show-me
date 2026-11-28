@@ -1,5 +1,5 @@
 import { extractElements } from './elements';
-import { installFont, Pointer } from './pointer';
+import { installFont, Pointer, type VoiceState } from './pointer';
 import type { PageSnapshot, Source } from './types';
 
 const TYPING = 'input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]),textarea,select';
@@ -43,8 +43,24 @@ export class InPageGuide {
     await this.ensurePointer().show({ target, say, source, rerouted, needsTyping: target.matches(TYPING) });
   }
 
-  clear(): void {
+  showBuddy(): void {
+    this.ensurePointer();
+  }
+
+  setVoice(state: VoiceState): void {
+    this.ensurePointer().setVoice(state);
+  }
+
+  async sayHere(text: string, source: Source): Promise<void> {
+    await this.ensurePointer().sayHere(text, source);
+  }
+
+  clear(destroy = false): void {
     this.armed = null;
+    if (!destroy) {
+      this.pointer?.hide();
+      return;
+    }
     this.pointer?.destroy();
     this.pointer = null;
   }

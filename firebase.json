@@ -1,14 +1,36 @@
 {
   "hosting": {
     "public": "dist/site",
-    "ignore": ["pilot.html", "pilot.js", "relay-check.html", "relay-check.js", "snapshots.json", "**/.*"],
+    "ignore": [
+      "pilot.html",
+      "pilot.js",
+      "relay-check.html",
+      "relay-check.js",
+      "snapshots.json",
+      "**/.*",
+      "test-*.wav"
+    ],
     "headers": [
-      { "source": "**", "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "no-referrer" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
-      ] }
+      {
+        "source": "**",
+        "headers": [
+          {
+            "key": "X-Content-Type-Options",
+            "value": "nosniff"
+          },
+          {
+            "key": "Referrer-Policy",
+            "value": "no-referrer"
+          },
+          {
+            "key": "Permissions-Policy",
+            "value": "camera=(), microphone=(), geolocation=()"
+          }
+        ]
+      }
     ]
   },
-  "firestore": { "rules": "firestore.rules" }
+  "firestore": {
+    "rules": "firestore.rules"
+  }
 }
