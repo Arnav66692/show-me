@@ -121,26 +121,23 @@ q<HTMLFormElement>('.sm-box').addEventListener('submit', (e) => {
 });
 
 const recorder = new Recorder();
-let listening = false;
 
 async function startListening() {
-  if (listening) return;
-  listening = true;
+  if (recorder.active) return;
   stopSpeaking();
   inPage.setVoice('listening');
   setStatus('Listening...');
   try {
     await recorder.start();
   } catch {
-    listening = false;
+    await recorder.stop().catch(() => undefined);
     inPage.setVoice('idle');
     setStatus('Allow the microphone to talk to Show Me.', true);
   }
 }
 
 async function stopListening() {
-  if (!listening) return;
-  listening = false;
+  if (!recorder.active) return;
   inPage.setVoice('processing');
   setStatus('Listening on your laptop...');
   try {
@@ -167,7 +164,7 @@ talk.addEventListener('pointerup', () => {
   talk.classList.remove('on');
   void stopListening();
 });
-(window as unknown as { __smVoice: unknown }).__smVoice = { transcribe, startGoal };
+(window as unknown as { __smVoice: unknown }).__smVoice = { transcribe, startGoal, startListening, stopListening };
 
 familyBtn.addEventListener('click', async () => {
   const s = session;

@@ -129,26 +129,24 @@ $('goal-form').addEventListener('submit', (e) => {
 });
 
 const recorder = new Recorder();
-let recording = false;
 
 async function pttDown() {
-  if (recording) return;
+  if (recorder.active) return;
   try {
-    await recorder.start();
-    recording = true;
     setStatus('Listening...');
+    await recorder.start();
   } catch {
+    await recorder.stop().catch(() => undefined);
     setStatus('Allow the microphone once in the tab that just opened, then hold Control and Option again.', true);
     await chrome.tabs.create({ url: chrome.runtime.getURL('mic.html') });
   }
 }
 
 async function pttUp(tabId: number) {
-  if (!recording) {
+  if (!recorder.active) {
     await toContent(tabId, { type: 'voice', state: 'idle' }).catch(() => undefined);
     return;
   }
-  recording = false;
   setStatus('Listening on your laptop...');
   try {
     const heard = await transcribe(await recorder.stop(), transcribeInCloud);
@@ -204,9 +202,8 @@ async function talkStop() {
   if (tabId >= 0) {
     await toContent(tabId, { type: 'voice', state: 'processing' }).catch(() => undefined);
     await pttUp(tabId);
-  } else if (recording) {
-    recording = false;
-    await recorder.stop();
+  } else if (recorder.active) {
+    await recorder.stop().catch(() => undefined);
     setStatus('Open a website in this tab first.', true);
   }
 }

@@ -19,33 +19,100 @@ export interface Heard {
   source: Source;
 }
 
+export const MIN_RECORD_MS = 500;
+export const MIN_BYTES = 2000;
+export const SILENCE_PEAK = 0.02;
+
+export type RecordingProblem = 'too_short' | 'silent' | null;
+
+export function checkRecording(bytes: number, ms: number, peak: number): RecordingProblem {
+  if (ms < MIN_RECORD_MS) return 'too_short';
+  if (peak < SILENCE_PEAK) return 'silent';
+  if (bytes < MIN_BYTES) return 'too_short';
+  return null;
+}
+
+export const PROBLEM_TEXT: Record<Exclude<RecordingProblem, null>, string> = {
+  too_short: 'I did not catch that. Keep holding the button the whole time you talk.',
+  silent: 'I could not hear anything. Check that the right microphone is on, then try again.',
+};
+
+export class RecordingError extends Error {}
+
 export class Recorder {
   private stream: MediaStream | null = null;
   private recorder: MediaRecorder | null = null;
   private chunks: Blob[] = [];
+  private starting: Promise<void> | null = null;
+  private startedAt = 0;
+  private peak = 0;
+  private meter: { ctx: AudioContext; timer: ReturnType<typeof setInterval> } | null = null;
 
-  async start(): Promise<void> {
+  start(): Promise<void> {
+    if (this.starting) return this.starting;
+    this.starting = this.open();
+    return this.starting;
+  }
+
+  private async open(): Promise<void> {
     this.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
     this.chunks = [];
+    this.peak = 0;
     this.recorder = new MediaRecorder(this.stream, { mimeType: 'audio/webm' });
     this.recorder.ondataavailable = (e) => {
       if (e.data.size) this.chunks.push(e.data);
     };
-    this.recorder.start();
+    this.recorder.start(250);
+    this.startedAt = performance.now();
+    this.watchLevel(this.stream);
   }
 
-  stop(): Promise<Blob> {
+  private watchLevel(stream: MediaStream) {
+    try {
+      const ctx = new AudioContext();
+      const analyser = ctx.createAnalyser();
+      analyser.fftSize = 1024;
+      ctx.createMediaStreamSource(stream).connect(analyser);
+      const data = new Float32Array(analyser.fftSize);
+      const timer = setInterval(() => {
+        analyser.getFloatTimeDomainData(data);
+        for (const v of data) this.peak = Math.max(this.peak, Math.abs(v));
+      }, 60);
+      this.meter = { ctx, timer };
+    } catch {
+      this.peak = 1;
+    }
+  }
+
+  async stop(): Promise<Blob> {
+    const starting = this.starting;
+    if (!starting) throw new RecordingError(PROBLEM_TEXT.too_short);
+    await starting;
+    const held = performance.now() - this.startedAt;
+    if (held < MIN_RECORD_MS) await new Promise((r) => setTimeout(r, MIN_RECORD_MS - held));
     const rec = this.recorder;
-    if (!rec) return Promise.resolve(new Blob());
-    return new Promise((resolve) => {
-      rec.onstop = () => {
-        this.stream?.getTracks().forEach((t) => t.stop());
-        this.stream = null;
-        this.recorder = null;
-        resolve(new Blob(this.chunks, { type: 'audio/webm' }));
-      };
+    const blob = await new Promise<Blob>((resolve) => {
+      if (!rec) return resolve(new Blob());
+      rec.onstop = () => resolve(new Blob(this.chunks, { type: 'audio/webm' }));
       rec.stop();
     });
+    const ms = performance.now() - this.startedAt;
+    if (this.meter) {
+      clearInterval(this.meter.timer);
+      void this.meter.ctx.close();
+      this.meter = null;
+    }
+    this.stream?.getTracks().forEach((t) => t.stop());
+    this.stream = null;
+    this.recorder = null;
+    this.starting = null;
+    const problem = checkRecording(blob.size, held < MIN_RECORD_MS ? held : ms, this.peak);
+    if (problem) throw new RecordingError(PROBLEM_TEXT[problem]);
+    return blob;
+  }
+
+  get active(): boolean {
+    return this.starting !== null;
   }
 }
 
@@ -61,6 +128,8 @@ export async function transcribe(audio: Blob, cloud?: CloudTranscriber): Promise
       const raw = await s.prompt([{ role: 'user', content: [{ type: 'text', value: TRANSCRIBE }, { type: 'audio', value: audio }] }]);
       const text = cleanTranscript(raw);
       if (text) return { text, source: 'on_device' };
+    } catch (err) {
+      if (!cloud) throw err;
     } finally {
       s.destroy();
     }

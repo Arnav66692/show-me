@@ -13,3 +13,19 @@ describe('voice helpers', () => {
     expect(isQuestion('show me where to pay')).toBe(false);
   });
 });
+
+import { checkRecording } from '../src/core/voice';
+
+describe('recording check', () => {
+  it('rejects a near-empty or very short recording before it reaches the model', () => {
+    expect(checkRecording(110, 2000, 0.5)).toBe('too_short');
+    expect(checkRecording(900, 1200, 0.001)).toBe('silent');
+    expect(checkRecording(40000, 120, 0.5)).toBe('too_short');
+  });
+  it('flags a silent microphone', () => {
+    expect(checkRecording(40000, 2000, 0.001)).toBe('silent');
+  });
+  it('passes a normal spoken recording', () => {
+    expect(checkRecording(37004, 2280, 0.4)).toBeNull();
+  });
+});

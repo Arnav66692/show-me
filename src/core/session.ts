@@ -1,5 +1,6 @@
 import { cloudCheck, GuideError, nextStep, type GuideModels, type GuideRequest } from './guide';
 import type { EscalationReason, PageSnapshot, Source, Step } from './types';
+import { RecordingError } from './voice';
 
 export interface PageAdapter {
   snapshot: () => Promise<PageSnapshot>;
@@ -29,7 +30,7 @@ export const REASON_TEXT: Record<EscalationReason, string> = {
 };
 
 export function explain(err: unknown): string {
-  if (err instanceof GuideError) return err.message;
+  if (err instanceof GuideError || err instanceof RecordingError) return err.message;
   const msg = err instanceof Error ? err.message : String(err);
   return /firebase is not set up/i.test(msg) ? msg : `Something went wrong: ${msg}`;
 }
