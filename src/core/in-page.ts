@@ -55,6 +55,11 @@ export class InPageGuide {
     await this.ensurePointer().sayHere(text, source);
   }
 
+  dispose(): void {
+    this.doc.removeEventListener('click', this.onClick, true);
+    this.clear(true);
+  }
+
   clear(destroy = false): void {
     this.armed = null;
     if (!destroy) {
