@@ -1,0 +1,61 @@
+import { extractElements } from './elements';
+import { Pointer } from './pointer';
+import type { PageSnapshot, Source } from './types';
+
+const TYPING = 'input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]),textarea,select';
+
+export interface InPageEvents {
+  onAdvance: () => void;
+  onReject: () => void;
+}
+
+export class InPageGuide {
+  private nodes = new Map<number, Element>();
+  private pointer: Pointer | null = null;
+  private armed: Element | null = null;
+
+  constructor(private readonly doc: Document, private readonly events: InPageEvents, private readonly skip?: (el: Element) => boolean) {
+    doc.addEventListener('click', this.onClick, true);
+  }
+
+  snapshot(): PageSnapshot {
+    const result = extractElements(this.doc, (el) => Pointer.isOwn(el) || !!this.skip?.(el));
+    this.nodes = result.nodes;
+    return result.snapshot;
+  }
+
+  async point(id: number, say: string, source: Source): Promise<void> {
+    const target = this.nodes.get(id);
+    if (!target || !target.isConnected) throw new Error('That button is no longer on the page.');
+    this.armed = target;
+    await this.ensurePointer().show({ target, say, source, needsTyping: target.matches(TYPING) });
+  }
+
+  clear(): void {
+    this.armed = null;
+    this.pointer?.destroy();
+    this.pointer = null;
+  }
+
+  private ensurePointer(): Pointer {
+    this.pointer ??= new Pointer(this.doc, {
+      onReject: () => this.events.onReject(),
+      onDone: () => {
+        this.armed = null;
+        this.pointer?.hide();
+        this.events.onAdvance();
+      },
+    });
+    return this.pointer;
+  }
+
+  private onClick = (e: MouseEvent) => {
+    const armed = this.armed;
+    if (!armed || !(e.target instanceof Element)) return;
+    if (armed !== e.target && !armed.contains(e.target) && !(armed instanceof HTMLInputElement && armed.labels && [...armed.labels].some((l) => l.contains(e.target as Node)))) return;
+    if (armed.matches(TYPING)) return;
+    this.armed = null;
+    this.pointer?.hide();
+    this.events.onAdvance();
+  };
+}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Show Me</title>
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Show Me</h1>
+    <p class="sub">Say what you want to do. An arrow shows you each step.</p>
+  </header>
+  <form id="goal-form">
+    <label for="goal">What do you want to do on this site?</label>
+    <textarea id="goal" rows="2" placeholder="Renew my car registration"></textarea>
+    <div class="actions">
+      <button type="submit" id="start" class="primary">Show me</button>
+      <button type="button" id="stop" hidden>Stop</button>
+    </div>
+  </form>
+  <p id="status" role="status" aria-live="polite"></p>
+  <section id="plan-wrap" hidden>
+    <h2>The steps <span class="tag cloud">Planned in the cloud</span></h2>
+    <ol id="plan"></ol>
+  </section>
+  <section id="log-wrap" hidden>
+    <h2>What I showed you</h2>
+    <ol id="log"></ol>
+  </section>
+  <footer id="counter">
+    <div><strong id="n-device">0</strong><span>picked on this laptop</span></div>
+    <div><strong id="n-cloud">0</strong><span>fixed by the cloud</span></div>
+    <div><strong>0</strong><span>screenshots uploaded</span></div>
+  </footer>
+  <p id="device" class="device"></p>
+</main>
+<script src="sidepanel.js"></script>
+</body>
+</html>

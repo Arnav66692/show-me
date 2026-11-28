@@ -1,0 +1,23 @@
+#show-me { position: fixed; right: 18px; bottom: 18px; width: 340px; max-height: calc(100vh - 36px); overflow: auto; z-index: 2147483000; font: 15px/1.45 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; color: #141821; }
+#show-me .sm-box { background: #fbf8f1; border-radius: 18px; padding: 16px; box-shadow: 0 20px 50px rgba(10,20,60,.25), 0 0 0 1px rgba(10,20,60,.06); display: grid; gap: 8px; }
+#show-me .sm-head strong { font-size: 20px; letter-spacing: -0.01em; display: block; }
+#show-me .sm-head span { color: #5d6472; font-size: 13px; }
+#show-me label { font-weight: 600; font-size: 14px; margin: 0; }
+#show-me textarea { font: inherit; font-size: 16px; padding: 8px 10px; border-radius: 10px; border: 1px solid #e6e2d8; resize: vertical; width: 100%; }
+#show-me .sm-actions { display: flex; gap: 8px; }
+#show-me button { font: inherit; border: 0; border-radius: 10px; padding: 8px 14px; cursor: pointer; background: #ece8de; color: #141821; }
+#show-me .sm-primary { background: #1f5eff; color: white; font-weight: 600; }
+#show-me .sm-status { margin: 0; color: #5d6472; font-size: 13px; min-height: 1.2em; }
+#show-me .sm-status.error { color: #a1261b; }
+#show-me .sm-log { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; max-height: 220px; overflow: auto; }
+#show-me .sm-log li { background: white; border: 1px solid #e6e2d8; border-radius: 10px; padding: 7px 9px; font-size: 14px; }
+#show-me .sm-log li.replaced { opacity: .55; text-decoration: line-through; }
+#show-me .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; font-size: 11px; color: #5d6472; }
+#show-me .tag { padding: 1px 7px; border-radius: 99px; background: #e8f5ec; color: #17603a; }
+#show-me .tag.cloud { background: #eaf0ff; color: #1f45b8; }
+#show-me .tag.check { background: #f1ede2; color: #5d6472; }
+#show-me .sm-count { display: grid; grid-template-columns: repeat(3,1fr); gap: 6px; border-top: 1px solid #e6e2d8; padding-top: 8px; }
+#show-me .sm-count div { display: grid; }
+#show-me .sm-count strong { font-size: 20px; font-variant-numeric: tabular-nums; }
+#show-me .sm-count span { font-size: 11px; color: #5d6472; }
+#show-me .sm-log li.finished { background: #e8f5ec; border-color: #bfe0ca; color: #17603a; font-weight: 600; }

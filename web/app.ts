@@ -1,0 +1,98 @@
+import { routes, notFound } from './routes';
+import { InPageGuide } from '../src/core/in-page';
+import { GuideSession, explain } from '../src/core/session';
+import { LogView } from '../src/core/logview';
+import { isConfigured } from '../src/config';
+import { deviceOnlyModels } from '../src/core/device-only';
+import type { GuideModels } from '../src/core/guide';
+import { warmUpDeviceModel } from '../src/core/warmup';
+
+const site = document.getElementById('site') as HTMLElement;
+const widget = document.getElementById('show-me') as HTMLElement;
+
+function render() {
+  const path = location.hash.replace(/^#/, '') || '/';
+  const view = routes[path] ?? notFound(path);
+  document.title = view.title;
+  site.innerHTML = view.html;
+  for (const form of site.querySelectorAll<HTMLFormElement>('form[data-next]')) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const texts = [...form.querySelectorAll<HTMLInputElement>('input[type=text]')];
+      const radios = [...form.querySelectorAll<HTMLInputElement>('input[type=radio]')];
+      const ok = texts.every((i) => i.value.trim()) && (radios.length === 0 || radios.some((r) => r.checked));
+      const err = form.querySelector<HTMLElement>('.error');
+      if (!ok) {
+        if (err) err.hidden = false;
+        return;
+      }
+      location.hash = form.dataset.next ?? '#/';
+    });
+  }
+  window.scrollTo(0, 0);
+}
+
+widget.innerHTML = `
+<form class="sm-box">
+  <div class="sm-head"><strong>Show Me</strong><span>Say what you want to do. An arrow shows you each step.</span></div>
+  <label for="sm-goal">What do you want to do on this site?</label>
+  <textarea id="sm-goal" rows="2">Renew my car registration</textarea>
+  <div class="sm-actions"><button class="sm-primary" type="submit">Show me</button><button type="button" class="sm-stop" hidden>Stop</button></div>
+  <p class="sm-status" role="status" aria-live="polite"></p>
+  <ol class="sm-log"></ol>
+  <div class="sm-count"><div><strong class="sm-n-device">0</strong><span>picked on this laptop</span></div><div><strong class="sm-n-cloud">0</strong><span>fixed by the cloud</span></div><div><strong>0</strong><span>screenshots uploaded</span></div></div>
+</form>`;
+
+const q = <T extends HTMLElement>(sel: string) => widget.querySelector(sel) as T;
+const statusEl = q<HTMLElement>('.sm-status');
+const stopBtn = q<HTMLButtonElement>('.sm-stop');
+const setStatus = (text: string, isError = false) => {
+  statusEl.textContent = text;
+  statusEl.classList.toggle('error', isError);
+};
+const logView = new LogView(q<HTMLOListElement>('.sm-log'), { device: q('.sm-n-device'), cloud: q('.sm-n-cloud') }, () => undefined);
+
+let session: GuideSession | null = null;
+const inPage = new InPageGuide(
+  document,
+  { onAdvance: () => session?.advance(900), onReject: () => session?.reject() },
+  (el) => widget.contains(el) || !!el.closest('.practice-bar'),
+);
+
+async function models(): Promise<{ models: GuideModels; cloud: boolean }> {
+  if (!isConfigured()) return { models: deviceOnlyModels, cloud: false };
+  const ai = await import('../src/core/ai');
+  return { models: ai.guideModels, cloud: true };
+}
+
+q<HTMLFormElement>('.sm-box').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const goal = q<HTMLTextAreaElement>('#sm-goal').value.trim();
+  if (!goal) return setStatus('Type what you want to do first.', true);
+  await session?.stop();
+  logView.reset();
+  try {
+    const m = await models();
+    if (!m.cloud) setStatus('Running on this laptop only. The cloud check turns on once Firebase is set up.');
+    session = new GuideSession(goal, { snapshot: async () => inPage.snapshot(), point: (id, say, src) => inPage.point(id, say, src), clear: async () => inPage.clear() }, m.models, { status: setStatus, log: (ev) => logView.handle(ev) }, m.cloud);
+    stopBtn.hidden = false;
+    await session.guide();
+  } catch (err) {
+    setStatus(explain(err), true);
+  }
+});
+
+stopBtn.addEventListener('click', async () => {
+  await session?.stop();
+  session = null;
+  stopBtn.hidden = true;
+  setStatus('Stopped.');
+});
+
+window.addEventListener('hashchange', () => {
+  render();
+void warmUpDeviceModel().catch(() => undefined);
+  session?.advance(500);
+});
+render();
+void warmUpDeviceModel().catch(() => undefined);

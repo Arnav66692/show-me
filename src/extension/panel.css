@@ -1,0 +1,29 @@
+:root { --ink: #141821; --muted: #5d6472; --line: #e6e2d8; --paper: #fbf8f1; --blue: #1f5eff; --green: #17603a; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.45 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { padding: 20px 18px 28px; display: grid; gap: 16px; }
+h1 { font-size: 26px; letter-spacing: -0.02em; margin: 0; }
+h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 8px; display: flex; gap: 8px; align-items: center; }
+.sub { margin: 4px 0 0; color: var(--muted); }
+label { font-weight: 600; display: block; margin-bottom: 6px; }
+textarea { width: 100%; font: inherit; font-size: 17px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: white; resize: vertical; }
+textarea:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+.actions { display: flex; gap: 8px; margin-top: 10px; }
+button { font: inherit; border: 0; border-radius: 10px; padding: 9px 14px; cursor: pointer; background: #ece8de; color: var(--ink); }
+button.primary { background: var(--blue); color: white; font-weight: 600; }
+button:disabled { opacity: .55; cursor: default; }
+#status { margin: 0; min-height: 1.4em; color: var(--muted); }
+#status.error { color: #a1261b; }
+ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+#log li { padding: 8px 10px; background: white; border: 1px solid var(--line); border-radius: 10px; list-style-position: inside; margin-left: -20px; }
+#log .meta { display: flex; gap: 6px; margin-top: 4px; font-size: 12px; color: var(--muted); }
+.tag { font-size: 11px; letter-spacing: .02em; text-transform: none; padding: 2px 7px; border-radius: 99px; background: #e8f5ec; color: var(--green); }
+.tag.cloud { background: #eaf0ff; color: #1f45b8; }
+footer { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; border-top: 1px solid var(--line); padding-top: 14px; }
+footer div { display: grid; }
+footer strong { font-size: 24px; font-variant-numeric: tabular-nums; }
+footer span { font-size: 12px; color: var(--muted); }
+.device { margin: 0; font-size: 12px; color: var(--muted); }
+.tag.check { background: #f1ede2; color: var(--muted); }
+#log li.replaced { opacity: .55; text-decoration: line-through; text-decoration-color: rgba(20,24,33,.35); }
+#log li.finished { background: #e8f5ec; border-color: #bfe0ca; color: var(--green); font-weight: 600; }
