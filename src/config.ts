@@ -7,7 +7,7 @@ export const firebaseConfig = {
   appId: '1:791003956404:web:b5f2f0e88b1e9a3228c3e1',
 };
 
-export const RECAPTCHA_ENTERPRISE_SITE_KEY = '';
+export const RECAPTCHA_ENTERPRISE_SITE_KEY = '6LemeTcuAAAAAO4MXcLFTfYuMHx8Guzr0zeiOrzj';
 
 export const MODELS = {
   guideCloud: 'gemini-3.5-flash-lite',
