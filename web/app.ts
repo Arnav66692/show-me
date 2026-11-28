@@ -9,6 +9,7 @@ import { warmUpDeviceModel } from '../src/core/warmup';
 import { openRelay, type RelayHandle } from '../src/core/relay-view';
 import { bindPushToTalk, isQuestion, Recorder, speak, stopSpeaking, transcribe } from '../src/core/voice';
 import { answerPrompt, pointTarget } from '../src/core/prompts';
+import { directSay, directTarget } from '../src/core/direct';
 
 const site = document.getElementById('site') as HTMLElement;
 const widget = document.getElementById('show-me') as HTMLElement;
@@ -98,6 +99,14 @@ async function answer(question: string) {
 
 async function startGoal(goal: string) {
   if (!goal) return setStatus('Type what you want to do first.', true);
+  const hit = directTarget(goal, inPage.snapshot().elements);
+  if (hit) {
+    await session?.stop();
+    const say = directSay(hit);
+    setStatus(`Showing you "${hit.label}".`);
+    speak(say);
+    return inPage.answerAt(hit.id, say, 'on_device', hit.label);
+  }
   if (isConfigured() && isQuestion(goal)) return answer(goal);
   await session?.stop();
   logView.reset();

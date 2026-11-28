@@ -83,6 +83,10 @@ try {
   await shot('2-question');
   log('question points at Make a Payment', /make a payment/i.test(q2.o?.spotOn ?? ''), q2);
 
+  const n1 = await ask('vehicle registration');
+  await shot('0-bare-name');
+  log('bare name points at the Vehicle Registration menu', /^vehicle registration/i.test(n1.o?.spotOn ?? ''), n1);
+
   const t1 = await ask('renew my car registration');
   await shot('3-task');
   const stepLabel = /'([^']+)'|"([^"]+)"/.exec(t1.log.at(-1) ?? '');

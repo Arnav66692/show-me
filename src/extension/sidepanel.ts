@@ -1,6 +1,7 @@
 import { guideModels, planTask, deviceModelStatus, NotConfiguredError, answerQuestion, transcribeInCloud } from '../core/ai';
 import { bindPushToTalk, isQuestion, Recorder, transcribe } from '../core/voice';
 import { answerPrompt, pointTarget } from '../core/prompts';
+import { directSay, directTarget } from '../core/direct';
 import { GuideError } from '../core/guide';
 import { explain, GuideSession, type PageAdapter } from '../core/session';
 import { LogView } from '../core/logview';
@@ -115,12 +116,24 @@ async function answer(question: string) {
   setStatus(reply.source === 'on_device' ? 'Answered on this laptop.' : 'Answered in the cloud.');
 }
 
+async function pointByName(goal: string): Promise<boolean> {
+  const tabId = await activeTabId();
+  const snap = await tabAdapter(tabId).snapshot();
+  const hit = directTarget(goal, snap.elements);
+  if (!hit) return false;
+  await session?.stop();
+  session = null;
+  await toContent(tabId, { type: 'answer', id: hit.id, text: directSay(hit), source: 'on_device', label: hit.label });
+  setStatus(`Showing you "${hit.label}".`);
+  return true;
+}
+
 function go(goal: string) {
   if (!goal) {
     setStatus('Type what you want to do first.', true);
     return;
   }
-  const run = isQuestion(goal) ? answer(goal) : start(goal);
+  const run = pointByName(goal).then((done) => (done ? undefined : isQuestion(goal) ? answer(goal) : start(goal)));
   run.catch((err) => {
     setStatus(explain(err), true);
     startBtn.disabled = false;
