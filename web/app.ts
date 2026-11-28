@@ -48,7 +48,7 @@ widget.innerHTML = `
   <div class="relay" hidden></div>
   <p class="sm-status" role="status" aria-live="polite"></p>
   <ol class="sm-log"></ol>
-  <div class="sm-count"><div><strong class="sm-n-device">0</strong><span>picked on this laptop</span></div><div><strong class="sm-n-cloud">0</strong><span>fixed by the cloud</span></div><div><strong>0</strong><span>screenshots uploaded</span></div></div>
+  <div class="sm-count"><div><strong class="sm-n-device">0</strong><span>picked on this laptop</span></div><div><strong class="sm-n-cloud">0</strong><span>picked in the cloud</span></div><div><strong>0</strong><span>screenshots uploaded</span></div></div>
 </form>`;
 
 const q = <T extends HTMLElement>(sel: string) => widget.querySelector(sel) as T;
