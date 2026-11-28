@@ -1,11 +1,11 @@
-import { chromium } from '/Users/arnavsingh/.claude/skills/gstack/node_modules/playwright/index.mjs';
+import { chromium } from 'playwright';
 import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { buildHash } from './lib.mjs';
 
 const EXT = resolve('dist/extension-test');
-const CHROME = process.env.CHROME ?? '/Users/arnavsingh/Desktop/Business/AI-ML-Business-Research/work/browser-runtime/chromium-1208/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing';
+const CHROME = process.env.CHROME || undefined;
 const { cases } = JSON.parse(readFileSync('e2e/cases.json', 'utf8'));
 const only = process.env.ONLY ? process.env.ONLY.split(',').map(Number) : null;
 const GAP_MS = Number(process.env.GAP_MS ?? 9000);

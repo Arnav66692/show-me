@@ -1,10 +1,10 @@
-import { chromium } from '/Users/arnavsingh/.claude/skills/gstack/node_modules/playwright/index.mjs';
+import { chromium } from 'playwright';
 import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
 const EXT = resolve('dist/extension-test');
-const CHROME = process.env.CHROME ?? "/Users/arnavsingh/Desktop/Business/AI-ML-Business-Research/work/browser-runtime/chromium-1208/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing";
+const CHROME = process.env.CHROME || undefined;
 const SITE = process.env.SITE ?? 'https://www.dmv.ca.gov/portal/';
 const MIC = resolve(process.env.MIC ?? 'e2e/fake-mic-question.wav');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
