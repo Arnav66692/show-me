@@ -51,6 +51,12 @@ export class InPageGuide {
     this.ensurePointer().setVoice(state);
   }
 
+  async answerAt(id: number | null, text: string, source: Source): Promise<void> {
+    const target = id === null ? undefined : this.nodes.get(id);
+    if (!target || !target.isConnected) return this.sayHere(text, source);
+    await this.ensurePointer().show({ target, say: text, source, needsTyping: false, answer: true });
+  }
+
   async sayHere(text: string, source: Source): Promise<void> {
     await this.ensurePointer().sayHere(text, source);
   }

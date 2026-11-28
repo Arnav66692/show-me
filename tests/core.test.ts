@@ -158,3 +158,31 @@ describe('finished check', () => {
     expect((await nextStep(models, { goal: 'renew', page: done })).finished).toBeUndefined();
   });
 });
+
+import { parseAnswerReply, pointTarget, answerPrompt } from '../src/core/prompts';
+
+describe('answers that point', () => {
+  const els: PageSnapshot['elements'] = [
+    { id: 1, role: 'link', label: 'Vehicle Registration' },
+    { id: 2, role: 'link', label: 'Make a Payment' },
+  ];
+  it('lists the page elements in the answer prompt', () => {
+    expect(answerPrompt('what is a payment', { ...page, elements: els })).toContain('2 link "Make a Payment"');
+  });
+  it('points at the element the answer names', () => {
+    const r = parseAnswerReply(JSON.stringify({ answer: 'A payment is money you owe. Use Make a Payment.', element_id: 2, label: 'Make a Payment' }));
+    expect(pointTarget(r, els)?.id).toBe(2);
+  });
+  it('matches the label even when the id is off by one', () => {
+    expect(pointTarget({ answer: 'x', elementId: 1, label: 'make a payment' }, els)?.id).toBe(2);
+  });
+  it('does not point for general knowledge', () => {
+    expect(pointTarget({ answer: 'x', elementId: 0, label: '' }, els)).toBeNull();
+  });
+  it('refuses an id whose label does not match', () => {
+    expect(pointTarget({ answer: 'x', elementId: 1, label: 'Pay online' }, els)).toBeNull();
+  });
+  it('falls back to raw text when the reply is not JSON', () => {
+    expect(parseAnswerReply('A payment is money.')).toEqual({ answer: 'A payment is money.', elementId: 0, label: '' });
+  });
+});

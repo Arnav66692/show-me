@@ -7,7 +7,8 @@ export type ToContent =
   | { type: 'clear' }
   | { type: 'buddy' }
   | { type: 'voice'; state: VoiceState }
-  | { type: 'say'; text: string; source: Source };
+  | { type: 'say'; text: string; source: Source }
+  | { type: 'answer'; id: number | null; text: string; source: Source };
 
 export type FromContent =
   | { type: 'target-clicked' }

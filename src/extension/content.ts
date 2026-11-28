@@ -42,6 +42,12 @@ function onMessage(msg: ToContent, _sender: chrome.runtime.MessageSender, reply:
     reply({ ok: true });
     return false;
   }
+  if (msg.type === 'answer') {
+    speak(msg.text);
+    void guide.answerAt(msg.id, msg.text, msg.source);
+    reply({ ok: true });
+    return false;
+  }
   if (msg.type === 'extract') {
     reply({ ok: true, snapshot: guide.snapshot() });
     return false;

@@ -8,7 +8,7 @@ import type { GuideModels } from '../src/core/guide';
 import { warmUpDeviceModel } from '../src/core/warmup';
 import { openRelay, type RelayHandle } from '../src/core/relay-view';
 import { bindPushToTalk, isQuestion, Recorder, speak, stopSpeaking, transcribe } from '../src/core/voice';
-import { answerPrompt } from '../src/core/prompts';
+import { answerPrompt, pointTarget } from '../src/core/prompts';
 
 const site = document.getElementById('site') as HTMLElement;
 const widget = document.getElementById('show-me') as HTMLElement;
@@ -83,11 +83,13 @@ async function answer(question: string) {
   inPage.setVoice('processing');
   setStatus('Thinking on your laptop...');
   try {
-    const reply = await ai.answerQuestion(answerPrompt(question, inPage.snapshot()));
+    const snap = inPage.snapshot();
+    const reply = await ai.answerQuestion(answerPrompt(question, snap));
+    const target = pointTarget(reply, snap.elements);
     inPage.setVoice('idle');
-    setStatus(reply.source === 'on_device' ? 'Answered on this laptop.' : 'Answered in the cloud.');
-    speak(reply.text);
-    await inPage.sayHere(reply.text, reply.source);
+    setStatus(target ? `Showing you "${target.label}".` : reply.source === 'on_device' ? 'Answered on this laptop.' : 'Answered in the cloud.');
+    speak(reply.answer);
+    await inPage.answerAt(target?.id ?? null, reply.answer, reply.source);
   } catch (err) {
     inPage.setVoice('idle');
     setStatus(explain(err), true);

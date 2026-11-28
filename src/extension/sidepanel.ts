@@ -1,6 +1,6 @@
 import { guideModels, planTask, deviceModelStatus, NotConfiguredError, answerQuestion, transcribeInCloud } from '../core/ai';
 import { bindPushToTalk, isQuestion, Recorder, transcribe } from '../core/voice';
-import { answerPrompt } from '../core/prompts';
+import { answerPrompt, pointTarget } from '../core/prompts';
 import { GuideError } from '../core/guide';
 import { explain, GuideSession, type PageAdapter } from '../core/session';
 import { LogView } from '../core/logview';
@@ -105,9 +105,11 @@ async function answer(question: string) {
   const page = tabAdapter(tabId);
   await toContent(tabId, { type: 'voice', state: 'processing' });
   setStatus('Thinking on your laptop...');
-  const reply = await answerQuestion(answerPrompt(question, await page.snapshot()));
+  const snap = await page.snapshot();
+  const reply = await answerQuestion(answerPrompt(question, snap));
+  const target = pointTarget(reply, snap.elements);
   await toContent(tabId, { type: 'voice', state: 'idle' });
-  await toContent(tabId, { type: 'say', text: reply.text, source: reply.source });
+  await toContent(tabId, { type: 'answer', id: target?.id ?? null, text: reply.answer, source: reply.source });
   setStatus(reply.source === 'on_device' ? 'Answered on this laptop.' : 'Answered in the cloud.');
 }
 

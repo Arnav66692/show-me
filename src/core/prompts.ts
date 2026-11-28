@@ -41,13 +41,56 @@ export function parsePlan(text: string): string[] {
 
 export const ANSWER_SCHEMA = {
   type: 'object',
-  properties: { answer: { type: 'string' } },
-  required: ['answer'],
+  properties: {
+    answer: { type: 'string' },
+    element_id: { type: 'integer' },
+    label: { type: 'string' },
+  },
+  required: ['answer', 'element_id', 'label'],
 } as const;
 
 export function answerPrompt(question: string, page: PageSnapshot): string {
   return `A person who is not good with websites asks: ${question}
 They are on a page titled "${page.title}".
 ${page.heading ? `Main heading: ${page.heading}\n` : ''}Page text: ${page.text ?? ''}
-Answer in one or two short plain sentences, as if talking to them out loud. Use the page text when it helps. No jargon.`;
+Clickable elements on this page:
+${formatElements(page.elements)}
+Answer in one or two short warm sentences, written to be spoken out loud. If it is about this page, use the page text. If it is general knowledge, answer it directly from what you know. Do not praise the question. No jargon, no lists.
+Then point. If one element on this page is where they would go to do or see what they asked about, give its number and its exact label copied from the list, and mention it in your answer. Lean toward pointing. Only if nothing on the page relates to the question, give element_id 0 and an empty label.`;
+}
+
+export interface ParsedAnswer {
+  answer: string;
+  elementId: number;
+  label: string;
+}
+
+export function parseAnswerReply(raw: string): ParsedAnswer {
+  try {
+    const v = JSON.parse(raw) as { answer?: unknown; element_id?: unknown; label?: unknown };
+    const answer = typeof v.answer === 'string' ? v.answer.trim() : '';
+    if (answer) {
+      return {
+        answer,
+        elementId: typeof v.element_id === 'number' ? v.element_id : 0,
+        label: typeof v.label === 'string' ? v.label : '',
+      };
+    }
+  } catch {
+    /* not JSON, use the raw text */
+  }
+  return { answer: raw.trim(), elementId: 0, label: '' };
+}
+
+export function pointTarget(reply: ParsedAnswer, elements: PageElement[]): PageElement | null {
+  const norm = (s: string) => s.toLowerCase().replace(/\s+/g, ' ').trim();
+  if (reply.label) {
+    const byLabel = elements.find((e) => norm(e.label) === norm(reply.label));
+    if (byLabel) return byLabel;
+  }
+  if (reply.elementId > 0 && reply.label) {
+    const byId = elements.find((e) => e.id === reply.elementId);
+    if (byId && norm(byId.label).includes(norm(reply.label).slice(0, 12))) return byId;
+  }
+  return null;
 }

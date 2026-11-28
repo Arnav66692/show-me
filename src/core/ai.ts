@@ -1,7 +1,7 @@
 import { getAI, getGenerativeModel, GoogleAIBackend, InferenceMode, type GenerativeModel } from 'firebase/ai';
 import { MODELS } from '../config';
 import { firebaseApp } from './firebase';
-import { ANSWER_SCHEMA, GUIDE_SCHEMA, parsePlan, planPrompt } from './prompts';
+import { ANSWER_SCHEMA, GUIDE_SCHEMA, parseAnswerReply, parsePlan, planPrompt, type ParsedAnswer } from './prompts';
 import { FINISHED_SCHEMA } from './finished';
 import type { GuideModels, ModelReply } from './guide';
 import type { Source } from './types';
@@ -10,6 +10,7 @@ export { NotConfiguredError } from './firebase';
 
 interface Models {
   answer: GenerativeModel;
+  cloudAnswer: GenerativeModel;
   guide: GenerativeModel;
   finished: GenerativeModel;
   cloudGuide: GenerativeModel;
@@ -59,6 +60,10 @@ function build(): Models {
     },
     inCloudParams: { model: MODELS.guideCloud, generationConfig: { responseMimeType: 'application/json', responseJsonSchema: ANSWER_SCHEMA } },
   });
+  const cloudAnswer = getGenerativeModel(ai, {
+    mode: InferenceMode.ONLY_IN_CLOUD,
+    inCloudParams: { model: MODELS.guideCloud, generationConfig: { responseMimeType: 'application/json', responseJsonSchema: ANSWER_SCHEMA } },
+  });
   const cloudGuide = getGenerativeModel(ai, {
     mode: InferenceMode.ONLY_IN_CLOUD,
     inCloudParams: { model: MODELS.guideCloud, generationConfig: json },
@@ -67,7 +72,7 @@ function build(): Models {
     mode: InferenceMode.ONLY_IN_CLOUD,
     inCloudParams: { model: MODELS.planner, tools: [{ googleSearch: {} }] },
   });
-  return { answer, guide, finished, cloudGuide, planner };
+  return { answer, cloudAnswer, guide, finished, cloudGuide, planner };
 }
 
 function get(): Models {
@@ -112,13 +117,14 @@ export async function transcribeInCloud(audio: Blob): Promise<string> {
   return result.response.text();
 }
 
-export async function answerQuestion(prompt: string): Promise<{ text: string; source: Source }> {
+export async function answerQuestion(prompt: string): Promise<ParsedAnswer & { source: Source }> {
   const reply = await run(get().answer, prompt);
+  const local = { ...parseAnswerReply(reply.text), source: reply.source };
+  if (local.elementId > 0 || reply.source === 'in_cloud') return local;
   try {
-    const v = JSON.parse(reply.text) as { answer?: unknown };
-    if (typeof v.answer === 'string' && v.answer.trim()) return { text: v.answer.trim(), source: reply.source };
+    const cloud = await run(get().cloudAnswer, prompt);
+    return { ...parseAnswerReply(cloud.text), source: cloud.source };
   } catch {
-    /* fall through to the raw text */
+    return local;
   }
-  return { text: reply.text.trim(), source: reply.source };
 }

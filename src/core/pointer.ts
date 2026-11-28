@@ -83,6 +83,7 @@ export interface ShowArgs {
   source: Source;
   needsTyping: boolean;
   rerouted?: boolean;
+  answer?: boolean;
 }
 
 export function installFont(doc: Document, regularUrl: string, boldUrl: string): void {
@@ -146,7 +147,7 @@ export class Pointer {
     this.buddy.dataset.voice = state;
   }
 
-  async show({ target, say, source, needsTyping, rerouted }: ShowArgs): Promise<void> {
+  async show({ target, say, source, needsTyping, rerouted, answer }: ShowArgs): Promise<void> {
     if (rerouted && this.target) this.leaveGhost(this.target.getBoundingClientRect());
     this.target = target;
     this.hideBubble();
@@ -159,11 +160,14 @@ export class Pointer {
     this.mode = 'point';
     this.angle = REST_ANGLE;
     this.render();
-    await this.speakBubble(say, source, needsTyping, !!rerouted);
+    await this.speakBubble(say, source, needsTyping, !!rerouted, !!answer);
   }
 
   async sayHere(text: string, source: Source): Promise<void> {
     this.hideBubble();
+    this.target = null;
+    this.spot.classList.remove('on');
+    await this.flyHome();
     await this.speakBubble(text, source, false, false, true);
   }
 
@@ -317,7 +321,7 @@ export class Pointer {
     const bh = this.bubble.offsetHeight || 40;
     const flip = x + 10 + bw + 12 > right;
     const left = flip ? Math.max(12, x - 14 - bw) : x + 10;
-    const top = Math.max(12, Math.min(window.innerHeight - bh - 56, y + 18 - bh / 2));
+    const top = Math.max(12, Math.min(window.innerHeight - bh - 56, y + 10));
     this.bubble.style.transformOrigin = flip ? '100% 50%' : '0 50%';
     Object.assign(this.bubble.style, { left: `${left}px`, top: `${top}px` });
     const cw = this.controls.offsetWidth || 220;
