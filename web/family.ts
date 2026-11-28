@@ -53,7 +53,11 @@ function render(id: string, elements: RelayElement[]) {
 
 async function main() {
   const id = relayIdFromHash(location.hash);
-  if (!id) return fail('The link is incomplete. Ask them to send it again.');
+  if (!id) {
+    heading.textContent = 'This page opens from a help link';
+    lead.textContent = 'When someone using Show Me gets stuck, they tap Ask family and send you a link. It opens here with the buttons on their screen, and you tap the right one. To try it, open the practice site, click Show me, then Ask family.';
+    return;
+  }
   try {
     const relay = await loadRelay(id);
     if (!relay) return fail('It may have expired. Help links last 30 minutes.');

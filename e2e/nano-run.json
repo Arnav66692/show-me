@@ -1,0 +1,22 @@
+{
+  "what": "Practice DMV renewal driven end to end in a real desktop Chrome with Gemini Nano available (LanguageModel.availability = available), local build of the hosted practice site, steps followed by a script that clicks or fills whatever the arrow points at.",
+  "at": "2026-11-28 PT",
+  "task": "Renew my car registration",
+  "finished": true,
+  "picked_on_device": 9,
+  "picked_in_cloud": 0,
+  "cloud_check_on_step_1": "agreed",
+  "step_seconds": [9.5, 1.7, 1.7, 1.8, 1.7, 1.8, 1.7, 1.3, 1.6],
+  "steps": [
+    "Click on Vehicle Registration to start renewing your registration.",
+    "Click 'Registration renewal' to start the online renewal process.",
+    "Click 'Start online renewal' to begin the online registration renewal process.",
+    "Type in this box: License plate number.",
+    "Type in this box: Last 5 digits of the VIN.",
+    "Click \"Continue\" to go to the next step of the renewal process.",
+    "Click 'Yes, it is insured' if your car has insurance.",
+    "Click Continue to proceed to the next step of your registration.",
+    "Click 'Finish practice renewal' to complete the practice registration process.",
+    "All done. Your practice renewal is complete."
+  ]
+}

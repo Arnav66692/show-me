@@ -123,7 +123,7 @@ async function pointByName(goal: string): Promise<boolean> {
   if (!hit) return false;
   await session?.stop();
   session = null;
-  await toContent(tabId, { type: 'answer', id: hit.id, text: directSay(hit), source: 'on_device', label: hit.label });
+  await toContent(tabId, { type: 'answer', id: hit.id, text: directSay(hit), source: 'name_match', label: hit.label });
   setStatus(`Showing you "${hit.label}".`);
   return true;
 }

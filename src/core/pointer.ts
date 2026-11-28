@@ -313,7 +313,7 @@ export class Pointer {
     src.className = family ? 'src family' : cloud ? 'src cloud' : 'src';
     src.innerHTML = family ? PEOPLE_ICON : cloud ? CLOUD_ICON : LAPTOP_ICON;
     const verb = here ? 'Answered' : 'Picked';
-    src.append(rerouted ? 'Cloud check moved me here' : family ? 'Picked by your family' : cloud ? `${verb} in the cloud` : `${verb} on this laptop`);
+    src.append(rerouted ? 'Cloud check moved me here' : family ? 'Picked by your family' : source === 'name_match' ? 'Found by its name, no AI needed' : cloud ? `${verb} in the cloud` : `${verb} on this laptop`);
     this.controls.append(src);
     if (here) return;
     const reject = document.createElement('button');

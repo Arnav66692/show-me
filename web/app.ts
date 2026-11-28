@@ -1,3 +1,4 @@
+import type { Source } from '../src/core/types';
 import { routes, notFound } from './routes';
 import { InPageGuide } from '../src/core/in-page';
 import { GuideSession, explain } from '../src/core/session';
@@ -105,7 +106,7 @@ async function startGoal(goal: string) {
     const say = directSay(hit);
     setStatus(`Showing you "${hit.label}".`);
     speak(say);
-    return inPage.answerAt(hit.id, say, 'on_device', hit.label);
+    return inPage.answerAt(hit.id, say, 'name_match', hit.label);
   }
   if (isConfigured() && isQuestion(goal)) return answer(goal);
   await session?.stop();
@@ -113,7 +114,7 @@ async function startGoal(goal: string) {
   try {
     const m = await models();
     if (!m.cloud) setStatus('Running on this laptop only. The cloud check turns on once Firebase is set up.');
-    const point = (id: number, say: string, src: 'on_device' | 'in_cloud' | 'family', rerouted?: boolean, label?: string) => {
+    const point = (id: number, say: string, src: Source, rerouted?: boolean, label?: string) => {
       speak(say);
       return inPage.point(id, say, src, rerouted, label);
     };
