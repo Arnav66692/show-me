@@ -6,6 +6,7 @@ const SELECTOR =
   'a[href],button,input:not([type=hidden]),select,textarea,[role=button],[role=link],[role=tab],[role=menuitem],summary';
 const MAX_ELEMENTS = 110;
 const MAX_HIDDEN = 40;
+const HIDDEN_BUDGET_MS = 250;
 const VALUE_AS_HINT = /^(enter|search|type|find|your)\b/i;
 const MAX_LABEL = 60;
 
@@ -205,8 +206,9 @@ function addHidden(root: Document, skip: ((el: Element) => boolean) | undefined,
   const ids = new Map<Element, number>();
   for (const [id, el] of nodes) ids.set(el, id);
   let added = 0;
+  const deadline = performance.now() + HIDDEN_BUDGET_MS;
   for (const el of deepQuery(root, SELECTOR)) {
-    if (added >= MAX_HIDDEN) return;
+    if (added >= MAX_HIDDEN || performance.now() > deadline) return;
     if (ids.has(el) || skip?.(el) || skippedLink(el, here) || isVisible(el)) continue;
     const label = labelFor(el);
     const role = roleOf(el);

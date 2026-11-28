@@ -39,12 +39,28 @@ async function activeTabId(): Promise<number> {
   return tab.id;
 }
 
+const REPLY_TIMEOUT_MS = 8000;
+
+function withTimeout<T>(p: Promise<T>): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error('The page did not answer.')), REPLY_TIMEOUT_MS);
+    p.then(
+      (v) => (clearTimeout(timer), resolve(v)),
+      (e) => (clearTimeout(timer), reject(e)),
+    );
+  });
+}
+
 async function toContent<T>(tabId: number, msg: ToContent): Promise<T> {
   try {
-    return (await chrome.tabs.sendMessage(tabId, msg)) as T;
+    return (await withTimeout(chrome.tabs.sendMessage(tabId, msg))) as T;
   } catch {
     await chrome.scripting.executeScript({ target: { tabId }, files: ['content.js'] });
-    return (await chrome.tabs.sendMessage(tabId, msg)) as T;
+    try {
+      return (await withTimeout(chrome.tabs.sendMessage(tabId, msg))) as T;
+    } catch {
+      throw new GuideError('This page is still loading or stopped answering. Wait a moment and try again.');
+    }
   }
 }
 
