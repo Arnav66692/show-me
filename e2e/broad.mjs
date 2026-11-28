@@ -7,6 +7,7 @@ import { buildHash } from './lib.mjs';
 const EXT = resolve('dist/extension-test');
 const CHROME = process.env.CHROME || undefined;
 const { cases } = JSON.parse(readFileSync('e2e/cases.json', 'utf8'));
+const BUILD = buildHash();
 const only = process.env.ONLY ? process.env.ONLY.split(',').map(Number) : null;
 const GAP_MS = Number(process.env.GAP_MS ?? 9000);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -97,6 +98,6 @@ for (const [i, c] of cases.entries()) {
 await ctx.close();
 
 const passed = results.filter((r) => r.pass).length;
-const out = { build: buildHash(), at: new Date().toISOString(), partial: !!only, passed, total: results.length, sites: new Set(results.map((r) => r.site)).size, results };
+const out = { build: BUILD, at: new Date().toISOString(), partial: !!only, passed, total: results.length, sites: new Set(results.map((r) => r.site)).size, results };
 writeFileSync(only ? 'e2e/results-partial.json' : 'e2e/results.json', JSON.stringify(out, null, 1));
 console.log(`${passed}/${results.length} passed on ${out.sites} sites`);

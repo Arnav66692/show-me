@@ -113,9 +113,19 @@ function covered(el: Element, r: DOMRect): boolean {
   const win = el.ownerDocument.defaultView;
   if (!win || x < 0 || y < 0 || x >= win.innerWidth || y >= win.innerHeight) return false;
   const root = el.getRootNode() as Document | ShadowRoot;
-  const hit = root.elementsFromPoint(x, y).find((h) => h.id !== OVERLAY_HOST_ID && !h.closest(`#${OVERLAY_HOST_ID}`));
-  if (!hit || el.contains(hit) || hit.contains(el)) return false;
+  const hit = root.elementsFromPoint(x, y).find((h) => h.id !== OVERLAY_HOST_ID && !h.closest(`#${OVERLAY_HOST_ID}`) && !seeThrough(h));
+  if (!hit || el.contains(hit) || hit.contains(el) || labelPair(el, hit)) return false;
   return !pinned(hit);
+}
+
+function seeThrough(el: Element): boolean {
+  const st = getComputedStyle(el);
+  return st.opacity === '0' || st.visibility === 'hidden';
+}
+
+function labelPair(a: Element, b: Element): boolean {
+  const labels = (el: Element) => [...((el as HTMLInputElement).labels ?? [])];
+  return labels(a).some((l) => l === b || l.contains(b)) || labels(b).some((l) => l === a || l.contains(a));
 }
 
 function stateOf(el: Element): FieldState | undefined {
