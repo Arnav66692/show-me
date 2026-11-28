@@ -17,6 +17,7 @@ export interface InPageEvents {
 
 export class InPageGuide {
   private nodes = new Map<number, Element>();
+  private labels = new Map<number, string>();
   private pointer: Pointer | null = null;
   private armed: Element | null = null;
 
@@ -33,11 +34,18 @@ export class InPageGuide {
   snapshot(): PageSnapshot {
     const result = extractElements(this.doc, (el) => Pointer.isOwn(el) || !!this.skip?.(el));
     this.nodes = result.nodes;
+    this.labels = new Map(result.snapshot.elements.map((e) => [e.id, e.label]));
     return result.snapshot;
   }
 
-  async point(id: number, say: string, source: Source, rerouted = false): Promise<void> {
-    const target = this.nodes.get(id);
+  private resolve(id: number, label?: string): Element | undefined {
+    if (!label || this.labels.get(id) === label) return this.nodes.get(id);
+    for (const [k, v] of this.labels) if (v === label) return this.nodes.get(k);
+    return undefined;
+  }
+
+  async point(id: number, say: string, source: Source, rerouted = false, label?: string): Promise<void> {
+    const target = this.resolve(id, label);
     if (!target || !target.isConnected) throw new Error('That button is no longer on the page.');
     this.armed = target;
     await this.ensurePointer().show({ target, say, source, rerouted, needsTyping: target.matches(TYPING) });
@@ -51,8 +59,8 @@ export class InPageGuide {
     this.ensurePointer().setVoice(state);
   }
 
-  async answerAt(id: number | null, text: string, source: Source): Promise<void> {
-    const target = id === null ? undefined : this.nodes.get(id);
+  async answerAt(id: number | null, text: string, source: Source, label?: string): Promise<void> {
+    const target = id === null ? undefined : this.resolve(id, label);
     if (!target || !target.isConnected) return this.sayHere(text, source);
     await this.ensurePointer().show({ target, say: text, source, needsTyping: false, answer: true });
   }

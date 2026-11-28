@@ -104,9 +104,9 @@ async function startGoal(goal: string) {
   try {
     const m = await models();
     if (!m.cloud) setStatus('Running on this laptop only. The cloud check turns on once Firebase is set up.');
-    const point = (id: number, say: string, src: 'on_device' | 'in_cloud' | 'family', rerouted?: boolean) => {
+    const point = (id: number, say: string, src: 'on_device' | 'in_cloud' | 'family', rerouted?: boolean, label?: string) => {
       speak(say);
-      return inPage.point(id, say, src, rerouted);
+      return inPage.point(id, say, src, rerouted, label);
     };
     session = new GuideSession(goal, { snapshot: async () => inPage.snapshot(), point, clear: async () => inPage.clear() }, m.models, { status: setStatus, log: (ev) => logView.handle(ev) }, m.cloud);
     stopBtn.hidden = false;

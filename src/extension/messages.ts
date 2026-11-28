@@ -3,12 +3,12 @@ import type { VoiceState } from '../core/pointer';
 
 export type ToContent =
   | { type: 'extract' }
-  | { type: 'point'; id: number; say: string; source: Source; rerouted?: boolean }
+  | { type: 'point'; id: number; say: string; source: Source; rerouted?: boolean; label?: string }
   | { type: 'clear' }
   | { type: 'buddy' }
   | { type: 'voice'; state: VoiceState }
   | { type: 'say'; text: string; source: Source }
-  | { type: 'answer'; id: number | null; text: string; source: Source };
+  | { type: 'answer'; id: number | null; text: string; source: Source; label?: string };
 
 export type FromContent =
   | { type: 'target-clicked' }

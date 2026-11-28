@@ -43,7 +43,7 @@ export class LogView {
     if (!li) return;
     const row = li.querySelector('.meta');
     if (e.kind === 'agreed') row?.append(meta(CHECK_ICON, 'Cloud agreed', 'meta-item agreed'));
-    if (e.kind === 'check-failed') row?.append(meta('', 'Cloud check unavailable'));
+    if (e.kind === 'check-failed') row?.append(meta('', e.reason));
     if (e.kind === 'replaced') {
       li.classList.add('replaced');
       this.add(e.by);

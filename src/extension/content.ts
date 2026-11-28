@@ -44,7 +44,7 @@ function onMessage(msg: ToContent, _sender: chrome.runtime.MessageSender, reply:
   }
   if (msg.type === 'answer') {
     speak(msg.text);
-    void guide.answerAt(msg.id, msg.text, msg.source);
+    void guide.answerAt(msg.id, msg.text, msg.source, msg.label);
     reply({ ok: true });
     return false;
   }
@@ -55,7 +55,7 @@ function onMessage(msg: ToContent, _sender: chrome.runtime.MessageSender, reply:
   if (msg.type === 'point') {
     speak(msg.say);
     guide
-      .point(msg.id, msg.say, msg.source, msg.rerouted)
+      .point(msg.id, msg.say, msg.source, msg.rerouted, msg.label)
       .then(() => reply({ ok: true }))
       .catch((err: unknown) => reply({ ok: false, error: err instanceof Error ? err.message : String(err) }));
     return true;

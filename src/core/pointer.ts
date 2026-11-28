@@ -96,6 +96,20 @@ export function installFont(doc: Document, regularUrl: string, boldUrl: string):
 
 const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const frame = () => new Promise<void>((r) => requestAnimationFrame(() => r()));
+const SETTLE_MAX_MS = 1500;
+
+async function settle(el: Element): Promise<void> {
+  const t0 = performance.now();
+  let last = el.getBoundingClientRect().top;
+  let still = 0;
+  while (still < 4 && performance.now() - t0 < SETTLE_MAX_MS) {
+    await frame();
+    const top = el.getBoundingClientRect().top;
+    still = Math.abs(top - last) < 0.5 ? still + 1 : 0;
+    last = top;
+  }
+}
 
 export class Pointer {
   private host: HTMLElement;
@@ -153,7 +167,7 @@ export class Pointer {
     this.hideBubble();
     if (!rerouted) this.spot.classList.remove('on');
     target.scrollIntoView({ block: 'center', behavior: 'smooth' });
-    await wait(350);
+    await settle(target);
     this.placeSpot();
     this.spot.classList.add('on');
     await this.flyTo(this.landPoint(target.getBoundingClientRect()));
@@ -353,10 +367,11 @@ export class Pointer {
   }
 
   private follow = () => {
-    if (!this.target || this.mode !== 'point') return;
+    if (!this.target) return;
     this.spot.style.transition = 'opacity .3s';
     this.placeSpot();
     requestAnimationFrame(() => this.spot.style.removeProperty('transition'));
+    if (this.mode !== 'point') return;
     this.spring = { pos: this.landPoint(this.target.getBoundingClientRect()), vel: { x: 0, y: 0 } };
     this.render();
     this.placeBubble();

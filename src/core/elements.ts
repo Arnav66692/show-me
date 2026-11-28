@@ -63,11 +63,35 @@ function roleOf(el: Element): string {
   return el.getAttribute('role') || el.tagName.toLowerCase();
 }
 
+export interface Box {
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
+}
+
+export function clippedAway(box: Box, clips: Box[]): boolean {
+  return clips.some((c) => box.right <= c.left || box.left >= c.right || box.bottom <= c.top || box.top >= c.bottom);
+}
+
+const MAX_CLIP_DEPTH = 12;
+
 function isVisible(el: Element): boolean {
   const r = el.getBoundingClientRect();
   if (r.width < 4 || r.height < 4) return false;
+  const docWidth = el.ownerDocument.documentElement.scrollWidth;
+  if (r.right <= 0 || r.left >= Math.max(docWidth, window.innerWidth)) return false;
+  const check = (el as HTMLElement & { checkVisibility?: (o: object) => boolean }).checkVisibility;
+  if (check && !check.call(el, { opacityProperty: true, visibilityProperty: true, contentVisibilityAuto: true })) return false;
   const st = getComputedStyle(el);
-  return st.visibility !== 'hidden' && st.display !== 'none' && st.opacity !== '0';
+  if (st.visibility === 'hidden' || st.display === 'none' || st.opacity === '0') return false;
+  const clips: Box[] = [];
+  let p = el.parentElement;
+  for (let i = 0; p && i < MAX_CLIP_DEPTH; i++, p = p.parentElement) {
+    const ps = getComputedStyle(p);
+    if (/(hidden|clip|auto|scroll)/.test(ps.overflow + ps.overflowX + ps.overflowY)) clips.push(p.getBoundingClientRect());
+  }
+  return !clippedAway(r, clips);
 }
 
 function stateOf(el: Element): FieldState | undefined {

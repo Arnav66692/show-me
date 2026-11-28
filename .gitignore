@@ -3,3 +3,4 @@ dist/
 src/local-secrets.ts
 .firebase/
 .env.local
+e2e/out-*.png

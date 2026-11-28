@@ -29,7 +29,10 @@ function setStatus(text: string, isError = false) {
   statusEl.classList.toggle('error', isError);
 }
 
+const pinnedTab = Number(new URLSearchParams(location.search).get('tab')) || null;
+
 async function activeTabId(): Promise<number> {
+  if (pinnedTab !== null) return pinnedTab;
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   if (!tab?.id || !tab.url || !/^https?:/.test(tab.url)) throw new GuideError('Open a website in this tab first.');
   return tab.id;
@@ -51,8 +54,8 @@ function tabAdapter(tabId: number): PageAdapter {
       if (!r.ok) throw new GuideError(r.error);
       return r.snapshot;
     },
-    point: async (id, say, source, rerouted) => {
-      const r = await toContent<PointReply>(tabId, { type: 'point', id, say, source, rerouted });
+    point: async (id, say, source, rerouted, label) => {
+      const r = await toContent<PointReply>(tabId, { type: 'point', id, say, source, rerouted, label });
       if (!r.ok) throw new GuideError(r.error);
     },
     clear: async () => {
@@ -73,7 +76,6 @@ async function start(goal: string) {
   const s = new GuideSession(goal, tabAdapter(tabId), guideModels, { status: setStatus, log: (e) => logView.handle(e) });
   session = s;
   sessionTab = tabId;
-  startBtn.disabled = true;
   stopBtn.hidden = false;
   familyBtn.hidden = false;
   logView.reset();
@@ -109,7 +111,7 @@ async function answer(question: string) {
   const reply = await answerQuestion(answerPrompt(question, snap));
   const target = pointTarget(reply, snap.elements);
   await toContent(tabId, { type: 'voice', state: 'idle' });
-  await toContent(tabId, { type: 'answer', id: target?.id ?? null, text: reply.answer, source: reply.source });
+  await toContent(tabId, { type: 'answer', id: target?.id ?? null, text: reply.answer, source: reply.source, label: target?.label });
   setStatus(reply.source === 'on_device' ? 'Answered on this laptop.' : 'Answered in the cloud.');
 }
 

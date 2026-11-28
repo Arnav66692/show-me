@@ -201,3 +201,17 @@ describe('menu toggles', () => {
     expect(looksLikeMenuToggle({ ...none, ariaHaspopup: 'false' })).toBe(false);
   });
 });
+
+import { clippedAway } from '../src/core/elements';
+
+describe('hidden menu items', () => {
+  it('treats an item outside its collapsed dropdown as hidden', () => {
+    const item = { left: 100, top: 140, right: 260, bottom: 170 };
+    const collapsed = { left: 100, top: 120, right: 400, bottom: 120 };
+    expect(clippedAway(item, [collapsed])).toBe(true);
+  });
+  it('keeps an item inside its open container', () => {
+    const item = { left: 100, top: 140, right: 260, bottom: 170 };
+    expect(clippedAway(item, [{ left: 0, top: 100, right: 900, bottom: 400 }])).toBe(false);
+  });
+});

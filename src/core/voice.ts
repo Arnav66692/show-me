@@ -191,8 +191,11 @@ export function bindPushToTalk(target: Window, h: HotkeyHandlers): () => void {
   };
 }
 
-const QUESTION = /^(what|why|how (much|many|long|does|do|is|are)|who|when|where|which|is|are|does|do|can i know|explain|tell me about)\b/i;
+const QUESTION = /^(what|wat|whats|what's|wht|why|how (much|many|long|does|is|are)|who|when|where|which|is|are|does|explain|tell me about|define|meaning of)\b/i;
+const TASK = /\b(how do i|how can i|how to|help me|show me|i want to|i need to|take me|walk me)\b/i;
 
 export function isQuestion(text: string): boolean {
-  return QUESTION.test(text.trim()) && !/\b(how do i|how can i|help me|show me|i want to|i need to)\b/i.test(text);
+  const t = text.trim();
+  if (TASK.test(t)) return false;
+  return QUESTION.test(t) || t.endsWith('?');
 }

@@ -10,6 +10,7 @@ export { NotConfiguredError } from './firebase';
 
 interface Models {
   answer: GenerativeModel;
+  cloudText: GenerativeModel;
   cloudAnswer: GenerativeModel;
   guide: GenerativeModel;
   finished: GenerativeModel;
@@ -60,6 +61,7 @@ function build(): Models {
     },
     inCloudParams: { model: MODELS.guideCloud, generationConfig: { responseMimeType: 'application/json', responseJsonSchema: ANSWER_SCHEMA } },
   });
+  const cloudText = getGenerativeModel(ai, { mode: InferenceMode.ONLY_IN_CLOUD, inCloudParams: { model: MODELS.guideCloud } });
   const cloudAnswer = getGenerativeModel(ai, {
     mode: InferenceMode.ONLY_IN_CLOUD,
     inCloudParams: { model: MODELS.guideCloud, generationConfig: { responseMimeType: 'application/json', responseJsonSchema: ANSWER_SCHEMA } },
@@ -72,7 +74,7 @@ function build(): Models {
     mode: InferenceMode.ONLY_IN_CLOUD,
     inCloudParams: { model: MODELS.planner, tools: [{ googleSearch: {} }] },
   });
-  return { answer, cloudAnswer, guide, finished, cloudGuide, planner };
+  return { answer, cloudText, cloudAnswer, guide, finished, cloudGuide, planner };
 }
 
 function get(): Models {
@@ -110,7 +112,7 @@ async function toBase64(blob: Blob): Promise<string> {
 }
 
 export async function transcribeInCloud(audio: Blob): Promise<string> {
-  const result = await get().cloudGuide.generateContent([
+  const result = await get().cloudText.generateContent([
     { type: 'text', text: 'Write down exactly what the person says in this recording. Reply with only their words.' },
     { type: 'inlineData', inlineData: { data: await toBase64(audio), mimeType: audio.type || 'audio/webm' } },
   ]);

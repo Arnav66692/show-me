@@ -11,6 +11,9 @@ describe('voice helpers', () => {
     expect(isQuestion('how do I renew my registration')).toBe(false);
     expect(isQuestion('renew my car registration')).toBe(false);
     expect(isQuestion('show me where to pay')).toBe(false);
+    expect(isQuestion('wat is a payment')).toBe(true);
+    expect(isQuestion('Is my registration late?')).toBe(true);
+    expect(isQuestion('how do I pay a ticket?')).toBe(false);
   });
 });
 

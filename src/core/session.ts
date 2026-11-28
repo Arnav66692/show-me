@@ -4,7 +4,7 @@ import { RecordingError } from './voice';
 
 export interface PageAdapter {
   snapshot: () => Promise<PageSnapshot>;
-  point: (id: number, say: string, source: Source, rerouted?: boolean) => Promise<void>;
+  point: (id: number, say: string, source: Source, rerouted?: boolean, label?: string) => Promise<void>;
   clear: () => Promise<void>;
 }
 
@@ -12,7 +12,7 @@ export type LogEvent =
   | { kind: 'step'; key: number; step: Step }
   | { kind: 'agreed'; key: number }
   | { kind: 'replaced'; key: number; by: Step }
-  | { kind: 'check-failed'; key: number }
+  | { kind: 'check-failed'; key: number; reason: string }
   | { kind: 'finished'; say: string };
 
 export interface SessionView {
@@ -28,6 +28,14 @@ export const REASON_TEXT: Record<EscalationReason, string> = {
   no_device_model: 'no model on this laptop yet',
   cloud_disagreed: 'the cloud check picked a different button',
 };
+
+export function cloudFailureText(err: unknown): string {
+  const msg = err instanceof Error ? err.message : String(err);
+  if (/429|quota|resource.?exhausted|too many/i.test(msg)) return 'Cloud is busy right now';
+  if (/app.?check|attestation|403|permission/i.test(msg)) return 'Cloud check is not allowed from here';
+  if (/network|fetch|offline/i.test(msg)) return 'No internet for the cloud check';
+  return 'Cloud check unavailable';
+}
 
 export function explain(err: unknown): string {
   if (err instanceof GuideError || err instanceof RecordingError) return err.message;
@@ -78,7 +86,7 @@ export class GuideSession {
         await this.stop();
         return;
       }
-      await this.page.point(step.element.id, step.say, step.source);
+      await this.page.point(step.element.id, step.say, step.source, false, step.element.label);
       this.lastStep = step;
       const key = this.nextKey++;
       this.view.log({ kind: 'step', key, step });
@@ -105,12 +113,12 @@ export class GuideSession {
         await this.stop();
         return;
       }
-      await this.page.point(result.step.element.id, result.step.say, 'in_cloud', true);
+      await this.page.point(result.step.element.id, result.step.say, 'in_cloud', true, result.step.element.label);
       this.lastStep = result.step;
       this.view.log({ kind: 'replaced', key, by: result.step });
       this.view.status('The cloud check found a better button. Follow the arrow.');
-    } catch {
-      if (!this.stopped && token === this.token) this.view.log({ kind: 'check-failed', key });
+    } catch (err) {
+      if (!this.stopped && token === this.token) this.view.log({ kind: 'check-failed', key, reason: cloudFailureText(err) });
     }
   }
 
@@ -133,7 +141,7 @@ export class GuideSession {
     this.token++;
     const say = `Your family says to press "${element.label}".`;
     try {
-      await this.page.point(element.id, say, 'family');
+      await this.page.point(element.id, say, 'family', false, element.label);
     } catch (err) {
       this.view.status(explain(err), true);
       return;
