@@ -9,6 +9,7 @@ const webDefine = { __APPCHECK_DEBUG_TOKEN__: JSON.stringify(webToken) };
 mkdirSync('dist/extension', { recursive: true });
 await build({ ...common, entryPoints: { sidepanel: 'src/extension/sidepanel.ts', content: 'src/extension/content.ts', background: 'src/extension/background.ts' }, outdir: 'dist/extension' });
 for (const f of ['manifest.json', 'sidepanel.html', 'panel.css']) cpSync(`src/extension/${f}`, `dist/extension/${f}`);
+cpSync('src/extension/icons', 'dist/extension/icons', { recursive: true });
 
 mkdir('dist/site');
 await build({ ...common, define: webDefine, format: 'esm', entryPoints: { app: 'web/app.ts', pilot: 'web/pilot.ts', family: 'web/family.ts', 'relay-check': 'web/relay-check.ts' }, outdir: 'dist/site' });
