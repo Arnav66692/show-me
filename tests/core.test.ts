@@ -186,3 +186,18 @@ describe('answers that point', () => {
     expect(parseAnswerReply('A payment is money.')).toEqual({ answer: 'A payment is money.', elementId: 0, label: '' });
   });
 });
+
+import { looksLikeMenuToggle } from '../src/core/elements';
+
+describe('menu toggles', () => {
+  const none = { ariaExpanded: null, ariaHaspopup: null, ariaControls: null, role: null };
+  it('keeps a hash link that opens a menu, like the DMV Make a Payment button', () => {
+    expect(looksLikeMenuToggle({ ...none, ariaExpanded: 'false' })).toBe(true);
+    expect(looksLikeMenuToggle({ ...none, ariaHaspopup: 'true' })).toBe(true);
+    expect(looksLikeMenuToggle({ ...none, role: 'button' })).toBe(true);
+  });
+  it('still drops a plain jump-to-section link', () => {
+    expect(looksLikeMenuToggle(none)).toBe(false);
+    expect(looksLikeMenuToggle({ ...none, ariaHaspopup: 'false' })).toBe(false);
+  });
+});

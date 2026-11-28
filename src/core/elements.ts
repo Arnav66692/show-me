@@ -36,7 +36,28 @@ function labelFor(el: Element): string {
     .slice(0, MAX_LABEL);
 }
 
+export interface ToggleAttrs {
+  ariaExpanded: string | null;
+  ariaHaspopup: string | null;
+  ariaControls: string | null;
+  role: string | null;
+}
+
+export function looksLikeMenuToggle(a: ToggleAttrs): boolean {
+  return a.ariaExpanded !== null || (a.ariaHaspopup !== null && a.ariaHaspopup !== 'false') || a.ariaControls !== null || a.role === 'button';
+}
+
+function isMenuToggle(el: Element): boolean {
+  return looksLikeMenuToggle({
+    ariaExpanded: el.getAttribute('aria-expanded'),
+    ariaHaspopup: el.getAttribute('aria-haspopup'),
+    ariaControls: el.getAttribute('aria-controls'),
+    role: el.getAttribute('role'),
+  });
+}
+
 function roleOf(el: Element): string {
+  if (el.tagName === 'A' && isMenuToggle(el)) return 'menu';
   if (el.tagName === 'A') return 'link';
   if (el.tagName === 'INPUT') return `input:${(el as HTMLInputElement).type}`;
   return el.getAttribute('role') || el.tagName.toLowerCase();
@@ -89,9 +110,10 @@ export function extractElements(root: Document, skip?: (el: Element) => boolean)
   for (const el of root.querySelectorAll(SELECTOR)) {
     if (skip?.(el) || !isVisible(el)) continue;
     const rawHref = el.getAttribute('href');
-    if (el.tagName === 'A' && rawHref && (rawHref.startsWith('#') && !rawHref.startsWith('#/') || rawHref.startsWith('javascript'))) continue;
+    const toggle = isMenuToggle(el);
+    if (!toggle && el.tagName === 'A' && rawHref && (rawHref.startsWith('#') && !rawHref.startsWith('#/') || rawHref.startsWith('javascript'))) continue;
     const href = ((el as HTMLAnchorElement).href || '').split('?')[0];
-    if (el.tagName === 'A' && href.split('#')[0].replace(/\/$/, '') === here && !rawHref?.startsWith('#/')) continue;
+    if (!toggle && el.tagName === 'A' && href.split('#')[0].replace(/\/$/, '') === here && !rawHref?.startsWith('#/')) continue;
     const label = labelFor(el);
     if (!label) continue;
     const role = roleOf(el);

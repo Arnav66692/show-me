@@ -8,7 +8,10 @@
       "relay-check.js",
       "snapshots.json",
       "**/.*",
-      "test-*.wav"
+      "test-*.wav",
+      "answer-check.html",
+      "answer-check.js",
+      "live.js"
     ],
     "headers": [
       {
