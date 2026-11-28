@@ -1,27 +1,14 @@
-import { initializeApp, type FirebaseApp } from 'firebase/app';
-import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'firebase/app-check';
 import { getAI, getGenerativeModel, GoogleAIBackend, InferenceMode, type GenerativeModel } from 'firebase/ai';
-import { firebaseConfig, isConfigured, MODELS, RECAPTCHA_ENTERPRISE_SITE_KEY } from '../config';
+import { MODELS } from '../config';
+import { firebaseApp } from './firebase';
 import { GUIDE_SCHEMA, parsePlan, planPrompt } from './prompts';
 import { FINISHED_SCHEMA } from './finished';
 import type { GuideModels, ModelReply } from './guide';
 import type { Source } from './types';
 
-declare global {
-  // eslint-disable-next-line no-var
-  var FIREBASE_APPCHECK_DEBUG_TOKEN: string | boolean | undefined;
-}
-
-declare const __APPCHECK_DEBUG_TOKEN__: string;
-
-export class NotConfiguredError extends Error {
-  constructor() {
-    super('Firebase is not set up yet. Fill in src/config.ts with your web app config.');
-  }
-}
+export { NotConfiguredError } from './firebase';
 
 interface Models {
-  app: FirebaseApp;
   guide: GenerativeModel;
   finished: GenerativeModel;
   cloudGuide: GenerativeModel;
@@ -35,16 +22,7 @@ function sourceOf(res: { inferenceSource?: string }): Source {
 }
 
 function build(): Models {
-  if (!isConfigured()) throw new NotConfiguredError();
-  const app = initializeApp(firebaseConfig);
-  const debugToken = typeof __APPCHECK_DEBUG_TOKEN__ === 'string' ? __APPCHECK_DEBUG_TOKEN__ : '';
-  if (debugToken) self.FIREBASE_APPCHECK_DEBUG_TOKEN = debugToken;
-  if (debugToken || RECAPTCHA_ENTERPRISE_SITE_KEY) {
-    initializeAppCheck(app, {
-      provider: new ReCaptchaEnterpriseProvider(RECAPTCHA_ENTERPRISE_SITE_KEY || 'debug-only'),
-      isTokenAutoRefreshEnabled: true,
-    });
-  }
+  const app = firebaseApp();
   const ai = getAI(app, { backend: new GoogleAIBackend() });
   const json = { responseMimeType: 'application/json', responseJsonSchema: GUIDE_SCHEMA };
   const guide = getGenerativeModel(ai, {
@@ -77,7 +55,7 @@ function build(): Models {
     mode: InferenceMode.ONLY_IN_CLOUD,
     inCloudParams: { model: MODELS.planner, tools: [{ googleSearch: {} }] },
   });
-  return { app, guide, finished, cloudGuide, planner };
+  return { guide, finished, cloudGuide, planner };
 }
 
 function get(): Models {

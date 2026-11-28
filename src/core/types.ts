@@ -19,7 +19,7 @@ export interface GuideAnswer {
   finished: boolean;
 }
 
-export type Source = 'on_device' | 'in_cloud';
+export type Source = 'on_device' | 'in_cloud' | 'family';
 
 export type EscalationReason = 'unsure' | 'label_mismatch' | 'not_found' | 'user_rejected' | 'no_device_model' | 'cloud_disagreed';
 

@@ -17,10 +17,12 @@
     <textarea id="goal" rows="2" placeholder="Renew my car registration"></textarea>
     <div class="actions">
       <button type="submit" id="start" class="primary">Show me</button>
+      <button type="button" id="family" hidden>Ask family</button>
       <button type="button" id="stop" hidden>Stop</button>
     </div>
   </form>
   <p id="status" role="status" aria-live="polite"></p>
+  <div id="relay" class="relay" hidden></div>
   <section id="plan-wrap" hidden>
     <h2>The steps <span class="tag">Found by the cloud</span></h2>
     <ol id="plan"></ol>

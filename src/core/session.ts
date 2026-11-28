@@ -43,6 +43,7 @@ export class GuideSession {
   private timer?: ReturnType<typeof setTimeout>;
   private stopped = false;
   private nextKey = 0;
+  private lastPage?: PageSnapshot;
 
   constructor(
     readonly goal: string,
@@ -59,6 +60,7 @@ export class GuideSession {
     this.view.status(forceCloud ? 'Asking the cloud for a better pick...' : 'Reading this page on your laptop...');
     try {
       const snap = await this.page.snapshot();
+      this.lastPage = snap;
       if (snap.elements.length === 0) throw new GuideError('I could not find any buttons on this page yet.');
       const req: GuideRequest = {
         goal: this.goal,
@@ -117,6 +119,28 @@ export class GuideSession {
     this.rejected = [];
     clearTimeout(this.timer);
     this.timer = setTimeout(() => void this.guide(), delay);
+  }
+
+  async currentPage(): Promise<PageSnapshot> {
+    this.lastPage = await this.page.snapshot();
+    return this.lastPage;
+  }
+
+  async familyPick(elementId: number): Promise<void> {
+    const element = this.lastPage?.elements.find((e) => e.id === elementId);
+    if (!element || this.stopped) return;
+    this.token++;
+    const say = `Your family says to press "${element.label}".`;
+    try {
+      await this.page.point(element.id, say, 'family');
+    } catch (err) {
+      this.view.status(explain(err), true);
+      return;
+    }
+    const step: Step = { element, say, source: 'family', ms: 0 };
+    this.lastStep = step;
+    this.view.log({ kind: 'step', key: this.nextKey++, step });
+    this.view.status('Your family picked this. Follow the arrow.');
   }
 
   reject(): void {

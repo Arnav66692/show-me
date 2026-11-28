@@ -6,6 +6,7 @@ import { isConfigured } from '../src/config';
 import { deviceOnlyModels } from '../src/core/device-only';
 import type { GuideModels } from '../src/core/guide';
 import { warmUpDeviceModel } from '../src/core/warmup';
+import { openRelay, type RelayHandle } from '../src/core/relay-view';
 
 const site = document.getElementById('site') as HTMLElement;
 const widget = document.getElementById('show-me') as HTMLElement;
@@ -37,7 +38,8 @@ widget.innerHTML = `
   <div class="sm-head"><strong>Show Me</strong><span>Say what you want to do. An arrow shows you each step.</span></div>
   <label for="sm-goal">What do you want to do on this site?</label>
   <textarea id="sm-goal" rows="2">Renew my car registration</textarea>
-  <div class="sm-actions"><button class="sm-primary" type="submit">Show me</button><button type="button" class="sm-stop" hidden>Stop</button></div>
+  <div class="sm-actions"><button class="sm-primary" type="submit">Show me</button><button type="button" class="sm-family" hidden>Ask family</button><button type="button" class="sm-stop" hidden>Stop</button></div>
+  <div class="relay" hidden></div>
   <p class="sm-status" role="status" aria-live="polite"></p>
   <ol class="sm-log"></ol>
   <div class="sm-count"><div><strong class="sm-n-device">0</strong><span>picked on this laptop</span></div><div><strong class="sm-n-cloud">0</strong><span>fixed by the cloud</span></div><div><strong>0</strong><span>screenshots uploaded</span></div></div>
@@ -53,9 +55,15 @@ const setStatus = (text: string, isError = false) => {
 const logView = new LogView(q<HTMLOListElement>('.sm-log'), { device: q('.sm-n-device'), cloud: q('.sm-n-cloud') }, () => undefined);
 
 let session: GuideSession | null = null;
+let relay: RelayHandle | null = null;
+const familyBtn = q<HTMLButtonElement>('.sm-family');
 const inPage = new InPageGuide(
   document,
-  { onAdvance: () => session?.advance(900), onReject: () => session?.reject() },
+  {
+    onAdvance: () => session?.advance(900),
+    onReject: () => session?.reject(),
+    reservedRight: () => (window.innerWidth > 720 ? widget.getBoundingClientRect().width + 20 : 0),
+  },
   { regular: new URL('fonts/hyperlegible-400.woff2', location.href).href, bold: new URL('fonts/hyperlegible-700.woff2', location.href).href },
   (el) => widget.contains(el) || !!el.closest('.practice-bar'),
 );
@@ -77,13 +85,35 @@ q<HTMLFormElement>('.sm-box').addEventListener('submit', async (e) => {
     if (!m.cloud) setStatus('Running on this laptop only. The cloud check turns on once Firebase is set up.');
     session = new GuideSession(goal, { snapshot: async () => inPage.snapshot(), point: (id, say, src, rerouted) => inPage.point(id, say, src, rerouted), clear: async () => inPage.clear() }, m.models, { status: setStatus, log: (ev) => logView.handle(ev) }, m.cloud);
     stopBtn.hidden = false;
+    familyBtn.hidden = !m.cloud;
     await session.guide();
   } catch (err) {
     setStatus(explain(err), true);
   }
 });
 
+familyBtn.addEventListener('click', async () => {
+  const s = session;
+  if (!s) return;
+  relay?.stop();
+  try {
+    const r = await import('../src/core/relay');
+    const page = await s.currentPage();
+    relay = await openRelay(q<HTMLElement>('.relay'), {
+      create: () => r.createRelay(s.goal, page),
+      watch: r.watchRelay,
+      onAnswer: (id) => void s.familyPick(id),
+      baseUrl: new URL('family.html', location.href).href,
+    });
+  } catch (err) {
+    setStatus(explain(err), true);
+  }
+});
+
 stopBtn.addEventListener('click', async () => {
+  relay?.stop();
+  relay = null;
+  familyBtn.hidden = true;
   await session?.stop();
   session = null;
   stopBtn.hidden = true;
@@ -92,8 +122,10 @@ stopBtn.addEventListener('click', async () => {
 
 window.addEventListener('hashchange', () => {
   render();
-void warmUpDeviceModel().catch(() => undefined);
+const warm = warmUpDeviceModel().catch(() => -1);
+(window as unknown as { __smWarm: Promise<number> }).__smWarm = warm;
   session?.advance(500);
 });
 render();
-void warmUpDeviceModel().catch(() => undefined);
+const warm = warmUpDeviceModel().catch(() => -1);
+(window as unknown as { __smWarm: Promise<number> }).__smWarm = warm;

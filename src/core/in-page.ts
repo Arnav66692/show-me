@@ -12,6 +12,7 @@ export interface FontUrls {
 export interface InPageEvents {
   onAdvance: () => void;
   onReject: () => void;
+  reservedRight?: () => number;
 }
 
 export class InPageGuide {
@@ -51,6 +52,7 @@ export class InPageGuide {
   private ensurePointer(): Pointer {
     this.pointer ??= new Pointer(this.doc, {
       onReject: () => this.events.onReject(),
+      reservedRight: this.events.reservedRight,
       onDone: () => {
         this.armed = null;
         this.pointer?.hide();

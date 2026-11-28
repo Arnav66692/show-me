@@ -1,5 +1,5 @@
 import { REASON_TEXT, type LogEvent } from './session';
-import { CHECK_ICON, CLOUD_ICON, LAPTOP_ICON } from './icons';
+import { CHECK_ICON, CLOUD_ICON, LAPTOP_ICON, PEOPLE_ICON } from './icons';
 import type { Step } from './types';
 
 export interface Counters {
@@ -63,12 +63,13 @@ export class LogView {
     const row = document.createElement('div');
     row.className = 'meta';
     const cloud = step.source === 'in_cloud';
-    row.append(meta(cloud ? CLOUD_ICON : LAPTOP_ICON, `${cloud ? 'Cloud' : 'Laptop'}, ${(step.ms / 1000).toFixed(1)} s`, cloud ? 'meta-item cloud' : 'meta-item'));
+    if (step.source === 'family') row.append(meta(PEOPLE_ICON, 'Picked by your family', 'meta-item family'));
+    else row.append(meta(cloud ? CLOUD_ICON : LAPTOP_ICON, `${cloud ? 'Cloud' : 'Laptop'}, ${(step.ms / 1000).toFixed(1)} s`, cloud ? 'meta-item cloud' : 'meta-item'));
     if (step.escalation) row.append(meta('', REASON_TEXT[step.escalation].replace(/^./, (c) => c.toUpperCase())));
     li.append(say, row);
     this.list.append(li);
-    if (cloud) this.counts.cloud++;
-    else this.counts.device++;
+    if (step.source === 'in_cloud') this.counts.cloud++;
+    else if (step.source === 'on_device') this.counts.device++;
     this.counters.device.textContent = String(this.counts.device);
     this.counters.cloud.textContent = String(this.counts.cloud);
     this.scroll(li);

@@ -1,5 +1,5 @@
 import type { Source } from './types';
-import { CLOUD_ICON, LAPTOP_ICON } from './icons';
+import { CLOUD_ICON, LAPTOP_ICON, PEOPLE_ICON } from './icons';
 
 const HOST_ID = 'show-me-overlay-host';
 const FONT_STYLE_ID = 'show-me-font-face';
@@ -45,6 +45,7 @@ const POINTER_SVG = `<svg viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg"
 export interface PointerHandlers {
   onReject: () => void;
   onDone: () => void;
+  reservedRight?: () => number;
 }
 
 export interface ShowArgs {
@@ -186,8 +187,9 @@ export class Pointer {
     row.className = 'row';
     const src = document.createElement('span');
     src.className = 'src';
-    src.innerHTML = cloud ? CLOUD_ICON : LAPTOP_ICON;
-    src.append(cloud ? 'Picked in the cloud' : 'Picked on this laptop');
+    const family = source === 'family';
+    src.innerHTML = family ? PEOPLE_ICON : cloud ? CLOUD_ICON : LAPTOP_ICON;
+    src.append(family ? 'Picked by your family' : cloud ? 'Picked in the cloud' : 'Picked on this laptop');
     const actions = document.createElement('div');
     actions.className = 'actions';
     const reject = document.createElement('button');
@@ -222,7 +224,8 @@ export class Pointer {
     const cw = Math.min(340, this.card.offsetWidth || 340);
     const ch = this.card.offsetHeight || 120;
     const gap = 20;
-    const fitsRight = r.right + gap + cw + 12 < window.innerWidth;
+    const right = window.innerWidth - (this.handlers.reservedRight?.() ?? 0);
+    const fitsRight = r.right + gap + cw + 12 < right;
     let left: number;
     let top: number;
     if (fitsRight) {
@@ -231,7 +234,7 @@ export class Pointer {
     } else {
       const below = r.bottom + gap + ch < window.innerHeight;
       top = below ? r.bottom + gap : Math.max(12, r.top - ch - gap);
-      left = Math.max(12, Math.min(window.innerWidth - cw - 12, r.left));
+      left = Math.max(12, Math.min(right - cw - 12, r.left));
     }
     Object.assign(this.card.style, { left: `${left}px`, top: `${top}px` });
   }

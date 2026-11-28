@@ -15,3 +15,5 @@ export const MODELS = {
 };
 
 export const isConfigured = () => firebaseConfig.apiKey !== '' && firebaseConfig.appId !== '';
+
+export const FAMILY_PAGE_URL = 'https://show-me-hybrid.web.app/family.html';

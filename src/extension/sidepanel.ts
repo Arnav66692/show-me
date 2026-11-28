@@ -3,6 +3,9 @@ import { GuideError } from '../core/guide';
 import { explain, GuideSession, type PageAdapter } from '../core/session';
 import { LogView } from '../core/logview';
 import { warmUpDeviceModel } from '../core/warmup';
+import { openRelay, type RelayHandle } from '../core/relay-view';
+import { createRelay, watchRelay } from '../core/relay';
+import { FAMILY_PAGE_URL } from '../config';
 import type { ExtractReply, FromContent, PointReply, ToContent } from './messages';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -16,6 +19,8 @@ const logView = new LogView($<HTMLOListElement>('log'), { device: $('n-device'),
 
 let session: GuideSession | null = null;
 let sessionTab = -1;
+let relay: RelayHandle | null = null;
+const familyBtn = $<HTMLButtonElement>('family');
 
 function setStatus(text: string, isError = false) {
   statusEl.textContent = text;
@@ -68,6 +73,7 @@ async function start(goal: string) {
   sessionTab = tabId;
   startBtn.disabled = true;
   stopBtn.hidden = false;
+  familyBtn.hidden = false;
   logView.reset();
   setStatus('Looking up the official steps...');
   try {
@@ -82,6 +88,9 @@ async function start(goal: string) {
 }
 
 async function stop() {
+  relay?.stop();
+  relay = null;
+  familyBtn.hidden = true;
   await session?.stop();
   session = null;
   startBtn.disabled = false;
@@ -102,6 +111,22 @@ $('goal-form').addEventListener('submit', (e) => {
   });
 });
 stopBtn.addEventListener('click', () => void stop());
+familyBtn.addEventListener('click', async () => {
+  const s = session;
+  if (!s) return;
+  relay?.stop();
+  try {
+    const page = await s.currentPage();
+    relay = await openRelay($('relay'), {
+      create: () => createRelay(s.goal, page),
+      watch: watchRelay,
+      onAnswer: (id) => void s.familyPick(id),
+      baseUrl: FAMILY_PAGE_URL,
+    });
+  } catch (err) {
+    setStatus(explain(err), true);
+  }
+});
 
 chrome.runtime.onMessage.addListener((msg: FromContent, sender) => {
   if (!session || sender.tab?.id !== sessionTab) return;

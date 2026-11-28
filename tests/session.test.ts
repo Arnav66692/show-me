@@ -62,3 +62,26 @@ describe('finished pages', () => {
     expect(events).toEqual([{ kind: 'finished', say: 'Your renewal is complete.' }]);
   });
 });
+
+describe('family pick', () => {
+  it('points at the element the family chose and logs it as family', async () => {
+    const pointed: Array<[number, string]> = [];
+    const events: LogEvent[] = [];
+    const page: PageAdapter = { snapshot: async () => snap, point: async (id, _say, source) => { pointed.push([id, source]); }, clear: async () => undefined };
+    const models: GuideModels = { local: async () => { throw new Error('unused'); }, cloud: async () => { throw new Error('unused'); } };
+    const s = new GuideSession('renew', page, models, { status: () => undefined, log: (e) => events.push(e) });
+    await s.currentPage();
+    await s.familyPick(1);
+    expect(pointed).toEqual([[1, 'family']]);
+    expect(events[0]).toMatchObject({ kind: 'step', step: { source: 'family', say: 'Your family says to press "Renew".' } });
+  });
+  it('ignores an id that is not on the page', async () => {
+    const pointed: number[] = [];
+    const page: PageAdapter = { snapshot: async () => snap, point: async (id) => { pointed.push(id); }, clear: async () => undefined };
+    const models: GuideModels = { local: async () => { throw new Error('unused'); }, cloud: async () => { throw new Error('unused'); } };
+    const s = new GuideSession('renew', page, models, { status: () => undefined, log: () => undefined });
+    await s.currentPage();
+    await s.familyPick(99);
+    expect(pointed).toEqual([]);
+  });
+});

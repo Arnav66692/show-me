@@ -1,0 +1,39 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /relays/{relayId} {
+      function live() {
+        return resource.data.expiresAt > request.time;
+      }
+      function validElements(els) {
+        return els is list && els.size() <= 120;
+      }
+
+      allow get: if request.auth != null && live();
+      allow list: if false;
+
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['goal', 'title', 'origin', 'elements', 'owner', 'status', 'createdAt', 'expiresAt'])
+        && request.resource.data.owner == request.auth.uid
+        && request.resource.data.status == 'waiting'
+        && request.resource.data.goal is string && request.resource.data.goal.size() <= 300
+        && request.resource.data.title is string && request.resource.data.title.size() <= 200
+        && request.resource.data.origin is string && request.resource.data.origin.size() <= 200
+        && validElements(request.resource.data.elements)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.expiresAt is timestamp
+        && request.resource.data.expiresAt <= request.time + duration.value(31, 'm');
+
+      allow update: if request.auth != null && live()
+        && resource.data.status == 'waiting'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'answer', 'helper'])
+        && request.resource.data.status == 'answered'
+        && request.resource.data.helper == request.auth.uid
+        && request.resource.data.answer is map
+        && request.resource.data.answer.keys().hasOnly(['elementId'])
+        && request.resource.data.answer.elementId is int;
+
+      allow delete: if request.auth != null && resource.data.owner == request.auth.uid;
+    }
+  }
+}
