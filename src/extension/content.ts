@@ -30,6 +30,11 @@ if (!window.__showMeLoaded) {
   });
 
   chrome.runtime.onMessage.addListener((msg: ToContent, _sender, reply) => {
+    if (msg.type === 'buddy') {
+      guide.showBuddy();
+      reply({ ok: true });
+      return false;
+    }
     if (msg.type === 'voice') {
       guide.setVoice(msg.state);
       reply({ ok: true });

@@ -1,5 +1,5 @@
 import { guideModels, planTask, deviceModelStatus, NotConfiguredError, answerQuestion, transcribeInCloud } from '../core/ai';
-import { isQuestion, Recorder, transcribe } from '../core/voice';
+import { bindPushToTalk, isQuestion, Recorder, transcribe } from '../core/voice';
 import { answerPrompt } from '../core/prompts';
 import { GuideError } from '../core/guide';
 import { explain, GuideSession, type PageAdapter } from '../core/session';
@@ -192,6 +192,43 @@ chrome.runtime.onMessage.addListener((msg: FromContent, sender) => {
 chrome.tabs.onUpdated.addListener((tabId, info) => {
   if (session && tabId === sessionTab && info.status === 'complete') session.advance(700);
 });
+
+async function talkStart() {
+  const tabId = await activeTabId().catch(() => -1);
+  if (tabId >= 0) await toContent(tabId, { type: 'voice', state: 'listening' }).catch(() => undefined);
+  await pttDown();
+}
+
+async function talkStop() {
+  const tabId = await activeTabId().catch(() => -1);
+  if (tabId >= 0) {
+    await toContent(tabId, { type: 'voice', state: 'processing' }).catch(() => undefined);
+    await pttUp(tabId);
+  } else if (recording) {
+    recording = false;
+    await recorder.stop();
+    setStatus('Open a website in this tab first.', true);
+  }
+}
+
+bindPushToTalk(window, { onStart: () => void talkStart(), onStop: () => void talkStop() });
+const talkBtn = $<HTMLButtonElement>('talk');
+talkBtn.addEventListener('pointerdown', (e) => {
+  talkBtn.setPointerCapture(e.pointerId);
+  talkBtn.classList.add('on');
+  void talkStart();
+});
+talkBtn.addEventListener('pointerup', () => {
+  talkBtn.classList.remove('on');
+  void talkStop();
+});
+
+async function wakeBuddy() {
+  const tabId = await activeTabId().catch(() => -1);
+  if (tabId >= 0) await toContent(tabId, { type: 'buddy' }).catch(() => undefined);
+}
+void wakeBuddy();
+chrome.tabs.onActivated.addListener(() => void wakeBuddy());
 
 deviceModelStatus().then((s) => {
   $('device').textContent = s === 'available' ? 'Gemini Nano is ready on this laptop.' : `Gemini Nano on this laptop: ${s}. Steps will use the cloud until it is ready.`;

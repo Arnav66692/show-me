@@ -5,6 +5,7 @@ export type ToContent =
   | { type: 'extract' }
   | { type: 'point'; id: number; say: string; source: Source; rerouted?: boolean }
   | { type: 'clear' }
+  | { type: 'buddy' }
   | { type: 'voice'; state: VoiceState }
   | { type: 'say'; text: string; source: Source };
 
