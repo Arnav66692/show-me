@@ -1,0 +1,6367 @@
+[
+ {
+  "task": 1,
+  "goal": "renew my car registration",
+  "snapshot": {
+   "title": "California DMV",
+   "url": "https://www.dmv.ca.gov/portal/",
+   "heading": "How Can We Help?",
+   "text": "Set up your MyDMV today. Save time, skip the line Have you moved in the last two years? Update your address before January 30. Set up your MyDMV today. Save time, skip the line Most DMV business can be started and/or completed online without visiting a DMV office. If you have a card, you have an account. Use MyDMV for faster, personalized online service. Renew your vehicle registration online from",
+   "elements": [
+    {
+     "id": 1,
+     "role": "button",
+     "label": "Ask DMV"
+    },
+    {
+     "id": 2,
+     "role": "link",
+     "label": "State of California",
+     "href": "https://www.ca.gov/"
+    },
+    {
+     "id": 3,
+     "role": "link",
+     "label": "REAL ID",
+     "href": "https://www.dmv.ca.gov/portal/driver-licenses-identification-cards/real-id/"
+    },
+    {
+     "id": 4,
+     "role": "link",
+     "label": "Online Services",
+     "href": "https://www.dmv.ca.gov/portal/dmv-online/"
+    },
+    {
+     "id": 5,
+     "role": "link",
+     "label": "MyDMV",
+     "href": "https://www.dmv.ca.gov/portal/mydmv"
+    },
+    {
+     "id": 6,
+     "role": "input:search",
+     "label": "Search to find a office, self-service kiosk, and community p",
+     "state": "empty",
+     "form": 2
+    },
+    {
+     "id": 7,
+     "role": "button",
+     "label": "Submit search form",
+     "form": 2
+    },
+    {
+     "id": 8,
+     "role": "link",
+     "label": "Learn More",
+     "href": "https://www.dmv.ca.gov/portal/mydmv-account/"
+    },
+    {
+     "id": 9,
+     "role": "link",
+     "label": "Renew Today",
+     "href": "https://www.dmv.ca.gov/portal/vehicle-registration/vehicle-registration-renewal"
+    },
+    {
+     "id": 10,
+     "role": "link",
+     "label": "Update Address",
+     "href": "https://www.dmv.ca.gov/portal/parking-placard-holders-update-address"
+    },
+    {
+     "id": 11,
+     "role": "button",
+     "label": "stop animation"
+    },
+    {
+     "id": 12,
+     "role": "button",
+     "label": "Carousel Page 1"
+    },
+    {
+     "id": 13,
+     "role": "button",
+     "label": "Carousel Page 2 (Current Slide)"
+    },
+    {
+     "id": 14,
+     "role": "button",
+     "label": "Carousel Page 3"
+    },
+    {
+     "id": 15,
+     "role": "input:text",
+     "label": "Search a topic",
+     "state": "empty",
+     "form": 3
+    },
+    {
+     "id": 16,
+     "role": "link",
+     "label": "Enjoy a New MyDMV Experience with Garage feature 1:33"
+    },
+    {
+     "id": 17,
+     "role": "link",
+     "label": "Claim Account or Log In",
+     "href": "https://www.dmv.ca.gov/portal/mydmv-account/"
+    },
+    {
+     "id": 18,
+     "role": "link",
+     "label": "Completing your vehicle registration has never been easier! "
+    },
+    {
+     "id": 19,
+     "role": "link",
+     "label": "Renew Registration",
+     "href": "https://www.dmv.ca.gov/portal/vehicle-registration/vehicle-registration-renewal/"
+    },
+    {
+     "id": 20,
+     "role": "link",
+     "label": "OL New Applicants 2:39"
+    },
+    {
+     "id": 21,
+     "role": "link",
+     "label": "Occupational Licensing Login",
+     "href": "https://www.dmv.ca.gov/portal/vehicle-industry-services/occupational-licensing/login/"
+    },
+    {
+     "id": 22,
+     "role": "link",
+     "label": "Find a Kiosk Near You",
+     "href": "https://www.dmv.ca.gov/portal/locations/kiosks/"
+    },
+    {
+     "id": 23,
+     "role": "link",
+     "label": "Find a DMV Partner Near You",
+     "href": "https://www.dmv.ca.gov/portal/locations/business-partners/"
+    },
+    {
+     "id": 24,
+     "role": "link",
+     "label": "Access Industry Services Hub",
+     "href": "https://www.dmv.ca.gov/portal/industry-services/"
+    },
+    {
+     "id": 25,
+     "role": "link",
+     "label": "New to California Guide",
+     "href": "https://www.dmv.ca.gov/portal/driver-education-and-safety/special-interest-driver-guides/new-to-california/"
+    },
+    {
+     "id": 26,
+     "role": "link",
+     "label": "Teen Driver Guide",
+     "href": "https://www.dmv.ca.gov/portal/teen-drivers/"
+    },
+    {
+     "id": 27,
+     "role": "link",
+     "label": "Senior Drivers Guide",
+     "href": "https://www.dmv.ca.gov/portal/driver-education-and-safety/special-interest-driver-guides/senior-drivers/"
+    },
+    {
+     "id": 28,
+     "role": "link",
+     "label": "People With Disabilities Guide",
+     "href": "https://www.dmv.ca.gov/portal/driver-education-and-safety/special-interest-driver-guides/people-with-disabilities/"
+    },
+    {
+     "id": 29,
+     "role": "link",
+     "label": "Veterans & Active Military Guide",
+     "href": "https://www.dmv.ca.gov/portal/driver-education-and-safety/special-interest-driver-guides/veterans-and-active-duty-military/"
+    },
+    {
+     "id": 30,
+     "role": "link",
+     "label": "Motorcyclists Guide",
+     "href": "https://www.dmv.ca.gov/portal/driver-education-and-safety/special-interest-driver-guides/motorcyclists-guide/"
+    },
+    {
+     "id": 31,
+     "role": "link",
+     "label": "Truck Drivers Guide",
+     "href": "https://www.dmv.ca.gov/portal/driver-education-and-safety/special-interest-driver-guides/truck-drivers/"
+    },
+    {
+     "id": 32,
+     "role": "link",
+     "label": "Boat & Vessel Owners Guide",
+     "href": "https://www.dmv.ca.gov/portal/driver-education-and-safety/special-interest-driver-guides/boat-vessel-owners/"
+    },
+    {
+     "id": 33,
+     "role": "link",
+     "label": "Bicyclists & Pedestrians Guide",
+     "href": "https://www.dmv.ca.gov/portal/driver-education-and-safety/special-interest-driver-guides/bicyclists-pedestrians/"
+    },
+    {
+     "id": 34,
+     "role": "button",
+     "label": "Yes, this page was helpful"
+    },
+    {
+     "id": 35,
+     "role": "button",
+     "label": "No, this page was not helpful"
+    },
+    {
+     "id": 36,
+     "role": "link",
+     "label": "About DMV",
+     "href": "https://www.dmv.ca.gov/portal/about-the-california-department-of-motor-vehicles/"
+    },
+    {
+     "id": 37,
+     "role": "link",
+     "label": "Privacy Policy",
+     "href": "https://www.dmv.ca.gov/portal/privacy-and-security/"
+    },
+    {
+     "id": 38,
+     "role": "link",
+     "label": "Cookie Policy",
+     "href": "https://www.dmv.ca.gov/portal/cookie-policy/"
+    },
+    {
+     "id": 39,
+     "role": "link",
+     "label": "Conditions of Use",
+     "href": "https://www.dmv.ca.gov/portal/conditions-of-use/"
+    },
+    {
+     "id": 40,
+     "role": "link",
+     "label": "Site Map",
+     "href": "https://www.dmv.ca.gov/portal/site-map/"
+    },
+    {
+     "id": 41,
+     "role": "link",
+     "label": "Accessibility",
+     "href": "https://www.dmv.ca.gov/portal/accessibility/"
+    },
+    {
+     "id": 42,
+     "role": "link",
+     "label": "Forms",
+     "href": "https://www.dmv.ca.gov/portal/forms/"
+    },
+    {
+     "id": 43,
+     "role": "button",
+     "label": "Close Form Filler"
+    },
+    {
+     "id": 44,
+     "role": "button",
+     "label": "Feedback"
+    }
+   ]
+  }
+ },
+ {
+  "task": 2,
+  "goal": "fill out the FAFSA for college",
+  "snapshot": {
+   "title": "Home | Federal Student Aid",
+   "url": "https://studentaid.gov/",
+   "heading": "Manage and Repay Your Federal Student Loans",
+   "text": "tab 1 of 4 selectedConsidering SchoolI'm thinking about going to college or a career school. I'm thinking about going to college or a career school. tab 2 of 4 In SchoolI'm in the process of earning a degree or certificate. I'm in the process of earning a degree or certificate. tab 3 of 4 ParentI want to help my child pay for college. I want to help my child pay for college. tab 4 of 4 In Repaymen",
+   "elements": [
+    {
+     "id": 1,
+     "role": "button",
+     "label": "Get Repayment Tips"
+    },
+    {
+     "id": 2,
+     "role": "button",
+     "label": "View Your Loans"
+    },
+    {
+     "id": 3,
+     "role": "link",
+     "label": "Compare Plans With Our Repayment Calculator >",
+     "href": "https://studentaid.gov/repayment-calculator"
+    },
+    {
+     "id": 4,
+     "role": "link",
+     "label": "Find Your Student Loan Servicer >",
+     "href": "https://studentaid.gov/manage-loans/repayment/servicers"
+    },
+    {
+     "id": 5,
+     "role": "link",
+     "label": "Apply for a Direct Consolidation Loan >",
+     "href": "https://studentaid.gov/loan-consolidation"
+    },
+    {
+     "id": 6,
+     "role": "link",
+     "label": "Apply for an Income-Driven Repayment Plan >",
+     "href": "https://studentaid.gov/idr"
+    },
+    {
+     "id": 7,
+     "role": "link",
+     "label": "Fill Out a FAFSA® Form >",
+     "href": "https://studentaid.gov/h/apply-for-aid/fafsa"
+    },
+    {
+     "id": 8,
+     "role": "button",
+     "label": "Apply for a PLUS Loan for Graduate School"
+    },
+    {
+     "id": 9,
+     "role": "button",
+     "label": "Complete a Loan Agreement (Master Promissory Note/MPN)"
+    },
+    {
+     "id": 10,
+     "role": "button",
+     "label": "Complete Loan Entrance Counseling"
+    },
+    {
+     "id": 11,
+     "role": "button",
+     "label": "Use Our Repayment Calculator"
+    },
+    {
+     "id": 12,
+     "role": "button",
+     "label": "Complete TEACH Grant Counseling and Agreement"
+    },
+    {
+     "id": 13,
+     "role": "button",
+     "label": "Complete Loan Exit Counseling"
+    },
+    {
+     "id": 14,
+     "role": "link",
+     "label": "Start Planning Early",
+     "href": "https://studentaid.gov/resources/prepare-for-college/checklists"
+    },
+    {
+     "id": 15,
+     "role": "link",
+     "label": "Fill Out the FAFSA® Form",
+     "href": "https://studentaid.gov/h/apply-for-aid/fafsa"
+    },
+    {
+     "id": 16,
+     "role": "link",
+     "label": "Review Your Aid Offer",
+     "href": "https://studentaid.gov/complete-aid-process/comparing-aid-offers"
+    },
+    {
+     "id": 17,
+     "role": "link",
+     "label": "Get Your Aid",
+     "href": "https://studentaid.gov/complete-aid-process/receive-aid"
+    },
+    {
+     "id": 18,
+     "role": "link",
+     "label": "Repay Your Loans",
+     "href": "https://studentaid.gov/h/manage-loans"
+    },
+    {
+     "id": 19,
+     "role": "button",
+     "label": "See More News and Events"
+    },
+    {
+     "id": 20,
+     "role": "link",
+     "label": "One Big Beautiful Bill Act Updates",
+     "href": "https://studentaid.gov/announcements-events/big-updates"
+    },
+    {
+     "id": 21,
+     "role": "link",
+     "label": "Exciting Announcement: Larger Temporary Interest Rate Reduct",
+     "href": "https://studentaid.gov/announcements-events/auto-pay-interest-rate-reduction"
+    },
+    {
+     "id": 22,
+     "role": "link",
+     "label": "2027–28 FAFSA® Form Now Available",
+     "href": "https://studentaid.gov/announcements-events/fafsa-support"
+    },
+    {
+     "id": 23,
+     "role": "button",
+     "label": "Read Articles"
+    }
+   ]
+  }
+ },
+ {
+  "task": 3,
+  "goal": "change my mailing address because I moved",
+  "snapshot": {
+   "title": "Welcome | USPS",
+   "url": "https://www.usps.com/",
+   "heading": "USPS.com Home Page",
+   "text": "Skip Quick Tools Links Quick Tools Track a Package Informed Delivery Find USPS Locations Buy Stamps Book Passport Appointment Schedule a Pickup Calculate a Price Look Up a ZIP Code™ Hold Mail Transit Time Map Change My Address Rent/Renew a PO Box Free Boxes Click-N-Ship Look Up HS Codes Track a Package Track a Package Informed Delivery Informed Delivery Find USPS Locations Find USPS Locations Buy ",
+   "elements": [
+    {
+     "id": 1,
+     "role": "link",
+     "label": "Locations",
+     "href": "https://tools.usps.com/locations/"
+    },
+    {
+     "id": 2,
+     "role": "link",
+     "label": "Support",
+     "href": "https://www.usps.com/help/contact-us.htm"
+    },
+    {
+     "id": 3,
+     "role": "link",
+     "label": "Informed Delivery",
+     "href": "https://informeddelivery.usps.com/"
+    },
+    {
+     "id": 4,
+     "role": "link",
+     "label": "Register / Sign In",
+     "href": "https://verified.usps.com/login"
+    },
+    {
+     "id": 5,
+     "role": "link",
+     "label": "Track a Package",
+     "href": "https://tools.usps.com/tracking/"
+    },
+    {
+     "id": 6,
+     "role": "link",
+     "label": "Find USPS Locations",
+     "href": "https://tools.usps.com/locations/"
+    },
+    {
+     "id": 7,
+     "role": "link",
+     "label": "Buy Stamps",
+     "href": "https://store.usps.com/store/stamps"
+    },
+    {
+     "id": 8,
+     "role": "link",
+     "label": "Book Passport Appointment",
+     "href": "https://tools.usps.com/rcas.htm"
+    },
+    {
+     "id": 9,
+     "role": "link",
+     "label": "Schedule a Pickup",
+     "href": "https://tools.usps.com/schedule-pickup-steps.htm"
+    },
+    {
+     "id": 10,
+     "role": "link",
+     "label": "Calculate a Price",
+     "href": "https://postcalc.usps.com/"
+    },
+    {
+     "id": 11,
+     "role": "link",
+     "label": "Look Up a ZIP Code™",
+     "href": "https://tools.usps.com/zip-code-lookup.htm"
+    },
+    {
+     "id": 12,
+     "role": "link",
+     "label": "Hold Mail",
+     "href": "https://holdmail.usps.com/holdmail/"
+    },
+    {
+     "id": 13,
+     "role": "link",
+     "label": "Transit Time Map",
+     "href": "https://www.usps.com/service-standards/"
+    },
+    {
+     "id": 14,
+     "role": "link",
+     "label": "Change My Address",
+     "href": "https://moversguide.usps.com/"
+    },
+    {
+     "id": 15,
+     "role": "link",
+     "label": "Rent/Renew a PO Box",
+     "href": "https://www.usps.com/manage/po-boxes.htm"
+    },
+    {
+     "id": 16,
+     "role": "link",
+     "label": "Free Boxes",
+     "href": "https://store.usps.com/store/results/free-shipping-supplies/shipping-supplies/_/N-alnx4jZ7d0v8v"
+    },
+    {
+     "id": 17,
+     "role": "link",
+     "label": "Click-N-Ship",
+     "href": "https://cns.usps.com/"
+    },
+    {
+     "id": 18,
+     "role": "link",
+     "label": "Look Up HS Codes",
+     "href": "https://tools.usps.com/hscode"
+    },
+    {
+     "id": 19,
+     "role": "link",
+     "label": "Send",
+     "href": "https://www.usps.com/ship/"
+    },
+    {
+     "id": 20,
+     "role": "link",
+     "label": "Stamps & Supplies",
+     "href": "https://store.usps.com/store/"
+    },
+    {
+     "id": 21,
+     "role": "link",
+     "label": "Tracking",
+     "href": "https://tools.usps.com/tracking/"
+    },
+    {
+     "id": 22,
+     "role": "link",
+     "label": "Sending",
+     "href": "https://www.usps.com/ship/"
+    },
+    {
+     "id": 23,
+     "role": "link",
+     "label": "Sending Mail",
+     "href": "https://www.usps.com/ship/letters.htm"
+    },
+    {
+     "id": 24,
+     "role": "link",
+     "label": "Sending Packages",
+     "href": "https://www.usps.com/ship/packages.htm"
+    },
+    {
+     "id": 25,
+     "role": "link",
+     "label": "Insurance & Extra Services",
+     "href": "https://www.usps.com/ship/insurance-extra-services.htm"
+    },
+    {
+     "id": 26,
+     "role": "link",
+     "label": "Shipping Restrictions",
+     "href": "https://www.usps.com/ship/shipping-restrictions.htm"
+    },
+    {
+     "id": 27,
+     "role": "link",
+     "label": "Online Shipping",
+     "href": "https://www.usps.com/ship/online-shipping.htm"
+    },
+    {
+     "id": 28,
+     "role": "link",
+     "label": "Ship to USPS Smart Locker",
+     "href": "https://www.usps.com/smart-lockers/package-shippers.htm"
+    },
+    {
+     "id": 29,
+     "role": "link",
+     "label": "Label Broker",
+     "href": "https://www.usps.com/ship/label-broker.htm"
+    },
+    {
+     "id": 30,
+     "role": "link",
+     "label": "Custom Mail, Cards, & Envelopes",
+     "href": "https://www.usps.com/ship/custom-mail.htm"
+    },
+    {
+     "id": 31,
+     "role": "link",
+     "label": "Postage Prices",
+     "href": "https://www.usps.com/business/prices.htm"
+    },
+    {
+     "id": 32,
+     "role": "link",
+     "label": "Mail & Shipping Services",
+     "href": "https://www.usps.com/ship/mail-shipping-services.htm"
+    },
+    {
+     "id": 33,
+     "role": "link",
+     "label": "Priority Mail Express",
+     "href": "https://www.usps.com/ship/priority-mail-express.htm"
+    },
+    {
+     "id": 34,
+     "role": "link",
+     "label": "Priority Mail",
+     "href": "https://www.usps.com/ship/priority-mail.htm"
+    },
+    {
+     "id": 35,
+     "role": "link",
+     "label": "USPS Ground Advantage",
+     "href": "https://www.usps.com/ship/ground-advantage.htm"
+    },
+    {
+     "id": 36,
+     "role": "link",
+     "label": "First-Class Mail",
+     "href": "https://www.usps.com/ship/first-class-mail.htm"
+    },
+    {
+     "id": 37,
+     "role": "link",
+     "label": "Military & Diplomatic Mail",
+     "href": "https://www.usps.com/ship/apo-fpo-dpo.htm"
+    },
+    {
+     "id": 38,
+     "role": "link",
+     "label": "Redirecting a Package",
+     "href": "https://www.usps.com/manage/package-intercept.htm"
+    },
+    {
+     "id": 39,
+     "role": "link",
+     "label": "Money Orders",
+     "href": "https://www.usps.com/shop/money-orders.htm"
+    },
+    {
+     "id": 40,
+     "role": "link",
+     "label": "Filing a Claim",
+     "href": "https://www.usps.com/help/claims.htm"
+    },
+    {
+     "id": 41,
+     "role": "link",
+     "label": "Requesting a Refund",
+     "href": "https://www.usps.com/help/refunds.htm"
+    },
+    {
+     "id": 42,
+     "role": "link",
+     "label": "Print and ship from home. Start Click-N-Ship.",
+     "href": "https://www.usps.com/ship/go-now.htm"
+    },
+    {
+     "id": 43,
+     "role": "input:text",
+     "label": "Search USPS.com",
+     "state": "empty",
+     "form": 1
+    },
+    {
+     "id": 44,
+     "role": "input:submit",
+     "label": "Search",
+     "form": 1
+    },
+    {
+     "id": 45,
+     "role": "link",
+     "label": "Receive",
+     "href": "https://www.usps.com/manage/"
+    },
+    {
+     "id": 46,
+     "role": "link",
+     "label": "Intercept a Package",
+     "href": "https://retail-pi.usps.com/retailpi/actions/index.action"
+    },
+    {
+     "id": 47,
+     "role": "link",
+     "label": "Schedule a Redelivery",
+     "href": "https://tools.usps.com/redelivery.htm"
+    },
+    {
+     "id": 48,
+     "role": "link",
+     "label": "Change of Address",
+     "href": "https://moversguide.usps.com/"
+    },
+    {
+     "id": 49,
+     "role": "link",
+     "label": "Rent or Renew PO Box",
+     "href": "https://www.usps.com/manage/po-boxes.htm"
+    },
+    {
+     "id": 50,
+     "role": "link",
+     "label": "Managing Mail",
+     "href": "https://www.usps.com/manage/"
+    },
+    {
+     "id": 51,
+     "role": "link",
+     "label": "Forwarding Mail",
+     "href": "https://www.usps.com/manage/forward.htm"
+    },
+    {
+     "id": 52,
+     "role": "link",
+     "label": "USPS Smart Lockers",
+     "href": "https://www.usps.com/smart-lockers/package-recipients.htm"
+    },
+    {
+     "id": 53,
+     "role": "link",
+     "label": "PO Boxes",
+     "href": "https://www.usps.com/manage/po-boxes.htm"
+    },
+    {
+     "id": 54,
+     "role": "link",
+     "label": "Mailbox Guidelines",
+     "href": "https://www.usps.com/manage/mailboxes.htm"
+    },
+    {
+     "id": 55,
+     "role": "link",
+     "label": "Mail for the Deceased",
+     "href": "https://www.usps.com/manage/mail-for-deceased.htm"
+    },
+    {
+     "id": 56,
+     "role": "link",
+     "label": "Shop",
+     "href": "https://store.usps.com/store"
+    },
+    {
+     "id": 57,
+     "role": "link",
+     "label": "Stamps",
+     "href": "https://store.usps.com/store/stamps"
+    },
+    {
+     "id": 58,
+     "role": "link",
+     "label": "Shipping Supplies",
+     "href": "https://store.usps.com/store/shipping-supplies"
+    },
+    {
+     "id": 59,
+     "role": "link",
+     "label": "Cards & Envelopes",
+     "href": "https://store.usps.com/store/cards-envelopes"
+    },
+    {
+     "id": 60,
+     "role": "link",
+     "label": "Personalized Stamped Envelopes",
+     "href": "https://store.usps.com/store/pse/"
+    },
+    {
+     "id": 61,
+     "role": "link",
+     "label": "Collectors",
+     "href": "https://store.usps.com/store/collectors"
+    },
+    {
+     "id": 62,
+     "role": "link",
+     "label": "Gifts",
+     "href": "https://store.usps.com/store/gifts"
+    },
+    {
+     "id": 63,
+     "role": "link",
+     "label": "Business Supplies",
+     "href": "https://store.usps.com/store/business-supplies"
+    },
+    {
+     "id": 64,
+     "role": "link",
+     "label": "Returns & Exchanges",
+     "href": "https://www.usps.com/shop/returns-exchanges.htm"
+    },
+    {
+     "id": 65,
+     "role": "link",
+     "label": "Shop Forever Stamps. Shop now.",
+     "href": "https://www.usps.com/store/go-now.htm"
+    },
+    {
+     "id": 66,
+     "role": "input:text",
+     "label": "Search the Postal Store: Keyword or SKU",
+     "state": "empty",
+     "form": 3
+    },
+    {
+     "id": 67,
+     "role": "link",
+     "label": "Business",
+     "href": "https://www.usps.com/business/"
+    },
+    {
+     "id": 68,
+     "role": "link",
+     "label": "Calculate a Business Price",
+     "href": "https://postcalc.usps.com/business"
+    },
+    {
+     "id": 69,
+     "role": "link",
+     "label": "Every Door Direct Mail",
+     "href": "https://eddm.usps.com/eddm/customer/routeSearch.action"
+    },
+    {
+     "id": 70,
+     "role": "link",
+     "label": "Grow your business with Every Door Direct Mail. Try EDDM now",
+     "href": "https://www.usps.com/business/go-now.htm"
+    },
+    {
+     "id": 71,
+     "role": "link",
+     "label": "Business Shipping",
+     "href": "https://www.usps.com/business/business-shipping.htm"
+    },
+    {
+     "id": 72,
+     "role": "link",
+     "label": "Ground Advantage for Business",
+     "href": "https://www.usps.com/business/ground-advantage.htm"
+    },
+    {
+     "id": 73,
+     "role": "link",
+     "label": "Advertising with Mail",
+     "href": "https://www.usps.com/business/advertise-with-mail.htm"
+    },
+    {
+     "id": 74,
+     "role": "link",
+     "label": "Using EDDM",
+     "href": "https://www.usps.com/business/every-door-direct-mail.htm"
+    },
+    {
+     "id": 75,
+     "role": "link",
+     "label": "Mailing & Printing Services",
+     "href": "https://www.usps.com/business/vendors.htm"
+    },
+    {
+     "id": 76,
+     "role": "link",
+     "label": "Customized Direct Mail",
+     "href": "https://www.usps.com/business/customized-direct-mail.htm"
+    },
+    {
+     "id": 77,
+     "role": "link",
+     "label": "Political Mail",
+     "href": "https://www.usps.com/business/political-mail.htm"
+    },
+    {
+     "id": 78,
+     "role": "link",
+     "label": "Promotions & Incentives",
+     "href": "https://www.usps.com/business/promotions-incentives.htm"
+    },
+    {
+     "id": 79,
+     "role": "link",
+     "label": "Informed Delivery Marketing",
+     "href": "https://www.usps.com/business/informed-delivery.htm"
+    },
+    {
+     "id": 80,
+     "role": "link",
+     "label": "USPS Connect",
+     "href": "https://www.usps.com/business/connect/"
+    },
+    {
+     "id": 81,
+     "role": "link",
+     "label": "eCommerce",
+     "href": "https://www.usps.com/business/connect/ecommerce.htm"
+    },
+    {
+     "id": 82,
+     "role": "link",
+     "label": "Local",
+     "href": "https://www.usps.com/business/connect/local.htm"
+    },
+    {
+     "id": 83,
+     "role": "link",
+     "label": "Postage Options",
+     "href": "https://www.usps.com/business/postage-options.htm"
+    },
+    {
+     "id": 84,
+     "role": "link",
+     "label": "Verifying Postage",
+     "href": "https://www.usps.com/business/verify-postage.htm"
+    },
+    {
+     "id": 85,
+     "role": "link",
+     "label": "Returns Services",
+     "href": "https://www.usps.com/business/return-services.htm"
+    },
+    {
+     "id": 86,
+     "role": "link",
+     "label": "Label Broker for Business",
+     "href": "https://www.usps.com/business/label-broker.htm"
+    },
+    {
+     "id": 87,
+     "role": "link",
+     "label": "International Business Shipping",
+     "href": "https://www.usps.com/business/international-shipping.htm"
+    },
+    {
+     "id": 88,
+     "role": "link",
+     "label": "Managing Business Mail",
+     "href": "https://www.usps.com/business/manage-mail.htm"
+    },
+    {
+     "id": 89,
+     "role": "link",
+     "label": "USPS & Web Tools APIs",
+     "href": "https://www.usps.com/business/web-tools-apis/"
+    },
+    {
+     "id": 90,
+     "role": "link",
+     "label": "Prices",
+     "href": "https://www.usps.com/business/prices.htm"
+    },
+    {
+     "id": 91,
+     "role": "link",
+     "label": "International",
+     "href": "https://www.usps.com/international/"
+    },
+    {
+     "id": 92,
+     "role": "link",
+     "label": "Calculate International Prices",
+     "href": "https://postcalc.usps.com/"
+    },
+    {
+     "id": 93,
+     "role": "link",
+     "label": "Print International Labels",
+     "href": "https://cns.usps.com/"
+    },
+    {
+     "id": 94,
+     "role": "link",
+     "label": "Print Customs Forms",
+     "href": "https://cfo.usps.com/cfo-web/labelInformation.html"
+    },
+    {
+     "id": 95,
+     "role": "link",
+     "label": "Use our online scheduler to make a passport appointment. Sch",
+     "href": "https://www.usps.com/international/go-now.htm"
+    },
+    {
+     "id": 96,
+     "role": "link",
+     "label": "International Sending",
+     "href": "https://www.usps.com/international/"
+    },
+    {
+     "id": 97,
+     "role": "link",
+     "label": "How to Send a Letter Internationally",
+     "href": "https://www.usps.com/international/letters.htm"
+    },
+    {
+     "id": 98,
+     "role": "link",
+     "label": "How to Send a Package Internationally",
+     "href": "https://www.usps.com/international/preparing-international-shipments.htm"
+    },
+    {
+     "id": 99,
+     "role": "link",
+     "label": "International Shipping Restrictions",
+     "href": "https://www.usps.com/international/shipping-restrictions.htm"
+    },
+    {
+     "id": 100,
+     "role": "link",
+     "label": "Shipping Internationally Online",
+     "href": "https://www.usps.com/international/international-how-to.htm"
+    },
+    {
+     "id": 101,
+     "role": "link",
+     "label": "International Insurance & Extra Services",
+     "href": "https://www.usps.com/international/insurance-extra-services.htm"
+    },
+    {
+     "id": 102,
+     "role": "link",
+     "label": "Completing Customs Forms",
+     "href": "https://www.usps.com/international/customs-forms.htm"
+    },
+    {
+     "id": 103,
+     "role": "link",
+     "label": "Sending Money Abroad",
+     "href": "https://www.usps.com/international/money-transfers.htm"
+    },
+    {
+     "id": 104,
+     "role": "link",
+     "label": "Passports",
+     "href": "https://www.usps.com/international/passports.htm"
+    },
+    {
+     "id": 105,
+     "role": "link",
+     "label": "Comparing International Shipping Services",
+     "href": "https://www.usps.com/international/mail-shipping-services.htm"
+    },
+    {
+     "id": 106,
+     "role": "link",
+     "label": "Priority Mail Express International",
+     "href": "https://www.usps.com/international/priority-mail-express-international.htm"
+    },
+    {
+     "id": 107,
+     "role": "link",
+     "label": "Priority Mail International",
+     "href": "https://www.usps.com/international/priority-mail-international.htm"
+    },
+    {
+     "id": 108,
+     "role": "link",
+     "label": "First-Class Package International Service",
+     "href": "https://www.usps.com/international/first-class-package-international-service.htm"
+    },
+    {
+     "id": 109,
+     "role": "link",
+     "label": "First-Class Mail International",
+     "href": "https://www.usps.com/international/first-class-mail-international.htm"
+    },
+    {
+     "id": 110,
+     "role": "link",
+     "label": "Filing an International Claim",
+     "href": "https://www.usps.com/help/international-claims.htm"
+    },
+    {
+     "id": 111,
+     "role": "link",
+     "label": "Requesting an International Refund",
+     "href": "https://www.usps.com/help/international-refunds.htm"
+    },
+    {
+     "id": 112,
+     "role": "link",
+     "label": "Help",
+     "href": "https://faq.usps.com/s/"
+    },
+    {
+     "id": 113,
+     "role": "link",
+     "label": "FAQs",
+     "href": "https://faq.usps.com/s/"
+    },
+    {
+     "id": 114,
+     "role": "link",
+     "label": "Finding Missing Mail",
+     "href": "https://www.usps.com/help/missing-mail.htm"
+    },
+    {
+     "id": 115,
+     "role": "link",
+     "label": "PO BOXES",
+     "href": "https://www.usps.com/search/results.htm"
+    },
+    {
+     "id": 116,
+     "role": "link",
+     "label": "PASSPORTS",
+     "href": "https://www.usps.com/search/results.htm"
+    },
+    {
+     "id": 117,
+     "role": "link",
+     "label": "FREE BOXES",
+     "href": "https://www.usps.com/search/results.htm"
+    },
+    {
+     "id": 118,
+     "role": "input:text",
+     "label": "Enter Search term for Search USPS.com",
+     "state": "empty",
+     "form": 7
+    },
+    {
+     "id": 119,
+     "role": "link",
+     "label": "Order Now",
+     "href": "https://store.usps.com/store/shipping-supplies/readypost-packaging/free-shipping-supplies/_/N-fnpz4fZalnx4j"
+    },
+    {
+     "id": 120,
+     "role": "input:text",
+     "label": "USPS.com Search Bar",
+     "state": "empty",
+     "form": 9
+    }
+   ]
+  }
+ },
+ {
+  "task": 4,
+  "goal": "I lost my social security card and need a new one",
+  "snapshot": {
+   "title": "The United States Social Security Administration",
+   "url": "https://www.ssa.gov/",
+   "text": "With a secure my Social Security account, you can get services and manage your benefits—anywhere, anytime. Sign in or create an account Get a benefits estimate Sign in to calculate your benefits estimate. Check eligibility See what benefits you may qualify for. Then, we'll tell you how to apply. Check your status See where you are in your application or appeal process. Replace your card Find the b",
+   "elements": [
+    {
+     "id": 1,
+     "role": "button",
+     "label": "Here's how you know"
+    },
+    {
+     "id": 2,
+     "role": "link",
+     "label": "Social Security's digital-first strategy delivers best perfo",
+     "href": "https://www.ssa.gov/wins/"
+    },
+    {
+     "id": 3,
+     "role": "button",
+     "label": "Benefits"
+    },
+    {
+     "id": 4,
+     "role": "button",
+     "label": "Medicare"
+    },
+    {
+     "id": 5,
+     "role": "button",
+     "label": "Card & record"
+    },
+    {
+     "id": 6,
+     "role": "input:search",
+     "label": "Search",
+     "state": "empty",
+     "form": 1
+    },
+    {
+     "id": 7,
+     "role": "input:submit",
+     "label": "Search",
+     "form": 1
+    },
+    {
+     "id": 8,
+     "role": "link",
+     "label": "Español",
+     "href": "https://www.ssa.gov/es"
+    },
+    {
+     "id": 9,
+     "role": "link",
+     "label": "Sign in",
+     "href": "https://secure.ssa.gov/RIL/SiView.action"
+    },
+    {
+     "id": 10,
+     "role": "link",
+     "label": "Sign in or create an account",
+     "href": "https://www.ssa.gov/myaccount/"
+    },
+    {
+     "id": 11,
+     "role": "link",
+     "label": "Get a benefits estimate",
+     "href": "https://www.ssa.gov/prepare/get-benefits-estimate"
+    },
+    {
+     "id": 12,
+     "role": "link",
+     "label": "Check eligibility",
+     "href": "https://www.ssa.gov/prepare/check-eligibility-for-benefits"
+    },
+    {
+     "id": 13,
+     "role": "link",
+     "label": "Check your status",
+     "href": "https://www.ssa.gov/apply/check-application-or-appeal-status"
+    },
+    {
+     "id": 14,
+     "role": "link",
+     "label": "Replace your card",
+     "href": "https://www.ssa.gov/number-card/replace-card"
+    },
+    {
+     "id": 15,
+     "role": "link",
+     "label": "Approaching age 65 (Medicare eligibility)",
+     "href": "https://www.ssa.gov/medicare/plan/when-to-sign-up"
+    },
+    {
+     "id": 16,
+     "role": "link",
+     "label": "Approaching Retirement",
+     "href": "https://www.ssa.gov/retirement/plan-for-retirement"
+    },
+    {
+     "id": 17,
+     "role": "link",
+     "label": "Becoming an adult",
+     "href": "https://www.ssa.gov/life-events/becoming-adult"
+    },
+    {
+     "id": 18,
+     "role": "link",
+     "label": "Disability, injury, or illness",
+     "href": "https://www.ssa.gov/disability"
+    },
+    {
+     "id": 19,
+     "role": "link",
+     "label": "Staying at a medical facility",
+     "href": "https://www.ssa.gov/life-events/staying-medical-facility"
+    },
+    {
+     "id": 20,
+     "role": "link",
+     "label": "Need help managing money",
+     "href": "https://www.ssa.gov/life-events/need-help-managing-money"
+    },
+    {
+     "id": 21,
+     "role": "link",
+     "label": "Immigration",
+     "href": "https://www.ssa.gov/personal-record/update-citizenship-or-immigration-status"
+    },
+    {
+     "id": 22,
+     "role": "link",
+     "label": "Incarceration",
+     "href": "https://www.ssa.gov/life-events/incarceration"
+    },
+    {
+     "id": 23,
+     "role": "link",
+     "label": "Name change",
+     "href": "https://www.ssa.gov/life-events/change-name"
+    },
+    {
+     "id": 24,
+     "role": "link",
+     "label": "Contact information change",
+     "href": "https://www.ssa.gov/life-events/update-contact-information"
+    },
+    {
+     "id": 25,
+     "role": "link",
+     "label": "Communication preferences",
+     "href": "https://www.ssa.gov/personal-record/communication-preferences"
+    },
+    {
+     "id": 26,
+     "role": "link",
+     "label": "Apply for benefits",
+     "href": "https://www.ssa.gov/apply"
+    },
+    {
+     "id": 27,
+     "role": "link",
+     "label": "Make an appointment",
+     "href": "https://www.ssa.gov/manage-benefits/make-an-appointment"
+    },
+    {
+     "id": 28,
+     "role": "link",
+     "label": "Find an office",
+     "href": "https://www.ssa.gov/locator"
+    },
+    {
+     "id": 29,
+     "role": "link",
+     "label": "Continue an application",
+     "href": "https://www.ssa.gov/apply/return-saved-application"
+    },
+    {
+     "id": 30,
+     "role": "link",
+     "label": "Appeal a decision",
+     "href": "https://www.ssa.gov/apply/appeal-decision-we-made"
+    },
+    {
+     "id": 31,
+     "role": "link",
+     "label": "Protect yourself from scams",
+     "href": "https://www.ssa.gov/scam"
+    },
+    {
+     "id": 32,
+     "role": "link",
+     "label": "Get benefit verification letter",
+     "href": "https://www.ssa.gov/manage-benefits/get-benefit-letter"
+    },
+    {
+     "id": 33,
+     "role": "link",
+     "label": "Get tax form (1099/1042S)",
+     "href": "https://www.ssa.gov/manage-benefits/get-tax-form-10991042s"
+    },
+    {
+     "id": 34,
+     "role": "link",
+     "label": "Submit forms & upload documents",
+     "href": "https://www.ssa.gov/manage-benefits/submit-forms-upload-documents"
+    },
+    {
+     "id": 35,
+     "role": "link",
+     "label": "Update direct deposit",
+     "href": "https://www.ssa.gov/manage-benefits/update-direct-deposit"
+    },
+    {
+     "id": 36,
+     "role": "link",
+     "label": "Resolve an overpayment",
+     "href": "https://www.ssa.gov/manage-benefits/resolve-overpayment"
+    },
+    {
+     "id": 37,
+     "role": "link",
+     "label": "Request to withhold taxes",
+     "href": "https://www.ssa.gov/manage-benefits/request-withhold-taxes"
+    },
+    {
+     "id": 38,
+     "role": "link",
+     "label": "View benefit payment schedule",
+     "href": "https://www.ssa.gov/manage-benefits/view-benefit-payment-schedule"
+    },
+    {
+     "id": 39,
+     "role": "link",
+     "label": "Replace card",
+     "href": "https://www.ssa.gov/number-card/replace-card"
+    },
+    {
+     "id": 40,
+     "role": "link",
+     "label": "Request a number for the first time",
+     "href": "https://www.ssa.gov/number-card/request-number-first-time"
+    },
+    {
+     "id": 41,
+     "role": "link",
+     "label": "Report a stolen number",
+     "href": "https://www.ssa.gov/number-card/report-stolen-number"
+    },
+    {
+     "id": 42,
+     "role": "link",
+     "label": "Change name",
+     "href": "https://www.ssa.gov/life-events/change-name"
+    },
+    {
+     "id": 43,
+     "role": "link",
+     "label": "Update contact information",
+     "href": "https://www.ssa.gov/life-events/update-contact-information"
+    },
+    {
+     "id": 44,
+     "role": "link",
+     "label": "Update citizenship or immigration status",
+     "href": "https://www.ssa.gov/personal-record/update-citizenship-or-immigration-status"
+    },
+    {
+     "id": 45,
+     "role": "link",
+     "label": "Report a death",
+     "href": "https://www.ssa.gov/personal-record/when-someone-dies"
+    },
+    {
+     "id": 46,
+     "role": "link",
+     "label": "Businesses and employers",
+     "href": "https://www.ssa.gov/employer"
+    },
+    {
+     "id": 47,
+     "role": "link",
+     "label": "Representative payees",
+     "href": "https://www.ssa.gov/payee"
+    },
+    {
+     "id": 48,
+     "role": "link",
+     "label": "Appointed representatives",
+     "href": "https://www.ssa.gov/representation"
+    },
+    {
+     "id": 49,
+     "role": "link",
+     "label": "Government services",
+     "href": "https://www.ssa.gov/government-services"
+    },
+    {
+     "id": 50,
+     "role": "link",
+     "label": "See how we're doing",
+     "href": "https://www.ssa.gov/ssa-performance"
+    },
+    {
+     "id": 51,
+     "role": "link",
+     "label": "Learn more",
+     "href": "https://www.ssa.gov/myaccount/account-faqs-and-help.html"
+    },
+    {
+     "id": 52,
+     "role": "link",
+     "label": "Visit our FAQs",
+     "href": "https://www.ssa.gov/faqs/en/"
+    },
+    {
+     "id": 53,
+     "role": "button",
+     "label": "Previous"
+    },
+    {
+     "id": 54,
+     "role": "button",
+     "label": "Slide Slide 1 of 5 of 5"
+    },
+    {
+     "id": 55,
+     "role": "button",
+     "label": "Slide Slide 2 of 5 of 5"
+    },
+    {
+     "id": 56,
+     "role": "button",
+     "label": "Slide Slide 3 of 5 of 5"
+    },
+    {
+     "id": 57,
+     "role": "button",
+     "label": "Slide Slide 4 of 5 of 5"
+    },
+    {
+     "id": 58,
+     "role": "button",
+     "label": "Slide Slide 5 of 5 of 5"
+    },
+    {
+     "id": 59,
+     "role": "button",
+     "label": "Next"
+    },
+    {
+     "id": 60,
+     "role": "link",
+     "label": "Social Security Administration Releases Fiscal Year 2026 Age",
+     "href": "https://www.ssa.gov/news/en/press/releases/2026-11-19.html"
+    },
+    {
+     "id": 61,
+     "role": "link",
+     "label": "Visit our Communications Corner",
+     "href": "https://www.ssa.gov/news/en/"
+    },
+    {
+     "id": 62,
+     "role": "link",
+     "label": "Social Security on Facebook",
+     "href": "https://www.facebook.com/socialsecurity/posts"
+    },
+    {
+     "id": 63,
+     "role": "link",
+     "label": "Social Security on Twitter",
+     "href": "https://x.com/socialsecurity"
+    },
+    {
+     "id": 64,
+     "role": "link",
+     "label": "Social Security on Youtube",
+     "href": "https://www.youtube.com/user/socialsecurityonline"
+    },
+    {
+     "id": 65,
+     "role": "link",
+     "label": "Social Security on Instagram",
+     "href": "https://www.instagram.com/socialsecurity"
+    },
+    {
+     "id": 66,
+     "role": "link",
+     "label": "Social Security on LinkedIn",
+     "href": "https://www.linkedin.com/company/ssa"
+    },
+    {
+     "id": 67,
+     "role": "link",
+     "label": "Contact us",
+     "href": "https://www.ssa.gov/agency/contact/"
+    },
+    {
+     "id": 68,
+     "role": "link",
+     "label": "FAQs",
+     "href": "https://www.ssa.gov/faqs/en/"
+    },
+    {
+     "id": 69,
+     "role": "link",
+     "label": "Forms",
+     "href": "https://www.ssa.gov/forms/"
+    },
+    {
+     "id": 70,
+     "role": "link",
+     "label": "Publications",
+     "href": "https://www.ssa.gov/pubs/"
+    },
+    {
+     "id": 71,
+     "role": "link",
+     "label": "Report fraud",
+     "href": "https://secure.ssa.gov/oig/fraud/"
+    },
+    {
+     "id": 72,
+     "role": "link",
+     "label": "Other languages",
+     "href": "https://www.ssa.gov/multilanguage/"
+    },
+    {
+     "id": 73,
+     "role": "link",
+     "label": "Plain language",
+     "href": "https://www.ssa.gov/agency/plain-language"
+    },
+    {
+     "id": 74,
+     "role": "link",
+     "label": "Employers & businesses",
+     "href": "https://www.ssa.gov/employer/"
+    },
+    {
+     "id": 75,
+     "role": "link",
+     "label": "Government agencies",
+     "href": "https://www.ssa.gov/about-ssa/agency-resources#government-agencies"
+    },
+    {
+     "id": 76,
+     "role": "link",
+     "label": "Other groups",
+     "href": "https://www.ssa.gov/about-ssa/agency-resources#other-groups"
+    },
+    {
+     "id": 77,
+     "role": "link",
+     "label": "Representatives",
+     "href": "https://www.ssa.gov/about-ssa/agency-resources#representatives"
+    },
+    {
+     "id": 78,
+     "role": "link",
+     "label": "Careers",
+     "href": "https://www.ssa.gov/careers/"
+    },
+    {
+     "id": 79,
+     "role": "link",
+     "label": "Chief actuary data",
+     "href": "https://www.ssa.gov/OACT/"
+    },
+    {
+     "id": 80,
+     "role": "link",
+     "label": "Communications",
+     "href": "https://www.ssa.gov/about-ssa/agency-resources#communications"
+    },
+    {
+     "id": 81,
+     "role": "link",
+     "label": "Financial reports",
+     "href": "https://www.ssa.gov/finance/"
+    },
+    {
+     "id": 82,
+     "role": "link",
+     "label": "Initiatives",
+     "href": "https://www.ssa.gov/about-ssa/agency-resources#initiatives"
+    },
+    {
+     "id": 83,
+     "role": "link",
+     "label": "Research & policy",
+     "href": "https://www.ssa.gov/about-ssa/agency-resources#research-policy"
+    },
+    {
+     "id": 84,
+     "role": "link",
+     "label": "Social Security Administration",
+     "href": "https://ssa.gov/"
+    },
+    {
+     "id": 85,
+     "role": "link",
+     "label": "About SSA",
+     "href": "https://www.ssa.gov/about-ssa"
+    },
+    {
+     "id": 86,
+     "role": "link",
+     "label": "Civil rights and compliance",
+     "href": "https://www.ssa.gov/eeo"
+    },
+    {
+     "id": 87,
+     "role": "link",
+     "label": "Privacy policy",
+     "href": "https://www.ssa.gov/agency/privacy.html"
+    },
+    {
+     "id": 88,
+     "role": "link",
+     "label": "Office of the Inspector General",
+     "href": "https://oig.ssa.gov/"
+    },
+    {
+     "id": 89,
+     "role": "link",
+     "label": "Accessibility statement",
+     "href": "https://www.ssa.gov/accessibility/"
+    },
+    {
+     "id": 90,
+     "role": "link",
+     "label": "FOIA requests",
+     "href": "https://www.ssa.gov/foia/"
+    },
+    {
+     "id": 91,
+     "role": "link",
+     "label": "Performance reports",
+     "href": "https://ssa.gov/agency/performance/"
+    },
+    {
+     "id": 92,
+     "role": "link",
+     "label": "System status",
+     "href": "https://status.ssa.gov/"
+    },
+    {
+     "id": 93,
+     "role": "link",
+     "label": "Visit USA.gov",
+     "href": "https://usa.gov/"
+    }
+   ]
+  }
+ },
+ {
+  "task": 5,
+  "goal": "check where my tax refund is",
+  "snapshot": {
+   "title": "Internal Revenue Service | An official website of the United States government",
+   "url": "https://www.irs.gov/",
+   "text": "Jumpstart your child's financial future. Visit trumpaccounts.gov Refund status Tax records Payments Notifications Create account Access your tax records, check refund status, make payments, view balance and opt in to digital notices Answer a few questions to find your options to resolve a tax debt. Make a payment, apply for a payment plan, and find other options to pay a tax debt. Explore your fre",
+   "elements": [
+    {
+     "id": 1,
+     "role": "button",
+     "label": "Here's how you know"
+    },
+    {
+     "id": 2,
+     "role": "input:search",
+     "label": "Search IRS tasks, forms, and answers",
+     "state": "empty"
+    },
+    {
+     "id": 3,
+     "role": "button",
+     "label": "Sign in"
+    },
+    {
+     "id": 4,
+     "role": "link",
+     "label": "File",
+     "href": "https://www.irs.gov/filing"
+    },
+    {
+     "id": 5,
+     "role": "link",
+     "label": "Pay",
+     "href": "https://www.irs.gov/payments"
+    },
+    {
+     "id": 6,
+     "role": "link",
+     "label": "Refunds",
+     "href": "https://www.irs.gov/refunds"
+    },
+    {
+     "id": 7,
+     "role": "link",
+     "label": "Credits & Deductions",
+     "href": "https://www.irs.gov/credits-and-deductions"
+    },
+    {
+     "id": 8,
+     "role": "link",
+     "label": "Forms",
+     "href": "https://www.irs.gov/forms-instructions"
+    },
+    {
+     "id": 9,
+     "role": "link",
+     "label": "Report Fraud",
+     "href": "https://www.irs.gov/help/report-fraud"
+    },
+    {
+     "id": 10,
+     "role": "link",
+     "label": "Help",
+     "href": "https://www.irs.gov/help/let-us-help-you"
+    },
+    {
+     "id": 11,
+     "role": "link",
+     "label": "News",
+     "href": "https://www.irs.gov/newsroom"
+    },
+    {
+     "id": 12,
+     "role": "link",
+     "label": "Tax Pros",
+     "href": "https://www.irs.gov/tax-professionals"
+    },
+    {
+     "id": 13,
+     "role": "button",
+     "label": "English"
+    },
+    {
+     "id": 14,
+     "role": "link",
+     "label": "trumpaccounts.gov",
+     "href": "https://trumpaccounts.gov/"
+    },
+    {
+     "id": 15,
+     "role": "button",
+     "label": "Dismiss banner"
+    },
+    {
+     "id": 16,
+     "role": "link",
+     "label": "Create account",
+     "href": "https://www.irs.gov/your-account"
+    },
+    {
+     "id": 17,
+     "role": "link",
+     "label": "Get the official IRS app",
+     "href": "https://www.irs.gov/help/app"
+    },
+    {
+     "id": 18,
+     "role": "link",
+     "label": "Try the tax debt help tool",
+     "href": "https://www.irs.gov/payments/get-help-with-tax-debt"
+    },
+    {
+     "id": 19,
+     "role": "link",
+     "label": "Payments Make a payment, apply for a payment plan, and find ",
+     "href": "https://www.irs.gov/payments"
+    },
+    {
+     "id": 20,
+     "role": "link",
+     "label": "IRS Free File Explore your free filing options.",
+     "href": "https://www.irs.gov/e-file-do-your-taxes-for-free"
+    },
+    {
+     "id": 21,
+     "role": "link",
+     "label": "Tax records Get your tax return transcripts and other tax re",
+     "href": "https://www.irs.gov/individuals/get-transcript"
+    },
+    {
+     "id": 22,
+     "role": "link",
+     "label": "Employer ID number (EIN) Get an EIN, free and direct from th",
+     "href": "https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number"
+    },
+    {
+     "id": 23,
+     "role": "link",
+     "label": "Withholding Check the amount of tax you want withheld from y",
+     "href": "https://www.irs.gov/individuals/tax-withholding-estimator"
+    },
+    {
+     "id": 24,
+     "role": "link",
+     "label": "Amended tax return Submit an amended tax return or check the",
+     "href": "https://www.irs.gov/filing/file-an-amended-return"
+    },
+    {
+     "id": 25,
+     "role": "tab",
+     "label": "Individuals"
+    },
+    {
+     "id": 26,
+     "role": "tab",
+     "label": "Businesses"
+    },
+    {
+     "id": 27,
+     "role": "tab",
+     "label": "Tax professionals"
+    },
+    {
+     "id": 28,
+     "role": "tab",
+     "label": "Tax-exempt organizations"
+    },
+    {
+     "id": 29,
+     "role": "tab",
+     "label": "Government entities"
+    },
+    {
+     "id": 30,
+     "role": "button",
+     "label": "Your account"
+    },
+    {
+     "id": 31,
+     "role": "link",
+     "label": "Creating an account for IRS.gov",
+     "href": "https://www.irs.gov/help/creating-an-account-for-irsgov"
+    },
+    {
+     "id": 32,
+     "role": "link",
+     "label": "Online account for individuals",
+     "href": "https://www.irs.gov/payments/online-account-for-individuals"
+    },
+    {
+     "id": 33,
+     "role": "button",
+     "label": "Amended return"
+    },
+    {
+     "id": 34,
+     "role": "link",
+     "label": "File an amended return",
+     "href": "https://www.irs.gov/filing/file-an-amended-return"
+    },
+    {
+     "id": 35,
+     "role": "link",
+     "label": "Where’s My Amended Return?",
+     "href": "https://www.irs.gov/filing/wheres-my-amended-return"
+    },
+    {
+     "id": 36,
+     "role": "button",
+     "label": "Identity protection PIN (IP PIN)"
+    },
+    {
+     "id": 37,
+     "role": "link",
+     "label": "Get an identity protection PIN",
+     "href": "https://www.irs.gov/identity-theft-fraud-scams/get-an-identity-protection-pin#alternatives"
+    },
+    {
+     "id": 38,
+     "role": "link",
+     "label": "Didn't receive or lost your identity protection PIN (IP PIN)",
+     "href": "https://www.irs.gov/identity-theft-fraud-scams/didnt-receive-or-lost-your-identity-protection-pin-ip-pin"
+    },
+    {
+     "id": 39,
+     "role": "button",
+     "label": "Transcripts and tax records"
+    },
+    {
+     "id": 40,
+     "role": "link",
+     "label": "Transcript types for individuals and ways to order them",
+     "href": "https://www.irs.gov/individuals/transcript-types-for-individuals-and-ways-to-order-them"
+    },
+    {
+     "id": 41,
+     "role": "button",
+     "label": "Tax scam, fraud or identity theft"
+    },
+    {
+     "id": 42,
+     "role": "link",
+     "label": "Report fraud",
+     "href": "https://www.irs.gov/help/report-fraud"
+    },
+    {
+     "id": 43,
+     "role": "link",
+     "label": "How to know it's the IRS",
+     "href": "https://www.irs.gov/help/how-to-know-its-the-irs"
+    },
+    {
+     "id": 44,
+     "role": "button",
+     "label": "Resources for individuals"
+    },
+    {
+     "id": 45,
+     "role": "link",
+     "label": "Individual tax filing",
+     "href": "https://www.irs.gov/individual-tax-filing"
+    },
+    {
+     "id": 46,
+     "role": "button",
+     "label": "Contact"
+    },
+    {
+     "id": 47,
+     "role": "link",
+     "label": "Contact my local office internationally",
+     "href": "https://www.irs.gov/help/contact-my-local-office-internationally"
+    },
+    {
+     "id": 48,
+     "role": "link",
+     "label": "Contact your local IRS office",
+     "href": "https://www.irs.gov/help/contact-your-local-irs-office"
+    },
+    {
+     "id": 49,
+     "role": "link",
+     "label": "Get more help",
+     "href": "https://www.irs.gov/help/let-us-help-you"
+    },
+    {
+     "id": 50,
+     "role": "button",
+     "label": "Previous"
+    },
+    {
+     "id": 51,
+     "role": "link",
+     "label": "Volunteers needed Learn to prepare taxes and help your commu",
+     "href": "https://www.irs.gov/individuals/irs-tax-volunteers"
+    },
+    {
+     "id": 52,
+     "role": "link",
+     "label": "Scams and schemes alerts Find the latest information on tren",
+     "href": "https://www.irs.gov/help/tax-scams"
+    },
+    {
+     "id": 53,
+     "role": "link",
+     "label": "Disaster relief Information on recent tax relief for taxpaye",
+     "href": "https://www.irs.gov/newsroom/around-the-nation"
+    },
+    {
+     "id": 54,
+     "role": "link",
+     "label": "Topics in the news Explore our current news, recent guidance",
+     "href": "https://www.irs.gov/newsroom/topics-in-the-news"
+    },
+    {
+     "id": 55,
+     "role": "link",
+     "label": "Working Families Tax Cuts The Working Families Tax Cuts sign",
+     "href": "https://www.irs.gov/newsroom/working-families-tax-cuts"
+    },
+    {
+     "id": 56,
+     "role": "button",
+     "label": "Next"
+    },
+    {
+     "id": 57,
+     "role": "button",
+     "label": "Go to slide 1 : Working Families Tax Cuts"
+    },
+    {
+     "id": 58,
+     "role": "button",
+     "label": "Go to slide 2 : Volunteers needed"
+    },
+    {
+     "id": 59,
+     "role": "button",
+     "label": "Go to slide 3 : Scams and schemes alerts"
+    },
+    {
+     "id": 60,
+     "role": "button",
+     "label": "Go to slide 4 : Disaster relief"
+    },
+    {
+     "id": 61,
+     "role": "button",
+     "label": "Go to slide 5 : Topics in the news"
+    },
+    {
+     "id": 62,
+     "role": "link",
+     "label": "About IRS",
+     "href": "https://www.irs.gov/about-irs"
+    },
+    {
+     "id": 63,
+     "role": "link",
+     "label": "Careers",
+     "href": "https://jobs.irs.gov/"
+    },
+    {
+     "id": 64,
+     "role": "link",
+     "label": "Financial and Budget Reports",
+     "href": "https://www.irs.gov/about-irs/financial-and-budget-reports"
+    },
+    {
+     "id": 65,
+     "role": "link",
+     "label": "Tax Statistics",
+     "href": "https://www.irs.gov/statistics"
+    },
+    {
+     "id": 66,
+     "role": "link",
+     "label": "Find a Local Office",
+     "href": "https://www.irs.gov/help/contact-your-local-irs-office"
+    },
+    {
+     "id": 67,
+     "role": "link",
+     "label": "Taxpayer Bill of Rights",
+     "href": "https://www.irs.gov/taxpayer-bill-of-rights"
+    },
+    {
+     "id": 68,
+     "role": "link",
+     "label": "Taxpayer Advocate Service",
+     "href": "https://www.irs.gov/taxpayer-advocate"
+    },
+    {
+     "id": 69,
+     "role": "link",
+     "label": "Independent Office of Appeals",
+     "href": "https://www.irs.gov/independent-office-of-appeals"
+    },
+    {
+     "id": 70,
+     "role": "link",
+     "label": "Civil Rights",
+     "href": "https://www.irs.gov/about-irs/protecting-taxpayer-civil-rights"
+    },
+    {
+     "id": 71,
+     "role": "link",
+     "label": "FOIA",
+     "href": "https://www.irs.gov/privacy-disclosure/irs-freedom-of-information"
+    },
+    {
+     "id": 72,
+     "role": "link",
+     "label": "No FEAR Act Data",
+     "href": "https://home.treasury.gov/footer/no-fear-act"
+    },
+    {
+     "id": 73,
+     "role": "link",
+     "label": "Reliance on Guidance",
+     "href": "https://www.irs.gov/newsroom/general-overview-of-taxpayer-reliance-on-guidance-published-in-the-internal-revenue-bulletin-and-faqs"
+    },
+    {
+     "id": 74,
+     "role": "link",
+     "label": "IRS Notices and Letters",
+     "href": "https://www.irs.gov/individuals/understanding-your-irs-notice-or-letter"
+    },
+    {
+     "id": 75,
+     "role": "link",
+     "label": "Identity Theft",
+     "href": "https://www.irs.gov/identity-theft-central"
+    },
+    {
+     "id": 76,
+     "role": "link",
+     "label": "Tax scams",
+     "href": "https://www.irs.gov/help/tax-scams"
+    },
+    {
+     "id": 77,
+     "role": "link",
+     "label": "Tax Fraud",
+     "href": "https://www.irs.gov/compliance/criminal-investigation/tax-fraud-alerts"
+    },
+    {
+     "id": 78,
+     "role": "link",
+     "label": "Criminal Investigation",
+     "href": "https://www.irs.gov/compliance/criminal-investigation"
+    },
+    {
+     "id": 79,
+     "role": "link",
+     "label": "Whistleblower Office",
+     "href": "https://www.irs.gov/compliance/whistleblower-office"
+    },
+    {
+     "id": 80,
+     "role": "link",
+     "label": "Español",
+     "href": "https://www.irs.gov/es"
+    },
+    {
+     "id": 81,
+     "role": "link",
+     "label": "中文 (简体)",
+     "href": "https://www.irs.gov/zh-hans"
+    },
+    {
+     "id": 82,
+     "role": "link",
+     "label": "中文 (繁體)",
+     "href": "https://www.irs.gov/zh-hant"
+    },
+    {
+     "id": 83,
+     "role": "link",
+     "label": "한국어",
+     "href": "https://www.irs.gov/ko"
+    },
+    {
+     "id": 84,
+     "role": "link",
+     "label": "Pусский",
+     "href": "https://www.irs.gov/ru"
+    },
+    {
+     "id": 85,
+     "role": "link",
+     "label": "Tiếng Việt",
+     "href": "https://www.irs.gov/vi"
+    },
+    {
+     "id": 86,
+     "role": "link",
+     "label": "Kreyòl ayisyen",
+     "href": "https://www.irs.gov/ht"
+    },
+    {
+     "id": 87,
+     "role": "link",
+     "label": "U.S. Treasury",
+     "href": "https://www.treasury.gov/"
+    },
+    {
+     "id": 88,
+     "role": "link",
+     "label": "Treasury Inspector General for Tax Administration",
+     "href": "https://www.treasury.gov/tigta/"
+    },
+    {
+     "id": 89,
+     "role": "link",
+     "label": "USA.gov",
+     "href": "https://www.usa.gov/"
+    },
+    {
+     "id": 90,
+     "role": "link",
+     "label": "USAspending.gov",
+     "href": "https://www.usaspending.gov/"
+    },
+    {
+     "id": 91,
+     "role": "link",
+     "label": "Vote.gov",
+     "href": "https://vote.gov/"
+    },
+    {
+     "id": 92,
+     "role": "link",
+     "label": "IRS Facebook",
+     "href": "https://www.facebook.com/IRS"
+    },
+    {
+     "id": 93,
+     "role": "link",
+     "label": "IRS X.com",
+     "href": "https://x.com/irs"
+    },
+    {
+     "id": 94,
+     "role": "link",
+     "label": "Instagram",
+     "href": "http://www.instagram.com/irs"
+    },
+    {
+     "id": 95,
+     "role": "link",
+     "label": "IRS LinkedIn",
+     "href": "https://www.linkedin.com/company/irs"
+    },
+    {
+     "id": 96,
+     "role": "link",
+     "label": "IRS Youtube",
+     "href": "https://www.youtube.com/user/irsvideos"
+    },
+    {
+     "id": 97,
+     "role": "link",
+     "label": "Privacy Policy",
+     "href": "https://www.irs.gov/privacy-disclosure/irs-privacy-policy"
+    },
+    {
+     "id": 98,
+     "role": "link",
+     "label": "Accessibility",
+     "href": "https://www.irs.gov/accessibility"
+    }
+   ]
+  }
+ },
+ {
+  "task": 6,
+  "goal": "sign up for health insurance for myself",
+  "snapshot": {
+   "title": "Welcome to the Health Insurance Marketplace® | HealthCare.gov",
+   "url": "https://www.healthcare.gov/",
+   "heading": "Welcome to the Health Insurance Marketplace®",
+   "text": "Save money on your Marketplace plan costs. Get tips to confirm info on your application. Know which changes to report and how to report them. New to the Marketplace? Applying could be easier than you think. Make sure you get the right plan for you, including any savings you may qualify for. Learn how to check if your coverage started and how to get to your plan's website to pay your premium. Find ",
+   "elements": [
+    {
+     "id": 1,
+     "role": "button",
+     "label": "Here's how you know"
+    },
+    {
+     "id": 2,
+     "role": "link",
+     "label": "CuidadoDeSalud.gov en Español",
+     "href": "https://www.cuidadodesalud.gov/es/"
+    },
+    {
+     "id": 3,
+     "role": "link",
+     "label": "Log in",
+     "href": "https://www.healthcare.gov/login"
+    },
+    {
+     "id": 4,
+     "role": "link",
+     "label": "Get Coverage",
+     "href": "https://www.healthcare.gov/get-coverage/"
+    },
+    {
+     "id": 5,
+     "role": "link",
+     "label": "Keep or Update Your Plan",
+     "href": "https://www.healthcare.gov/have-coverage/"
+    },
+    {
+     "id": 6,
+     "role": "button",
+     "label": "See Topics"
+    },
+    {
+     "id": 7,
+     "role": "link",
+     "label": "Get Answers",
+     "href": "https://www.healthcare.gov/get-answers/"
+    },
+    {
+     "id": 8,
+     "role": "input:text",
+     "label": "Site Search",
+     "state": "empty",
+     "form": 1
+    },
+    {
+     "id": 9,
+     "role": "button",
+     "label": "Search",
+     "form": 1
+    },
+    {
+     "id": 10,
+     "role": "link",
+     "label": "Act now",
+     "href": "https://www.healthcare.gov/apply-and-enroll/how-to-apply/"
+    },
+    {
+     "id": 11,
+     "role": "link",
+     "label": "Apply for coverage",
+     "href": "https://www.healthcare.gov/create-account"
+    },
+    {
+     "id": 12,
+     "role": "link",
+     "label": "Get Marketplace basics",
+     "href": "https://www.healthcare.gov/quick-guide/one-page-guide-to-the-marketplace/"
+    },
+    {
+     "id": 13,
+     "role": "link",
+     "label": "Log in to make changes",
+     "href": "https://www.healthcare.gov/login"
+    },
+    {
+     "id": 14,
+     "role": "link",
+     "label": "Browse plans & costs",
+     "href": "https://www.healthcare.gov/see-plans/#/"
+    },
+    {
+     "id": 15,
+     "role": "link",
+     "label": "Find local help",
+     "href": "https://www.healthcare.gov/find-assistance/"
+    },
+    {
+     "id": 16,
+     "role": "link",
+     "label": "Get small business coverage info",
+     "href": "https://www.healthcare.gov/small-businesses/"
+    },
+    {
+     "id": 17,
+     "role": "link",
+     "label": "Check if you qualify for savings",
+     "href": "https://www.healthcare.gov/lower-costs/"
+    },
+    {
+     "id": 18,
+     "role": "link",
+     "label": "Discover how to submit documents",
+     "href": "https://www.healthcare.gov/verify-information/"
+    },
+    {
+     "id": 19,
+     "role": "link",
+     "label": "Learn how to report changes",
+     "href": "https://www.healthcare.gov/reporting-changes/which-changes-to-report/"
+    },
+    {
+     "id": 20,
+     "role": "link",
+     "label": "Get covered in 4 steps",
+     "href": "https://www.healthcare.gov/quick-guide/getting-marketplace-health-insurance/"
+    },
+    {
+     "id": 21,
+     "role": "link",
+     "label": "Check what to consider when picking a plan",
+     "href": "https://www.healthcare.gov/choose-a-plan/comparing-plans/"
+    },
+    {
+     "id": 22,
+     "role": "link",
+     "label": "Pay your first premium to start 2027 coverage",
+     "href": "https://www.healthcare.gov/apply-and-enroll/complete-your-enrollment/"
+    },
+    {
+     "id": 23,
+     "role": "link",
+     "label": "Recent court decisions about DACA recipients and Marketplace",
+     "href": "https://www.healthcare.gov/court-decisions/"
+    },
+    {
+     "id": 24,
+     "role": "input:text",
+     "label": "Enter your email address",
+     "state": "empty",
+     "form": 2
+    },
+    {
+     "id": 25,
+     "role": "button",
+     "label": "Continue",
+     "form": 2
+    },
+    {
+     "id": 26,
+     "role": "link",
+     "label": "Privacy Policy",
+     "href": "https://www.healthcare.gov/privacy/"
+    },
+    {
+     "id": 27,
+     "role": "link",
+     "label": "About the Affordable Care Act",
+     "href": "https://www.hhs.gov/healthcare/index.html"
+    },
+    {
+     "id": 28,
+     "role": "link",
+     "label": "Regulatory and Policy Information",
+     "href": "https://www.cms.gov/marketplace/about/oversight"
+    },
+    {
+     "id": 29,
+     "role": "link",
+     "label": "For Navigators, Assisters & Partners",
+     "href": "https://www.cms.gov/marketplace/in-person-assisters/information-partners"
+    },
+    {
+     "id": 30,
+     "role": "link",
+     "label": "For Agents and Brokers",
+     "href": "https://www.cms.gov/marketplace/agents-brokers/resources"
+    },
+    {
+     "id": 31,
+     "role": "link",
+     "label": "For the Media",
+     "href": "https://www.cms.gov/about-cms/contact/newsroom"
+    },
+    {
+     "id": 32,
+     "role": "link",
+     "label": "For Researchers",
+     "href": "https://www.healthcare.gov/health-and-dental-plan-datasets-for-researchers-and-issuers/"
+    },
+    {
+     "id": 33,
+     "role": "link",
+     "label": "For States",
+     "href": "https://www.cms.gov/marketplace/states/state-marketplace-resources"
+    },
+    {
+     "id": 34,
+     "role": "link",
+     "label": "Information in other languages",
+     "href": "https://www.healthcare.gov/language-resource/"
+    },
+    {
+     "id": 35,
+     "role": "link",
+     "label": "Questions? Call 1-800-318-2596",
+     "href": "https://www.healthcare.gov/contact-us/"
+    },
+    {
+     "id": 36,
+     "role": "link",
+     "label": "Find Local Help",
+     "href": "https://localhelp.healthcare.gov/"
+    },
+    {
+     "id": 37,
+     "role": "link",
+     "label": "Facebook HealthCare.gov",
+     "href": "https://www.facebook.com/Healthcare.gov"
+    },
+    {
+     "id": 38,
+     "role": "link",
+     "label": "Twitter HealthCare.gov",
+     "href": "https://twitter.com/HealthCareGov"
+    },
+    {
+     "id": 39,
+     "role": "link",
+     "label": "YouTube HealthCare.gov",
+     "href": "https://www.youtube.com/HealthCareGov"
+    },
+    {
+     "id": 40,
+     "role": "link",
+     "label": "Contact us",
+     "href": "https://www.healthcare.gov/contact-us"
+    },
+    {
+     "id": 41,
+     "role": "link",
+     "label": "Archive",
+     "href": "https://www.healthcare.gov/archive"
+    },
+    {
+     "id": 42,
+     "role": "link",
+     "label": "Accessibility",
+     "href": "http://www.cms.gov/About-CMS/Agency-Information/Aboutwebsite/CMSNondiscriminationNotice.html"
+    },
+    {
+     "id": 43,
+     "role": "button",
+     "label": "Privacy settings"
+    },
+    {
+     "id": 44,
+     "role": "link",
+     "label": "Privacy policy",
+     "href": "https://www.healthcare.gov/privacy"
+    },
+    {
+     "id": 45,
+     "role": "link",
+     "label": "Using this site",
+     "href": "https://www.healthcare.gov/using-this-site"
+    },
+    {
+     "id": 46,
+     "role": "link",
+     "label": "中文",
+     "href": "https://www.healthcare.gov/language-resource/#chinese"
+    },
+    {
+     "id": 47,
+     "role": "link",
+     "label": "Kreyòl",
+     "href": "https://www.healthcare.gov/language-resource/#creole"
+    },
+    {
+     "id": 48,
+     "role": "link",
+     "label": "Français",
+     "href": "https://www.healthcare.gov/language-resource/#french"
+    },
+    {
+     "id": 49,
+     "role": "link",
+     "label": "Deutsch",
+     "href": "https://www.healthcare.gov/language-resource/#german"
+    },
+    {
+     "id": 50,
+     "role": "link",
+     "label": "ગુજરાતી",
+     "href": "https://www.healthcare.gov/language-resource/#gujarati"
+    },
+    {
+     "id": 51,
+     "role": "link",
+     "label": "हिंदी",
+     "href": "https://www.healthcare.gov/language-resource/#hindi"
+    },
+    {
+     "id": 52,
+     "role": "link",
+     "label": "Italiano",
+     "href": "https://www.healthcare.gov/language-resource/#italian"
+    },
+    {
+     "id": 53,
+     "role": "link",
+     "label": "日本語",
+     "href": "https://www.healthcare.gov/language-resource/#japanese"
+    },
+    {
+     "id": 54,
+     "role": "link",
+     "label": "한국어",
+     "href": "https://www.healthcare.gov/language-resource/#korean"
+    },
+    {
+     "id": 55,
+     "role": "link",
+     "label": "Polski",
+     "href": "https://www.healthcare.gov/language-resource/#polish"
+    },
+    {
+     "id": 56,
+     "role": "link",
+     "label": "Português",
+     "href": "https://www.healthcare.gov/language-resource/#portuguese"
+    },
+    {
+     "id": 57,
+     "role": "link",
+     "label": "Русский",
+     "href": "https://www.healthcare.gov/language-resource/#russian"
+    },
+    {
+     "id": 58,
+     "role": "link",
+     "label": "Español",
+     "href": "https://www.healthcare.gov/language-resource/#spanish"
+    },
+    {
+     "id": 59,
+     "role": "link",
+     "label": "Tagalog",
+     "href": "https://www.healthcare.gov/language-resource/#tagalog"
+    },
+    {
+     "id": 60,
+     "role": "link",
+     "label": "Tiếng Việt",
+     "href": "https://www.healthcare.gov/language-resource/#vietnamese"
+    }
+   ]
+  }
+ },
+ {
+  "task": 7,
+  "goal": "see the weather forecast for San Diego",
+  "snapshot": {
+   "title": "National Weather Service",
+   "url": "https://www.weather.gov/",
+   "heading": "Storms Continue to Impact Parts of the U.S. After Thanksgiving",
+   "elements": [
+    {
+     "id": 1,
+     "role": "link",
+     "label": "FORECAST",
+     "href": "https://www.weather.gov/forecastmaps/"
+    },
+    {
+     "id": 2,
+     "role": "link",
+     "label": "PAST WEATHER",
+     "href": "https://www.weather.gov/wrh/climate"
+    },
+    {
+     "id": 3,
+     "role": "link",
+     "label": "SAFETY",
+     "href": "https://www.weather.gov/safety/"
+    },
+    {
+     "id": 4,
+     "role": "link",
+     "label": "INFORMATION",
+     "href": "https://www.weather.gov/informationcenter"
+    },
+    {
+     "id": 5,
+     "role": "link",
+     "label": "EDUCATION",
+     "href": "https://www.weather.gov/education/"
+    },
+    {
+     "id": 6,
+     "role": "link",
+     "label": "NEWS",
+     "href": "https://www.weather.gov/news"
+    },
+    {
+     "id": 7,
+     "role": "link",
+     "label": "SEARCH",
+     "href": "https://www.weather.gov/search/"
+    },
+    {
+     "id": 8,
+     "role": "link",
+     "label": "ABOUT",
+     "href": "https://www.weather.gov/about/"
+    },
+    {
+     "id": 9,
+     "role": "input:text",
+     "label": "Local forecast by \"City, St\" or ZIP code",
+     "state": "filled",
+     "form": 2
+    },
+    {
+     "id": 10,
+     "role": "input:submit",
+     "label": "Go",
+     "form": 2
+    },
+    {
+     "id": 11,
+     "role": "link",
+     "label": "Read More >",
+     "href": "http://www.wpc.ncep.noaa.gov/discussions/hpcdiscussions.php"
+    },
+    {
+     "id": 12,
+     "role": "input:text",
+     "label": "Enter Your City, ST or ZIP Code",
+     "state": "filled",
+     "form": 3
+    },
+    {
+     "id": 13,
+     "role": "input:checkbox",
+     "label": "Remember Me",
+     "state": "not chosen",
+     "form": 3
+    },
+    {
+     "id": 14,
+     "role": "input:submit",
+     "label": "Get Weather",
+     "form": 3
+    },
+    {
+     "id": 15,
+     "role": "link",
+     "label": "Privacy Policy",
+     "href": "https://www.weather.gov/privacy.php"
+    },
+    {
+     "id": 16,
+     "role": "link",
+     "label": "ACTIVE ALERTS",
+     "href": "https://www.weather.gov/alerts"
+    },
+    {
+     "id": 17,
+     "role": "link",
+     "label": "FORECAST MAPS",
+     "href": "https://www.weather.gov/forecastmaps/"
+    },
+    {
+     "id": 18,
+     "role": "link",
+     "label": "RADAR",
+     "href": "https://radar.weather.gov/region/conus/standard"
+    },
+    {
+     "id": 19,
+     "role": "link",
+     "label": "RIVERS, LAKES, RAINFALL",
+     "href": "https://water.noaa.gov/"
+    },
+    {
+     "id": 20,
+     "role": "link",
+     "label": "AIR QUALITY",
+     "href": "https://airquality.weather.gov/"
+    },
+    {
+     "id": 21,
+     "role": "link",
+     "label": "SATELLITE",
+     "href": "https://www.weather.gov/satellite"
+    },
+    {
+     "id": 22,
+     "role": "link",
+     "label": "CURRENT",
+     "href": "https://www.weather.gov/current"
+    },
+    {
+     "id": 23,
+     "role": "link",
+     "label": "American Samoa",
+     "href": "https://www.weather.gov/ppg/"
+    },
+    {
+     "id": 24,
+     "role": "link",
+     "label": "Guam",
+     "href": "https://www.weather.gov/gum/"
+    },
+    {
+     "id": 25,
+     "role": "link",
+     "label": "Puerto Rico/Virgin Islands",
+     "href": "https://www.weather.gov/sju/"
+    },
+    {
+     "id": 26,
+     "role": "link",
+     "label": "Public Alerts in XML/CAP v1.2 and ATOM Formats",
+     "href": "https://vlab.noaa.gov/web/nws-common-alerting-protocol"
+    },
+    {
+     "id": 27,
+     "role": "link",
+     "label": "Snow Squall Warning",
+     "href": "https://forecast.weather.gov/wwamap/wwatxtget.php"
+    },
+    {
+     "id": 28,
+     "role": "link",
+     "label": "Heavy Freezing Spray Warning",
+     "href": "https://forecast.weather.gov/wwamap/wwatxtget.php"
+    },
+    {
+     "id": 29,
+     "role": "link",
+     "label": "Winter Storm Warning",
+     "href": "https://forecast.weather.gov/wwamap/wwatxtget.php"
+    },
+    {
+     "id": 30,
+     "role": "link",
+     "label": "High Wind Warning",
+     "href": "https://forecast.weather.gov/wwamap/wwatxtget.php"
+    },
+    {
+     "id": 31,
+     "role": "link",
+     "label": "Flood Warning",
+     "href": "https://forecast.weather.gov/wwamap/wwatxtget.php"
+    },
+    {
+     "id": 32,
+     "role": "link",
+     "label": "Coastal Flood Warning",
+     "href": "https://forecast.weather.gov/wwamap/wwatxtget.php"
+    },
+    {
+     "id": 33,
+     "role": "link",
+     "label": "Gale Warning",
+     "href": "https://forecast.weather.gov/wwamap/wwatxtget.php"
+    },
+    {
+     "id": 34,
+     "role": "link",
+     "label": "Winter Weather Advisory",
+     "href": "https://forecast.weather.gov/wwamap/wwatxtget.php"
+    },
+    {
+     "id": 35,
+     "role": "link",
+     "label": "Coastal Flood Advisory",
+     "href": "https://forecast.weather.gov/wwamap/wwatxtget.php"
+    },
+    {
+     "id": 36,
+     "role": "link",
+     "label": "High Surf Advisory",
+     "href": "https://forecast.weather.gov/wwamap/wwatxtget.php"
+    },
+    {
+     "id": 37,
+     "role": "link",
+     "label": "Dense Fog Advisory",
+     "href": "https://forecast.weather.gov/wwamap/wwatxtget.php"
+    },
+    {
+     "id": 38,
+     "role": "link",
+     "label": "Small Craft Advisory",
+     "href": "https://forecast.weather.gov/wwamap/wwatxtget.php"
+    },
+    {
+     "id": 39,
+     "role": "link",
+     "label": "Brisk Wind Advisory",
+     "href": "https://forecast.weather.gov/wwamap/wwatxtget.php"
+    },
+    {
+     "id": 40,
+     "role": "link",
+     "label": "Hazardous Seas Warning",
+     "href": "https://forecast.weather.gov/wwamap/wwatxtget.php"
+    },
+    {
+     "id": 41,
+     "role": "link",
+     "label": "Lake Wind Advisory",
+     "href": "https://forecast.weather.gov/wwamap/wwatxtget.php"
+    },
+    {
+     "id": 42,
+     "role": "link",
+     "label": "Wind Advisory",
+     "href": "https://forecast.weather.gov/wwamap/wwatxtget.php"
+    },
+    {
+     "id": 43,
+     "role": "link",
+     "label": "Low Water Advisory",
+     "href": "https://forecast.weather.gov/wwamap/wwatxtget.php"
+    },
+    {
+     "id": 44,
+     "role": "link",
+     "label": "Winter Storm Watch",
+     "href": "https://forecast.weather.gov/wwamap/wwatxtget.php"
+    },
+    {
+     "id": 45,
+     "role": "link",
+     "label": "Rip Current Statement",
+     "href": "https://forecast.weather.gov/wwamap/wwatxtget.php"
+    },
+    {
+     "id": 46,
+     "role": "link",
+     "label": "Beach Hazards Statement",
+     "href": "https://forecast.weather.gov/wwamap/wwatxtget.php"
+    },
+    {
+     "id": 47,
+     "role": "link",
+     "label": "Gale Watch",
+     "href": "https://forecast.weather.gov/wwamap/wwatxtget.php"
+    },
+    {
+     "id": 48,
+     "role": "link",
+     "label": "Flood Watch",
+     "href": "https://forecast.weather.gov/wwamap/wwatxtget.php"
+    },
+    {
+     "id": 49,
+     "role": "link",
+     "label": "Coastal Flood Watch",
+     "href": "https://forecast.weather.gov/wwamap/wwatxtget.php"
+    },
+    {
+     "id": 50,
+     "role": "link",
+     "label": "Special Weather Statement",
+     "href": "https://forecast.weather.gov/wwamap/wwatxtget.php"
+    },
+    {
+     "id": 51,
+     "role": "link",
+     "label": "Follow us on X",
+     "href": "http://twitter.com/nws"
+    },
+    {
+     "id": 52,
+     "role": "link",
+     "label": "Follow us on Facebook",
+     "href": "http://www.facebook.com/nws"
+    },
+    {
+     "id": 53,
+     "role": "link",
+     "label": "Follow us on YouTube",
+     "href": "http://www.youtube.com/usweathergov"
+    },
+    {
+     "id": 54,
+     "role": "link",
+     "label": "Follow us on Instagram",
+     "href": "https://instagram.com/nws"
+    },
+    {
+     "id": 55,
+     "role": "link",
+     "label": "Follow us on Bluesky",
+     "href": "https://bsky.app/profile/nws.noaa.gov"
+    },
+    {
+     "id": 56,
+     "role": "link",
+     "label": "NWS RSS Feed",
+     "href": "https://www.weather.gov/rss_page.php"
+    },
+    {
+     "id": 57,
+     "role": "link",
+     "label": "US Dept of Commerce",
+     "href": "http://www.commerce.gov/"
+    },
+    {
+     "id": 58,
+     "role": "link",
+     "label": "National Oceanic and Atmospheric Administration",
+     "href": "http://www.noaa.gov/"
+    },
+    {
+     "id": 59,
+     "role": "link",
+     "label": "Comments? Questions? Please Contact Us.",
+     "href": "https://www.weather.gov/Contact"
+    },
+    {
+     "id": 60,
+     "role": "link",
+     "label": "Disclaimer",
+     "href": "https://www.weather.gov/disclaimer"
+    },
+    {
+     "id": 61,
+     "role": "link",
+     "label": "Information Quality",
+     "href": "http://www.cio.noaa.gov/services_programs/info_quality.html"
+    },
+    {
+     "id": 62,
+     "role": "link",
+     "label": "Help",
+     "href": "https://www.weather.gov/help"
+    },
+    {
+     "id": 63,
+     "role": "link",
+     "label": "Glossary",
+     "href": "https://www.weather.gov/glossary"
+    },
+    {
+     "id": 64,
+     "role": "link",
+     "label": "Freedom of Information Act (FOIA)",
+     "href": "https://www.noaa.gov/foia-freedom-of-information-act"
+    },
+    {
+     "id": 65,
+     "role": "link",
+     "label": "About Us",
+     "href": "https://www.weather.gov/about"
+    },
+    {
+     "id": 66,
+     "role": "link",
+     "label": "Career Opportunities",
+     "href": "https://www.weather.gov/careers"
+    }
+   ]
+  },
+  "note": "text field omitted: the Chrome tool blocked it as cookie/query-string data; hrefs kept"
+ },
+ {
+  "task": 8,
+  "goal": "find a doctor near me who takes Medicare",
+  "snapshot": {
+   "title": "Welcome to Medicare | Medicare",
+   "url": "https://www.medicare.gov/",
+   "heading": "Welcome to Medicare",
+   "text": "Talk to someone Log in/create account Find health & drug plans Find care providers Pay your premium Report fraud Replace your card Find and compare 2027 health and drug plans now. Medicare now offers ACCESS, a way for people with Original Medicare to get support for chronic health conditions like high blood pressure, diabetes, and anxiety. If you qualify, you can get personalized support from the ",
+   "elements": [
+    {
+     "id": 1,
+     "role": "button",
+     "label": "Here's how you know"
+    },
+    {
+     "id": 2,
+     "role": "link",
+     "label": "Cambiar a español",
+     "href": "https://es.medicare.gov/"
+    },
+    {
+     "id": 3,
+     "role": "menuitem",
+     "label": "Basics"
+    },
+    {
+     "id": 4,
+     "role": "button",
+     "label": "Basics"
+    },
+    {
+     "id": 5,
+     "role": "menuitem",
+     "label": "Health & Drug Plans"
+    },
+    {
+     "id": 6,
+     "role": "button",
+     "label": "Health & Drug Plans"
+    },
+    {
+     "id": 7,
+     "role": "menuitem",
+     "label": "Providers & Services"
+    },
+    {
+     "id": 8,
+     "role": "button",
+     "label": "Providers & Services"
+    },
+    {
+     "id": 9,
+     "role": "menuitem",
+     "label": "Chat"
+    },
+    {
+     "id": 10,
+     "role": "button",
+     "label": "Chat"
+    },
+    {
+     "id": 11,
+     "role": "menuitem",
+     "label": "Log in"
+    },
+    {
+     "id": 12,
+     "role": "link",
+     "label": "Log in",
+     "href": "https://www.medicare.gov/account/login"
+    },
+    {
+     "id": 13,
+     "role": "link",
+     "label": "Find Plans",
+     "href": "https://www.medicare.gov/plan-compare"
+    },
+    {
+     "id": 14,
+     "role": "button",
+     "label": "Search"
+    },
+    {
+     "id": 15,
+     "role": "link",
+     "label": "Get started with Medicare",
+     "href": "https://www.medicare.gov/basics/get-started-with-medicare"
+    },
+    {
+     "id": 16,
+     "role": "link",
+     "label": "Talk to someone",
+     "href": "https://www.medicare.gov/talk-to-someone"
+    },
+    {
+     "id": 17,
+     "role": "link",
+     "label": "Log in/create account",
+     "href": "https://www.medicare.gov/account/login"
+    },
+    {
+     "id": 18,
+     "role": "link",
+     "label": "Find health & drug plans",
+     "href": "https://www.medicare.gov/plan-compare/#/"
+    },
+    {
+     "id": 19,
+     "role": "link",
+     "label": "Find care providers",
+     "href": "https://www.medicare.gov/care-compare/"
+    },
+    {
+     "id": 20,
+     "role": "link",
+     "label": "Pay your premium",
+     "href": "https://www.medicare.gov/my/premiums/dashboard"
+    },
+    {
+     "id": 21,
+     "role": "link",
+     "label": "Report fraud",
+     "href": "https://www.medicare.gov/basics/reporting-medicare-fraud-and-abuse"
+    },
+    {
+     "id": 22,
+     "role": "link",
+     "label": "Replace your card",
+     "href": "https://www.medicare.gov/my/account-settings/get-my-medicare-card"
+    },
+    {
+     "id": 23,
+     "role": "button",
+     "label": "Play the video YouTube | Medicare Open Enrollment – In The F"
+    },
+    {
+     "id": 24,
+     "role": "link",
+     "label": "Find plans",
+     "href": "https://www.medicare.gov/plan-compare/#/"
+    },
+    {
+     "id": 25,
+     "role": "link",
+     "label": "Discover ACCESS",
+     "href": "https://www.medicare.gov/providers-services/coordinating-care/support-chronic-health-conditions-access"
+    },
+    {
+     "id": 26,
+     "role": "link",
+     "label": "Check eligibility",
+     "href": "https://www.medicare.gov/coverage/weight-loss-drugs"
+    },
+    {
+     "id": 27,
+     "role": "link",
+     "label": "Learn more",
+     "href": "https://www.medicare.gov/about-us/accessibility-nondiscrimination-notice#alert"
+    },
+    {
+     "id": 28,
+     "role": "input:email",
+     "label": "Enter your email address",
+     "state": "empty",
+     "form": 2
+    },
+    {
+     "id": 29,
+     "role": "input:checkbox",
+     "label": "By checking this box, you consent to our data privacy policy",
+     "state": "not chosen",
+     "form": 2
+    },
+    {
+     "id": 30,
+     "role": "link",
+     "label": "By checking this box, you consent to our data privacy policy",
+     "href": "https://www.medicare.gov/privacy-policy"
+    },
+    {
+     "id": 31,
+     "role": "input:submit",
+     "label": "Next Step",
+     "form": 2
+    },
+    {
+     "id": 32,
+     "role": "button",
+     "label": "Site Menu"
+    },
+    {
+     "id": 33,
+     "role": "link",
+     "label": "Health & drug plans",
+     "href": "https://www.medicare.gov/health-drug-plans"
+    },
+    {
+     "id": 34,
+     "role": "link",
+     "label": "Medicare basics",
+     "href": "https://www.medicare.gov/basics"
+    },
+    {
+     "id": 35,
+     "role": "link",
+     "label": "Providers & services",
+     "href": "https://www.medicare.gov/providers-services"
+    },
+    {
+     "id": 36,
+     "role": "link",
+     "label": "What Medicare covers",
+     "href": "https://www.medicare.gov/coverage"
+    },
+    {
+     "id": 37,
+     "role": "link",
+     "label": "Site map",
+     "href": "https://www.medicare.gov/sitemap"
+    },
+    {
+     "id": 38,
+     "role": "button",
+     "label": "Take Action"
+    },
+    {
+     "id": 39,
+     "role": "link",
+     "label": "Find medical equipment & suppliers",
+     "href": "https://www.medicare.gov/medical-equipment-suppliers/"
+    },
+    {
+     "id": 40,
+     "role": "link",
+     "label": "Find a Medicare Supplement Insurance (Medigap) policy",
+     "href": "https://www.medicare.gov/medigap-supplemental-insurance-plans/"
+    },
+    {
+     "id": 41,
+     "role": "link",
+     "label": "Find publications",
+     "href": "https://www.medicare.gov/publications"
+    },
+    {
+     "id": 42,
+     "role": "link",
+     "label": "Get Medicare information in other languages",
+     "href": "https://www.medicare.gov/about-us/other-languages"
+    },
+    {
+     "id": 43,
+     "role": "link",
+     "label": "Manage your email preferences",
+     "href": "https://public.govdelivery.com/accounts/USCMSMYMEDICARE/subscriber/edit"
+    },
+    {
+     "id": 44,
+     "role": "button",
+     "label": "CMS & HHS Websites"
+    },
+    {
+     "id": 45,
+     "role": "link",
+     "label": "HealthCare.gov",
+     "href": "https://www.healthcare.gov/"
+    },
+    {
+     "id": 46,
+     "role": "link",
+     "label": "InsureKidsNow.gov",
+     "href": "https://www.insurekidsnow.gov/"
+    },
+    {
+     "id": 47,
+     "role": "link",
+     "label": "Medicaid.gov",
+     "href": "https://medicaid.gov/"
+    },
+    {
+     "id": 48,
+     "role": "link",
+     "label": "CMS.gov",
+     "href": "https://www.cms.gov/"
+    },
+    {
+     "id": 49,
+     "role": "link",
+     "label": "HHS.gov",
+     "href": "https://www.hhs.gov/"
+    },
+    {
+     "id": 50,
+     "role": "link",
+     "label": "USA.gov",
+     "href": "https://www.usa.gov/"
+    },
+    {
+     "id": 51,
+     "role": "button",
+     "label": "Helpful Links"
+    },
+    {
+     "id": 52,
+     "role": "link",
+     "label": "FOIA",
+     "href": "https://www.cms.gov/about-cms/web-policies-important-links/foia"
+    },
+    {
+     "id": 53,
+     "role": "link",
+     "label": "No Fear Act",
+     "href": "https://www.cms.gov/about-cms/web-policies-important-links/no-fear-act"
+    },
+    {
+     "id": 54,
+     "role": "link",
+     "label": "Inspector General",
+     "href": "https://oig.hhs.gov/"
+    },
+    {
+     "id": 55,
+     "role": "link",
+     "label": "Archive",
+     "href": "https://www.medicare.gov/archive"
+    },
+    {
+     "id": 56,
+     "role": "link",
+     "label": "Downloadable databases",
+     "href": "https://www.cms.gov/data-research/statistics-trends-and-reports/medicare-advantagepart-d-contract-and-enrollment-data"
+    },
+    {
+     "id": 57,
+     "role": "link",
+     "label": "Find Medicare.gov on facebook (link opens in a new tab)",
+     "href": "https://www.facebook.com/medicare"
+    },
+    {
+     "id": 58,
+     "role": "link",
+     "label": "Follow Medicare.gov on X (link opens in a new tab)",
+     "href": "https://www.twitter.com/MedicareGov"
+    },
+    {
+     "id": 59,
+     "role": "link",
+     "label": "Find Medicare.gov on YouTube (link opens in a new tab)",
+     "href": "https://www.youtube.com/user/CMSHHSgov"
+    },
+    {
+     "id": 60,
+     "role": "link",
+     "label": "About Medicare",
+     "href": "https://www.medicare.gov/about-us"
+    },
+    {
+     "id": 61,
+     "role": "link",
+     "label": "Nondiscrimination / Accessibility",
+     "href": "https://www.medicare.gov/about-us/accessibility-nondiscrimination-notice"
+    },
+    {
+     "id": 62,
+     "role": "link",
+     "label": "Privacy Policy",
+     "href": "https://www.medicare.gov/privacy-policy"
+    },
+    {
+     "id": 63,
+     "role": "button",
+     "label": "Privacy Setting"
+    },
+    {
+     "id": 64,
+     "role": "link",
+     "label": "Linking Policy",
+     "href": "https://www.cms.gov/about-cms/information-systems/privacy/linking-outside-websites"
+    },
+    {
+     "id": 65,
+     "role": "link",
+     "label": "Using this site",
+     "href": "https://www.medicare.gov/about-us/using-this-site"
+    },
+    {
+     "id": 66,
+     "role": "link",
+     "label": "Plain Writing",
+     "href": "https://www.medicare.gov/about-us/plain-writing"
+    }
+   ]
+  }
+ },
+ {
+  "task": 9,
+  "goal": "renew my car registration",
+  "snapshot": {
+   "title": "Renew Your Vehicle's Registration - California DMV",
+   "url": "https://www.dmv.ca.gov/portal/vehicle-registration/vehicle-registration-renewal/",
+   "heading": "Vehicle Registration Online Renewal",
+   "text": "Home Vehicle Registration Vehicle Registration Online Renewal You can renew your vehicle registration online as soon as you receive your renewal notice. Important If you need to change your address, do so at least 3 days before renewal. Vehicle license plate number Vehicle license plate number Last 5 digits of your Vehicle Identification Number (VIN) or Hull Identification Number (HIN) Last 5 digi",
+   "elements": [
+    {
+     "id": 1,
+     "role": "button",
+     "label": "Ask DMV"
+    },
+    {
+     "id": 2,
+     "role": "link",
+     "label": "State of California",
+     "href": "https://www.ca.gov/"
+    },
+    {
+     "id": 3,
+     "role": "link",
+     "label": "State of California Department of Motor Vehicles",
+     "href": "https://www.dmv.ca.gov/portal/"
+    },
+    {
+     "id": 4,
+     "role": "link",
+     "label": "REAL ID",
+     "href": "https://www.dmv.ca.gov/portal/driver-licenses-identification-cards/real-id/"
+    },
+    {
+     "id": 5,
+     "role": "link",
+     "label": "Online Services",
+     "href": "https://www.dmv.ca.gov/portal/dmv-online/"
+    },
+    {
+     "id": 6,
+     "role": "link",
+     "label": "MyDMV",
+     "href": "https://www.dmv.ca.gov/portal/mydmv"
+    },
+    {
+     "id": 7,
+     "role": "input:search",
+     "label": "Search to find a office, self-service kiosk, and community p",
+     "state": "empty",
+     "form": 2
+    },
+    {
+     "id": 8,
+     "role": "button",
+     "label": "Submit search form",
+     "form": 2
+    },
+    {
+     "id": 9,
+     "role": "link",
+     "label": "Home",
+     "href": "https://www.dmv.ca.gov/portal"
+    },
+    {
+     "id": 10,
+     "role": "link",
+     "label": "Vehicle Registration",
+     "href": "https://www.dmv.ca.gov/portal/vehicle-registration/"
+    },
+    {
+     "id": 11,
+     "role": "link",
+     "label": "Renew Now",
+     "href": "https://www.dmv.ca.gov/wasapp/vrir/start.do"
+    },
+    {
+     "id": 12,
+     "role": "link",
+     "label": "change your address",
+     "href": "https://www.dmv.ca.gov/portal/online-change-of-address-coa-system/"
+    },
+    {
+     "id": 13,
+     "role": "button",
+     "label": "Am I eligible to renew my registration online?"
+    },
+    {
+     "id": 14,
+     "role": "button",
+     "label": "I’m renewing my registration online. Does it matter which br"
+    },
+    {
+     "id": 15,
+     "role": "button",
+     "label": "I paid my registration fees, but my vehicle failed smog cert"
+    },
+    {
+     "id": 16,
+     "role": "button",
+     "label": "How long will it take to get my updated registration card an"
+    },
+    {
+     "id": 17,
+     "role": "button",
+     "label": "Can I renew online if I changed my address?"
+    },
+    {
+     "id": 18,
+     "role": "button",
+     "label": "I want to renew my registration by mail. Is that ok?"
+    },
+    {
+     "id": 19,
+     "role": "button",
+     "label": "Why can’t everyone renew their registration online?"
+    },
+    {
+     "id": 20,
+     "role": "button",
+     "label": "I want to renew my registration online. Does it matter which"
+    },
+    {
+     "id": 21,
+     "role": "button",
+     "label": "I don’t plan to drive my vehicle this year. Do I still have "
+    },
+    {
+     "id": 22,
+     "role": "button",
+     "label": "What if I already paid my parking citation fees?"
+    },
+    {
+     "id": 23,
+     "role": "button",
+     "label": "I mailed my renewal fees several weeks ago, but my check has"
+    },
+    {
+     "id": 24,
+     "role": "button",
+     "label": "What do I need to do if I'm moving out of state, but the veh"
+    },
+    {
+     "id": 25,
+     "role": "button",
+     "label": "I’m 17 years old or younger and I don’t have a driver's lice"
+    },
+    {
+     "id": 26,
+     "role": "button",
+     "label": "How Do I Replace Lost, Stolen, or Mutilated Certificates or "
+    },
+    {
+     "id": 27,
+     "role": "link",
+     "label": "Smog Inspection FAQs",
+     "href": "https://www.dmv.ca.gov/portal/vehicle-registration/smog-inspections/"
+    },
+    {
+     "id": 28,
+     "role": "link",
+     "label": "Accepted Payment Methods and Fees",
+     "href": "https://www.dmv.ca.gov/portal/vehicle-registration/registration-fees/#payment-options"
+    },
+    {
+     "id": 29,
+     "role": "link",
+     "label": "Check Your Status",
+     "href": "https://www.dmv.ca.gov/portal/vehicle-registration/vehicle-registration-status/"
+    },
+    {
+     "id": 30,
+     "role": "link",
+     "label": "Update Info",
+     "href": "https://www.dmv.ca.gov/portal/vehicle-registration/updating-information-on-your-registration/"
+    },
+    {
+     "id": 31,
+     "role": "link",
+     "label": "File for PNO",
+     "href": "https://www.dmv.ca.gov/portal/vehicle-registration/vehicle-registration-renewal/file-for-planned-non-operation/"
+    },
+    {
+     "id": 32,
+     "role": "button",
+     "label": "Yes, this page was helpful"
+    },
+    {
+     "id": 33,
+     "role": "button",
+     "label": "No, this page was not helpful"
+    },
+    {
+     "id": 34,
+     "role": "link",
+     "label": "About DMV",
+     "href": "https://www.dmv.ca.gov/portal/about-the-california-department-of-motor-vehicles/"
+    },
+    {
+     "id": 35,
+     "role": "link",
+     "label": "Privacy Policy",
+     "href": "https://www.dmv.ca.gov/portal/privacy-and-security/"
+    },
+    {
+     "id": 36,
+     "role": "link",
+     "label": "Cookie Policy",
+     "href": "https://www.dmv.ca.gov/portal/cookie-policy/"
+    },
+    {
+     "id": 37,
+     "role": "link",
+     "label": "Conditions of Use",
+     "href": "https://www.dmv.ca.gov/portal/conditions-of-use/"
+    },
+    {
+     "id": 38,
+     "role": "link",
+     "label": "Site Map",
+     "href": "https://www.dmv.ca.gov/portal/site-map/"
+    },
+    {
+     "id": 39,
+     "role": "link",
+     "label": "Accessibility",
+     "href": "https://www.dmv.ca.gov/portal/accessibility/"
+    },
+    {
+     "id": 40,
+     "role": "link",
+     "label": "Forms",
+     "href": "https://www.dmv.ca.gov/portal/forms/"
+    },
+    {
+     "id": 41,
+     "role": "button",
+     "label": "Close Form Filler"
+    },
+    {
+     "id": 42,
+     "role": "button",
+     "label": "Feedback"
+    }
+   ]
+  }
+ },
+ {
+  "task": 10,
+  "goal": "I lost my social security card and need a new one",
+  "snapshot": {
+   "title": "Replace Social Security card | SSA",
+   "url": "https://www.ssa.gov/number-card/replace-card",
+   "heading": "Replace Social Security card",
+   "text": "Home Number & card Replace card Number & card Replace card Request number for the first time Report stolen number Requesting a new number Personal record You can request a free replacement card. Depending on your situation, you may be able to apply for a replacement card online. If you need to visit an office to complete your request, making an appointment can help reduce your waiting time. After ",
+   "elements": [
+    {
+     "id": 1,
+     "role": "button",
+     "label": "Here's how you know"
+    },
+    {
+     "id": 2,
+     "role": "link",
+     "label": "Social Security's digital-first strategy delivers best perfo",
+     "href": "https://www.ssa.gov/wins/"
+    },
+    {
+     "id": 3,
+     "role": "link",
+     "label": "Home",
+     "href": "https://www.ssa.gov/"
+    },
+    {
+     "id": 4,
+     "role": "button",
+     "label": "Benefits"
+    },
+    {
+     "id": 5,
+     "role": "button",
+     "label": "Medicare"
+    },
+    {
+     "id": 6,
+     "role": "button",
+     "label": "Card & record"
+    },
+    {
+     "id": 7,
+     "role": "input:search",
+     "label": "Search",
+     "state": "empty",
+     "form": 1
+    },
+    {
+     "id": 8,
+     "role": "input:submit",
+     "label": "Search",
+     "form": 1
+    },
+    {
+     "id": 9,
+     "role": "link",
+     "label": "Español",
+     "href": "https://www.ssa.gov/es/numero-y-tarjeta/replace-card"
+    },
+    {
+     "id": 10,
+     "role": "link",
+     "label": "Sign in",
+     "href": "https://secure.ssa.gov/RIL/SiView.action"
+    },
+    {
+     "id": 11,
+     "role": "link",
+     "label": "Number & card",
+     "href": "https://www.ssa.gov/number-card"
+    },
+    {
+     "id": 12,
+     "role": "link",
+     "label": "Request number for the first time",
+     "href": "https://www.ssa.gov/number-card/request-number-first-time"
+    },
+    {
+     "id": 13,
+     "role": "link",
+     "label": "Report stolen number",
+     "href": "https://www.ssa.gov/number-card/report-stolen-number"
+    },
+    {
+     "id": 14,
+     "role": "link",
+     "label": "Requesting a new number",
+     "href": "https://www.ssa.gov/number-card/requesting-new-number"
+    },
+    {
+     "id": 15,
+     "role": "link",
+     "label": "Personal record",
+     "href": "https://www.ssa.gov/personal-record"
+    },
+    {
+     "id": 16,
+     "role": "link",
+     "label": "Get started",
+     "href": "https://secure.ssa.gov/ossnap/public/landingOSsnap"
+    },
+    {
+     "id": 17,
+     "role": "link",
+     "label": "+1 800-772-1213",
+     "href": "tel:+1-800-772-1213"
+    },
+    {
+     "id": 18,
+     "role": "link",
+     "label": "+1 800-325-0778",
+     "href": "tel:+1-800-325-0778"
+    },
+    {
+     "id": 19,
+     "role": "link",
+     "label": "Contact us",
+     "href": "https://www.ssa.gov/agency/contact/"
+    },
+    {
+     "id": 20,
+     "role": "link",
+     "label": "FAQs",
+     "href": "https://www.ssa.gov/faqs/en/"
+    },
+    {
+     "id": 21,
+     "role": "link",
+     "label": "Find an office",
+     "href": "https://www.ssa.gov/locator/"
+    },
+    {
+     "id": 22,
+     "role": "link",
+     "label": "Forms",
+     "href": "https://www.ssa.gov/forms/"
+    },
+    {
+     "id": 23,
+     "role": "link",
+     "label": "Publications",
+     "href": "https://www.ssa.gov/pubs/"
+    },
+    {
+     "id": 24,
+     "role": "link",
+     "label": "Report fraud",
+     "href": "https://secure.ssa.gov/oig/fraud/"
+    },
+    {
+     "id": 25,
+     "role": "link",
+     "label": "Other languages",
+     "href": "https://www.ssa.gov/multilanguage/"
+    },
+    {
+     "id": 26,
+     "role": "link",
+     "label": "Plain language",
+     "href": "https://www.ssa.gov/agency/plain-language"
+    },
+    {
+     "id": 27,
+     "role": "link",
+     "label": "Employers & businesses",
+     "href": "https://www.ssa.gov/employer/"
+    },
+    {
+     "id": 28,
+     "role": "link",
+     "label": "Government agencies",
+     "href": "https://www.ssa.gov/about-ssa/agency-resources#government-agencies"
+    },
+    {
+     "id": 29,
+     "role": "link",
+     "label": "Other groups",
+     "href": "https://www.ssa.gov/about-ssa/agency-resources#other-groups"
+    },
+    {
+     "id": 30,
+     "role": "link",
+     "label": "Representatives",
+     "href": "https://www.ssa.gov/about-ssa/agency-resources#representatives"
+    },
+    {
+     "id": 31,
+     "role": "link",
+     "label": "Careers",
+     "href": "https://www.ssa.gov/careers/"
+    },
+    {
+     "id": 32,
+     "role": "link",
+     "label": "Chief actuary data",
+     "href": "https://www.ssa.gov/OACT/"
+    },
+    {
+     "id": 33,
+     "role": "link",
+     "label": "Communications",
+     "href": "https://www.ssa.gov/about-ssa/agency-resources#communications"
+    },
+    {
+     "id": 34,
+     "role": "link",
+     "label": "Financial reports",
+     "href": "https://www.ssa.gov/finance/"
+    },
+    {
+     "id": 35,
+     "role": "link",
+     "label": "Initiatives",
+     "href": "https://www.ssa.gov/about-ssa/agency-resources#initiatives"
+    },
+    {
+     "id": 36,
+     "role": "link",
+     "label": "Research & policy",
+     "href": "https://www.ssa.gov/about-ssa/agency-resources#research-policy"
+    },
+    {
+     "id": 37,
+     "role": "link",
+     "label": "Social Security Administration",
+     "href": "https://ssa.gov/"
+    },
+    {
+     "id": 38,
+     "role": "link",
+     "label": "About SSA",
+     "href": "https://www.ssa.gov/about-ssa"
+    },
+    {
+     "id": 39,
+     "role": "link",
+     "label": "Civil rights and compliance",
+     "href": "https://www.ssa.gov/eeo"
+    },
+    {
+     "id": 40,
+     "role": "link",
+     "label": "Privacy policy",
+     "href": "https://www.ssa.gov/agency/privacy.html"
+    },
+    {
+     "id": 41,
+     "role": "link",
+     "label": "Office of the Inspector General",
+     "href": "https://oig.ssa.gov/"
+    },
+    {
+     "id": 42,
+     "role": "link",
+     "label": "Accessibility statement",
+     "href": "https://www.ssa.gov/accessibility/"
+    },
+    {
+     "id": 43,
+     "role": "link",
+     "label": "FOIA requests",
+     "href": "https://www.ssa.gov/foia/"
+    },
+    {
+     "id": 44,
+     "role": "link",
+     "label": "Performance reports",
+     "href": "https://ssa.gov/agency/performance/"
+    },
+    {
+     "id": 45,
+     "role": "link",
+     "label": "System status",
+     "href": "https://status.ssa.gov/"
+    },
+    {
+     "id": 46,
+     "role": "link",
+     "label": "Visit USA.gov",
+     "href": "https://usa.gov/"
+    }
+   ]
+  }
+ },
+ {
+  "task": 11,
+  "goal": "track my package",
+  "snapshot": {
+   "title": "Welcome | USPS",
+   "url": "https://www.usps.com/",
+   "heading": "USPS.com Home Page",
+   "text": "Skip Quick Tools Links Quick Tools Track a Package Informed Delivery Find USPS Locations Buy Stamps Book Passport Appointment Schedule a Pickup Calculate a Price Look Up a ZIP Code™ Hold Mail Transit Time Map Change My Address Rent/Renew a PO Box Free Boxes Click-N-Ship Look Up HS Codes Track a Package Track a Package Informed Delivery Informed Delivery Find USPS Locations Find USPS Locations Buy ",
+   "elements": [
+    {
+     "id": 1,
+     "role": "link",
+     "label": "Locations",
+     "href": "https://tools.usps.com/locations/"
+    },
+    {
+     "id": 2,
+     "role": "link",
+     "label": "Support",
+     "href": "https://www.usps.com/help/contact-us.htm"
+    },
+    {
+     "id": 3,
+     "role": "link",
+     "label": "Informed Delivery",
+     "href": "https://informeddelivery.usps.com/"
+    },
+    {
+     "id": 4,
+     "role": "link",
+     "label": "Register / Sign In",
+     "href": "https://verified.usps.com/login"
+    },
+    {
+     "id": 5,
+     "role": "link",
+     "label": "Track a Package",
+     "href": "https://tools.usps.com/tracking/"
+    },
+    {
+     "id": 6,
+     "role": "link",
+     "label": "Find USPS Locations",
+     "href": "https://tools.usps.com/locations/"
+    },
+    {
+     "id": 7,
+     "role": "link",
+     "label": "Buy Stamps",
+     "href": "https://store.usps.com/store/stamps"
+    },
+    {
+     "id": 8,
+     "role": "link",
+     "label": "Book Passport Appointment",
+     "href": "https://tools.usps.com/rcas.htm"
+    },
+    {
+     "id": 9,
+     "role": "link",
+     "label": "Schedule a Pickup",
+     "href": "https://tools.usps.com/schedule-pickup-steps.htm"
+    },
+    {
+     "id": 10,
+     "role": "link",
+     "label": "Calculate a Price",
+     "href": "https://postcalc.usps.com/"
+    },
+    {
+     "id": 11,
+     "role": "link",
+     "label": "Look Up a ZIP Code™",
+     "href": "https://tools.usps.com/zip-code-lookup.htm"
+    },
+    {
+     "id": 12,
+     "role": "link",
+     "label": "Hold Mail",
+     "href": "https://holdmail.usps.com/holdmail/"
+    },
+    {
+     "id": 13,
+     "role": "link",
+     "label": "Transit Time Map",
+     "href": "https://www.usps.com/service-standards/"
+    },
+    {
+     "id": 14,
+     "role": "link",
+     "label": "Change My Address",
+     "href": "https://moversguide.usps.com/"
+    },
+    {
+     "id": 15,
+     "role": "link",
+     "label": "Rent/Renew a PO Box",
+     "href": "https://www.usps.com/manage/po-boxes.htm"
+    },
+    {
+     "id": 16,
+     "role": "link",
+     "label": "Free Boxes",
+     "href": "https://store.usps.com/store/results/free-shipping-supplies/shipping-supplies/_/N-alnx4jZ7d0v8v"
+    },
+    {
+     "id": 17,
+     "role": "link",
+     "label": "Click-N-Ship",
+     "href": "https://cns.usps.com/"
+    },
+    {
+     "id": 18,
+     "role": "link",
+     "label": "Look Up HS Codes",
+     "href": "https://tools.usps.com/hscode"
+    },
+    {
+     "id": 19,
+     "role": "link",
+     "label": "Send",
+     "href": "https://www.usps.com/ship/"
+    },
+    {
+     "id": 20,
+     "role": "link",
+     "label": "Stamps & Supplies",
+     "href": "https://store.usps.com/store/"
+    },
+    {
+     "id": 21,
+     "role": "link",
+     "label": "Tracking",
+     "href": "https://tools.usps.com/tracking/"
+    },
+    {
+     "id": 22,
+     "role": "link",
+     "label": "Sending",
+     "href": "https://www.usps.com/ship/"
+    },
+    {
+     "id": 23,
+     "role": "link",
+     "label": "Sending Mail",
+     "href": "https://www.usps.com/ship/letters.htm"
+    },
+    {
+     "id": 24,
+     "role": "link",
+     "label": "Sending Packages",
+     "href": "https://www.usps.com/ship/packages.htm"
+    },
+    {
+     "id": 25,
+     "role": "link",
+     "label": "Insurance & Extra Services",
+     "href": "https://www.usps.com/ship/insurance-extra-services.htm"
+    },
+    {
+     "id": 26,
+     "role": "link",
+     "label": "Shipping Restrictions",
+     "href": "https://www.usps.com/ship/shipping-restrictions.htm"
+    },
+    {
+     "id": 27,
+     "role": "link",
+     "label": "Online Shipping",
+     "href": "https://www.usps.com/ship/online-shipping.htm"
+    },
+    {
+     "id": 28,
+     "role": "link",
+     "label": "Ship to USPS Smart Locker",
+     "href": "https://www.usps.com/smart-lockers/package-shippers.htm"
+    },
+    {
+     "id": 29,
+     "role": "link",
+     "label": "Label Broker",
+     "href": "https://www.usps.com/ship/label-broker.htm"
+    },
+    {
+     "id": 30,
+     "role": "link",
+     "label": "Custom Mail, Cards, & Envelopes",
+     "href": "https://www.usps.com/ship/custom-mail.htm"
+    },
+    {
+     "id": 31,
+     "role": "link",
+     "label": "Postage Prices",
+     "href": "https://www.usps.com/business/prices.htm"
+    },
+    {
+     "id": 32,
+     "role": "link",
+     "label": "Mail & Shipping Services",
+     "href": "https://www.usps.com/ship/mail-shipping-services.htm"
+    },
+    {
+     "id": 33,
+     "role": "link",
+     "label": "Priority Mail Express",
+     "href": "https://www.usps.com/ship/priority-mail-express.htm"
+    },
+    {
+     "id": 34,
+     "role": "link",
+     "label": "Priority Mail",
+     "href": "https://www.usps.com/ship/priority-mail.htm"
+    },
+    {
+     "id": 35,
+     "role": "link",
+     "label": "USPS Ground Advantage",
+     "href": "https://www.usps.com/ship/ground-advantage.htm"
+    },
+    {
+     "id": 36,
+     "role": "link",
+     "label": "First-Class Mail",
+     "href": "https://www.usps.com/ship/first-class-mail.htm"
+    },
+    {
+     "id": 37,
+     "role": "link",
+     "label": "Military & Diplomatic Mail",
+     "href": "https://www.usps.com/ship/apo-fpo-dpo.htm"
+    },
+    {
+     "id": 38,
+     "role": "link",
+     "label": "Redirecting a Package",
+     "href": "https://www.usps.com/manage/package-intercept.htm"
+    },
+    {
+     "id": 39,
+     "role": "link",
+     "label": "Money Orders",
+     "href": "https://www.usps.com/shop/money-orders.htm"
+    },
+    {
+     "id": 40,
+     "role": "link",
+     "label": "Filing a Claim",
+     "href": "https://www.usps.com/help/claims.htm"
+    },
+    {
+     "id": 41,
+     "role": "link",
+     "label": "Requesting a Refund",
+     "href": "https://www.usps.com/help/refunds.htm"
+    },
+    {
+     "id": 42,
+     "role": "link",
+     "label": "Print and ship from home. Start Click-N-Ship.",
+     "href": "https://www.usps.com/ship/go-now.htm"
+    },
+    {
+     "id": 43,
+     "role": "input:text",
+     "label": "Search USPS.com",
+     "state": "empty",
+     "form": 1
+    },
+    {
+     "id": 44,
+     "role": "input:submit",
+     "label": "Search",
+     "form": 1
+    },
+    {
+     "id": 45,
+     "role": "link",
+     "label": "Receive",
+     "href": "https://www.usps.com/manage/"
+    },
+    {
+     "id": 46,
+     "role": "link",
+     "label": "Intercept a Package",
+     "href": "https://retail-pi.usps.com/retailpi/actions/index.action"
+    },
+    {
+     "id": 47,
+     "role": "link",
+     "label": "Schedule a Redelivery",
+     "href": "https://tools.usps.com/redelivery.htm"
+    },
+    {
+     "id": 48,
+     "role": "link",
+     "label": "Change of Address",
+     "href": "https://moversguide.usps.com/"
+    },
+    {
+     "id": 49,
+     "role": "link",
+     "label": "Rent or Renew PO Box",
+     "href": "https://www.usps.com/manage/po-boxes.htm"
+    },
+    {
+     "id": 50,
+     "role": "link",
+     "label": "Managing Mail",
+     "href": "https://www.usps.com/manage/"
+    },
+    {
+     "id": 51,
+     "role": "link",
+     "label": "Forwarding Mail",
+     "href": "https://www.usps.com/manage/forward.htm"
+    },
+    {
+     "id": 52,
+     "role": "link",
+     "label": "USPS Smart Lockers",
+     "href": "https://www.usps.com/smart-lockers/package-recipients.htm"
+    },
+    {
+     "id": 53,
+     "role": "link",
+     "label": "PO Boxes",
+     "href": "https://www.usps.com/manage/po-boxes.htm"
+    },
+    {
+     "id": 54,
+     "role": "link",
+     "label": "Mailbox Guidelines",
+     "href": "https://www.usps.com/manage/mailboxes.htm"
+    },
+    {
+     "id": 55,
+     "role": "link",
+     "label": "Mail for the Deceased",
+     "href": "https://www.usps.com/manage/mail-for-deceased.htm"
+    },
+    {
+     "id": 56,
+     "role": "link",
+     "label": "Shop",
+     "href": "https://store.usps.com/store"
+    },
+    {
+     "id": 57,
+     "role": "link",
+     "label": "Stamps",
+     "href": "https://store.usps.com/store/stamps"
+    },
+    {
+     "id": 58,
+     "role": "link",
+     "label": "Shipping Supplies",
+     "href": "https://store.usps.com/store/shipping-supplies"
+    },
+    {
+     "id": 59,
+     "role": "link",
+     "label": "Cards & Envelopes",
+     "href": "https://store.usps.com/store/cards-envelopes"
+    },
+    {
+     "id": 60,
+     "role": "link",
+     "label": "Personalized Stamped Envelopes",
+     "href": "https://store.usps.com/store/pse/"
+    },
+    {
+     "id": 61,
+     "role": "link",
+     "label": "Collectors",
+     "href": "https://store.usps.com/store/collectors"
+    },
+    {
+     "id": 62,
+     "role": "link",
+     "label": "Gifts",
+     "href": "https://store.usps.com/store/gifts"
+    },
+    {
+     "id": 63,
+     "role": "link",
+     "label": "Business Supplies",
+     "href": "https://store.usps.com/store/business-supplies"
+    },
+    {
+     "id": 64,
+     "role": "link",
+     "label": "Returns & Exchanges",
+     "href": "https://www.usps.com/shop/returns-exchanges.htm"
+    },
+    {
+     "id": 65,
+     "role": "link",
+     "label": "Shop Forever Stamps. Shop now.",
+     "href": "https://www.usps.com/store/go-now.htm"
+    },
+    {
+     "id": 66,
+     "role": "input:text",
+     "label": "Search the Postal Store: Keyword or SKU",
+     "state": "empty",
+     "form": 3
+    },
+    {
+     "id": 67,
+     "role": "link",
+     "label": "Business",
+     "href": "https://www.usps.com/business/"
+    },
+    {
+     "id": 68,
+     "role": "link",
+     "label": "Calculate a Business Price",
+     "href": "https://postcalc.usps.com/business"
+    },
+    {
+     "id": 69,
+     "role": "link",
+     "label": "Every Door Direct Mail",
+     "href": "https://eddm.usps.com/eddm/customer/routeSearch.action"
+    },
+    {
+     "id": 70,
+     "role": "link",
+     "label": "Grow your business with Every Door Direct Mail. Try EDDM now",
+     "href": "https://www.usps.com/business/go-now.htm"
+    },
+    {
+     "id": 71,
+     "role": "link",
+     "label": "Business Shipping",
+     "href": "https://www.usps.com/business/business-shipping.htm"
+    },
+    {
+     "id": 72,
+     "role": "link",
+     "label": "Ground Advantage for Business",
+     "href": "https://www.usps.com/business/ground-advantage.htm"
+    },
+    {
+     "id": 73,
+     "role": "link",
+     "label": "Advertising with Mail",
+     "href": "https://www.usps.com/business/advertise-with-mail.htm"
+    },
+    {
+     "id": 74,
+     "role": "link",
+     "label": "Using EDDM",
+     "href": "https://www.usps.com/business/every-door-direct-mail.htm"
+    },
+    {
+     "id": 75,
+     "role": "link",
+     "label": "Mailing & Printing Services",
+     "href": "https://www.usps.com/business/vendors.htm"
+    },
+    {
+     "id": 76,
+     "role": "link",
+     "label": "Customized Direct Mail",
+     "href": "https://www.usps.com/business/customized-direct-mail.htm"
+    },
+    {
+     "id": 77,
+     "role": "link",
+     "label": "Political Mail",
+     "href": "https://www.usps.com/business/political-mail.htm"
+    },
+    {
+     "id": 78,
+     "role": "link",
+     "label": "Promotions & Incentives",
+     "href": "https://www.usps.com/business/promotions-incentives.htm"
+    },
+    {
+     "id": 79,
+     "role": "link",
+     "label": "Informed Delivery Marketing",
+     "href": "https://www.usps.com/business/informed-delivery.htm"
+    },
+    {
+     "id": 80,
+     "role": "link",
+     "label": "USPS Connect",
+     "href": "https://www.usps.com/business/connect/"
+    },
+    {
+     "id": 81,
+     "role": "link",
+     "label": "eCommerce",
+     "href": "https://www.usps.com/business/connect/ecommerce.htm"
+    },
+    {
+     "id": 82,
+     "role": "link",
+     "label": "Local",
+     "href": "https://www.usps.com/business/connect/local.htm"
+    },
+    {
+     "id": 83,
+     "role": "link",
+     "label": "Postage Options",
+     "href": "https://www.usps.com/business/postage-options.htm"
+    },
+    {
+     "id": 84,
+     "role": "link",
+     "label": "Verifying Postage",
+     "href": "https://www.usps.com/business/verify-postage.htm"
+    },
+    {
+     "id": 85,
+     "role": "link",
+     "label": "Returns Services",
+     "href": "https://www.usps.com/business/return-services.htm"
+    },
+    {
+     "id": 86,
+     "role": "link",
+     "label": "Label Broker for Business",
+     "href": "https://www.usps.com/business/label-broker.htm"
+    },
+    {
+     "id": 87,
+     "role": "link",
+     "label": "International Business Shipping",
+     "href": "https://www.usps.com/business/international-shipping.htm"
+    },
+    {
+     "id": 88,
+     "role": "link",
+     "label": "Managing Business Mail",
+     "href": "https://www.usps.com/business/manage-mail.htm"
+    },
+    {
+     "id": 89,
+     "role": "link",
+     "label": "USPS & Web Tools APIs",
+     "href": "https://www.usps.com/business/web-tools-apis/"
+    },
+    {
+     "id": 90,
+     "role": "link",
+     "label": "Prices",
+     "href": "https://www.usps.com/business/prices.htm"
+    },
+    {
+     "id": 91,
+     "role": "link",
+     "label": "International",
+     "href": "https://www.usps.com/international/"
+    },
+    {
+     "id": 92,
+     "role": "link",
+     "label": "Calculate International Prices",
+     "href": "https://postcalc.usps.com/"
+    },
+    {
+     "id": 93,
+     "role": "link",
+     "label": "Print International Labels",
+     "href": "https://cns.usps.com/"
+    },
+    {
+     "id": 94,
+     "role": "link",
+     "label": "Print Customs Forms",
+     "href": "https://cfo.usps.com/cfo-web/labelInformation.html"
+    },
+    {
+     "id": 95,
+     "role": "link",
+     "label": "Use our online scheduler to make a passport appointment. Sch",
+     "href": "https://www.usps.com/international/go-now.htm"
+    },
+    {
+     "id": 96,
+     "role": "link",
+     "label": "International Sending",
+     "href": "https://www.usps.com/international/"
+    },
+    {
+     "id": 97,
+     "role": "link",
+     "label": "How to Send a Letter Internationally",
+     "href": "https://www.usps.com/international/letters.htm"
+    },
+    {
+     "id": 98,
+     "role": "link",
+     "label": "How to Send a Package Internationally",
+     "href": "https://www.usps.com/international/preparing-international-shipments.htm"
+    },
+    {
+     "id": 99,
+     "role": "link",
+     "label": "International Shipping Restrictions",
+     "href": "https://www.usps.com/international/shipping-restrictions.htm"
+    },
+    {
+     "id": 100,
+     "role": "link",
+     "label": "Shipping Internationally Online",
+     "href": "https://www.usps.com/international/international-how-to.htm"
+    },
+    {
+     "id": 101,
+     "role": "link",
+     "label": "International Insurance & Extra Services",
+     "href": "https://www.usps.com/international/insurance-extra-services.htm"
+    },
+    {
+     "id": 102,
+     "role": "link",
+     "label": "Completing Customs Forms",
+     "href": "https://www.usps.com/international/customs-forms.htm"
+    },
+    {
+     "id": 103,
+     "role": "link",
+     "label": "Sending Money Abroad",
+     "href": "https://www.usps.com/international/money-transfers.htm"
+    },
+    {
+     "id": 104,
+     "role": "link",
+     "label": "Passports",
+     "href": "https://www.usps.com/international/passports.htm"
+    },
+    {
+     "id": 105,
+     "role": "link",
+     "label": "Comparing International Shipping Services",
+     "href": "https://www.usps.com/international/mail-shipping-services.htm"
+    },
+    {
+     "id": 106,
+     "role": "link",
+     "label": "Priority Mail Express International",
+     "href": "https://www.usps.com/international/priority-mail-express-international.htm"
+    },
+    {
+     "id": 107,
+     "role": "link",
+     "label": "Priority Mail International",
+     "href": "https://www.usps.com/international/priority-mail-international.htm"
+    },
+    {
+     "id": 108,
+     "role": "link",
+     "label": "First-Class Package International Service",
+     "href": "https://www.usps.com/international/first-class-package-international-service.htm"
+    },
+    {
+     "id": 109,
+     "role": "link",
+     "label": "First-Class Mail International",
+     "href": "https://www.usps.com/international/first-class-mail-international.htm"
+    },
+    {
+     "id": 110,
+     "role": "link",
+     "label": "Filing an International Claim",
+     "href": "https://www.usps.com/help/international-claims.htm"
+    },
+    {
+     "id": 111,
+     "role": "link",
+     "label": "Requesting an International Refund",
+     "href": "https://www.usps.com/help/international-refunds.htm"
+    },
+    {
+     "id": 112,
+     "role": "link",
+     "label": "Help",
+     "href": "https://faq.usps.com/s/"
+    },
+    {
+     "id": 113,
+     "role": "link",
+     "label": "FAQs",
+     "href": "https://faq.usps.com/s/"
+    },
+    {
+     "id": 114,
+     "role": "link",
+     "label": "Finding Missing Mail",
+     "href": "https://www.usps.com/help/missing-mail.htm"
+    },
+    {
+     "id": 115,
+     "role": "link",
+     "label": "PO BOXES",
+     "href": "https://www.usps.com/search/results.htm"
+    },
+    {
+     "id": 116,
+     "role": "link",
+     "label": "PASSPORTS",
+     "href": "https://www.usps.com/search/results.htm"
+    },
+    {
+     "id": 117,
+     "role": "link",
+     "label": "FREE BOXES",
+     "href": "https://www.usps.com/search/results.htm"
+    },
+    {
+     "id": 118,
+     "role": "input:text",
+     "label": "Enter Search term for Search USPS.com",
+     "state": "empty",
+     "form": 7
+    },
+    {
+     "id": 119,
+     "role": "link",
+     "label": "Order Now",
+     "href": "https://store.usps.com/store/shipping-supplies/readypost-packaging/free-shipping-supplies/_/N-fnpz4fZalnx4j"
+    },
+    {
+     "id": 120,
+     "role": "input:text",
+     "label": "USPS.com Search Bar",
+     "state": "empty",
+     "form": 9
+    }
+   ]
+  }
+ },
+ {
+  "task": 12,
+  "goal": "pay the taxes I owe online",
+  "snapshot": {
+   "title": "Internal Revenue Service | An official website of the United States government",
+   "url": "https://www.irs.gov/",
+   "text": "Jumpstart your child's financial future. Visit trumpaccounts.gov Refund status Tax records Payments Notifications Create account Access your tax records, check refund status, make payments, view balance and opt in to digital notices Answer a few questions to find your options to resolve a tax debt. Make a payment, apply for a payment plan, and find other options to pay a tax debt. Explore your fre",
+   "elements": [
+    {
+     "id": 1,
+     "role": "button",
+     "label": "Here's how you know"
+    },
+    {
+     "id": 2,
+     "role": "input:search",
+     "label": "Search IRS tasks, forms, and answers",
+     "state": "empty"
+    },
+    {
+     "id": 3,
+     "role": "button",
+     "label": "Sign in"
+    },
+    {
+     "id": 4,
+     "role": "link",
+     "label": "File",
+     "href": "https://www.irs.gov/filing"
+    },
+    {
+     "id": 5,
+     "role": "link",
+     "label": "Pay",
+     "href": "https://www.irs.gov/payments"
+    },
+    {
+     "id": 6,
+     "role": "link",
+     "label": "Refunds",
+     "href": "https://www.irs.gov/refunds"
+    },
+    {
+     "id": 7,
+     "role": "link",
+     "label": "Credits & Deductions",
+     "href": "https://www.irs.gov/credits-and-deductions"
+    },
+    {
+     "id": 8,
+     "role": "link",
+     "label": "Forms",
+     "href": "https://www.irs.gov/forms-instructions"
+    },
+    {
+     "id": 9,
+     "role": "link",
+     "label": "Report Fraud",
+     "href": "https://www.irs.gov/help/report-fraud"
+    },
+    {
+     "id": 10,
+     "role": "link",
+     "label": "Help",
+     "href": "https://www.irs.gov/help/let-us-help-you"
+    },
+    {
+     "id": 11,
+     "role": "link",
+     "label": "News",
+     "href": "https://www.irs.gov/newsroom"
+    },
+    {
+     "id": 12,
+     "role": "link",
+     "label": "Tax Pros",
+     "href": "https://www.irs.gov/tax-professionals"
+    },
+    {
+     "id": 13,
+     "role": "button",
+     "label": "English"
+    },
+    {
+     "id": 14,
+     "role": "link",
+     "label": "trumpaccounts.gov",
+     "href": "https://trumpaccounts.gov/"
+    },
+    {
+     "id": 15,
+     "role": "button",
+     "label": "Dismiss banner"
+    },
+    {
+     "id": 16,
+     "role": "link",
+     "label": "Create account",
+     "href": "https://www.irs.gov/your-account"
+    },
+    {
+     "id": 17,
+     "role": "link",
+     "label": "Get the official IRS app",
+     "href": "https://www.irs.gov/help/app"
+    },
+    {
+     "id": 18,
+     "role": "link",
+     "label": "Try the tax debt help tool",
+     "href": "https://www.irs.gov/payments/get-help-with-tax-debt"
+    },
+    {
+     "id": 19,
+     "role": "link",
+     "label": "Payments Make a payment, apply for a payment plan, and find ",
+     "href": "https://www.irs.gov/payments"
+    },
+    {
+     "id": 20,
+     "role": "link",
+     "label": "IRS Free File Explore your free filing options.",
+     "href": "https://www.irs.gov/e-file-do-your-taxes-for-free"
+    },
+    {
+     "id": 21,
+     "role": "link",
+     "label": "Tax records Get your tax return transcripts and other tax re",
+     "href": "https://www.irs.gov/individuals/get-transcript"
+    },
+    {
+     "id": 22,
+     "role": "link",
+     "label": "Employer ID number (EIN) Get an EIN, free and direct from th",
+     "href": "https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number"
+    },
+    {
+     "id": 23,
+     "role": "link",
+     "label": "Withholding Check the amount of tax you want withheld from y",
+     "href": "https://www.irs.gov/individuals/tax-withholding-estimator"
+    },
+    {
+     "id": 24,
+     "role": "link",
+     "label": "Amended tax return Submit an amended tax return or check the",
+     "href": "https://www.irs.gov/filing/file-an-amended-return"
+    },
+    {
+     "id": 25,
+     "role": "tab",
+     "label": "Individuals"
+    },
+    {
+     "id": 26,
+     "role": "tab",
+     "label": "Businesses"
+    },
+    {
+     "id": 27,
+     "role": "tab",
+     "label": "Tax professionals"
+    },
+    {
+     "id": 28,
+     "role": "tab",
+     "label": "Tax-exempt organizations"
+    },
+    {
+     "id": 29,
+     "role": "tab",
+     "label": "Government entities"
+    },
+    {
+     "id": 30,
+     "role": "button",
+     "label": "Your account"
+    },
+    {
+     "id": 31,
+     "role": "link",
+     "label": "Creating an account for IRS.gov",
+     "href": "https://www.irs.gov/help/creating-an-account-for-irsgov"
+    },
+    {
+     "id": 32,
+     "role": "link",
+     "label": "Online account for individuals",
+     "href": "https://www.irs.gov/payments/online-account-for-individuals"
+    },
+    {
+     "id": 33,
+     "role": "button",
+     "label": "Amended return"
+    },
+    {
+     "id": 34,
+     "role": "link",
+     "label": "File an amended return",
+     "href": "https://www.irs.gov/filing/file-an-amended-return"
+    },
+    {
+     "id": 35,
+     "role": "link",
+     "label": "Where’s My Amended Return?",
+     "href": "https://www.irs.gov/filing/wheres-my-amended-return"
+    },
+    {
+     "id": 36,
+     "role": "button",
+     "label": "Identity protection PIN (IP PIN)"
+    },
+    {
+     "id": 37,
+     "role": "link",
+     "label": "Get an identity protection PIN",
+     "href": "https://www.irs.gov/identity-theft-fraud-scams/get-an-identity-protection-pin#alternatives"
+    },
+    {
+     "id": 38,
+     "role": "link",
+     "label": "Didn't receive or lost your identity protection PIN (IP PIN)",
+     "href": "https://www.irs.gov/identity-theft-fraud-scams/didnt-receive-or-lost-your-identity-protection-pin-ip-pin"
+    },
+    {
+     "id": 39,
+     "role": "button",
+     "label": "Transcripts and tax records"
+    },
+    {
+     "id": 40,
+     "role": "link",
+     "label": "Transcript types for individuals and ways to order them",
+     "href": "https://www.irs.gov/individuals/transcript-types-for-individuals-and-ways-to-order-them"
+    },
+    {
+     "id": 41,
+     "role": "button",
+     "label": "Tax scam, fraud or identity theft"
+    },
+    {
+     "id": 42,
+     "role": "link",
+     "label": "Report fraud",
+     "href": "https://www.irs.gov/help/report-fraud"
+    },
+    {
+     "id": 43,
+     "role": "link",
+     "label": "How to know it's the IRS",
+     "href": "https://www.irs.gov/help/how-to-know-its-the-irs"
+    },
+    {
+     "id": 44,
+     "role": "button",
+     "label": "Resources for individuals"
+    },
+    {
+     "id": 45,
+     "role": "link",
+     "label": "Individual tax filing",
+     "href": "https://www.irs.gov/individual-tax-filing"
+    },
+    {
+     "id": 46,
+     "role": "button",
+     "label": "Contact"
+    },
+    {
+     "id": 47,
+     "role": "link",
+     "label": "Contact my local office internationally",
+     "href": "https://www.irs.gov/help/contact-my-local-office-internationally"
+    },
+    {
+     "id": 48,
+     "role": "link",
+     "label": "Contact your local IRS office",
+     "href": "https://www.irs.gov/help/contact-your-local-irs-office"
+    },
+    {
+     "id": 49,
+     "role": "link",
+     "label": "Get more help",
+     "href": "https://www.irs.gov/help/let-us-help-you"
+    },
+    {
+     "id": 50,
+     "role": "button",
+     "label": "Previous"
+    },
+    {
+     "id": 51,
+     "role": "link",
+     "label": "Volunteers needed Learn to prepare taxes and help your commu",
+     "href": "https://www.irs.gov/individuals/irs-tax-volunteers"
+    },
+    {
+     "id": 52,
+     "role": "link",
+     "label": "Scams and schemes alerts Find the latest information on tren",
+     "href": "https://www.irs.gov/help/tax-scams"
+    },
+    {
+     "id": 53,
+     "role": "link",
+     "label": "Disaster relief Information on recent tax relief for taxpaye",
+     "href": "https://www.irs.gov/newsroom/around-the-nation"
+    },
+    {
+     "id": 54,
+     "role": "link",
+     "label": "Topics in the news Explore our current news, recent guidance",
+     "href": "https://www.irs.gov/newsroom/topics-in-the-news"
+    },
+    {
+     "id": 55,
+     "role": "link",
+     "label": "Working Families Tax Cuts The Working Families Tax Cuts sign",
+     "href": "https://www.irs.gov/newsroom/working-families-tax-cuts"
+    },
+    {
+     "id": 56,
+     "role": "button",
+     "label": "Next"
+    },
+    {
+     "id": 57,
+     "role": "button",
+     "label": "Go to slide 1 : Working Families Tax Cuts"
+    },
+    {
+     "id": 58,
+     "role": "button",
+     "label": "Go to slide 2 : Volunteers needed"
+    },
+    {
+     "id": 59,
+     "role": "button",
+     "label": "Go to slide 3 : Scams and schemes alerts"
+    },
+    {
+     "id": 60,
+     "role": "button",
+     "label": "Go to slide 4 : Disaster relief"
+    },
+    {
+     "id": 61,
+     "role": "button",
+     "label": "Go to slide 5 : Topics in the news"
+    },
+    {
+     "id": 62,
+     "role": "link",
+     "label": "About IRS",
+     "href": "https://www.irs.gov/about-irs"
+    },
+    {
+     "id": 63,
+     "role": "link",
+     "label": "Careers",
+     "href": "https://jobs.irs.gov/"
+    },
+    {
+     "id": 64,
+     "role": "link",
+     "label": "Financial and Budget Reports",
+     "href": "https://www.irs.gov/about-irs/financial-and-budget-reports"
+    },
+    {
+     "id": 65,
+     "role": "link",
+     "label": "Tax Statistics",
+     "href": "https://www.irs.gov/statistics"
+    },
+    {
+     "id": 66,
+     "role": "link",
+     "label": "Find a Local Office",
+     "href": "https://www.irs.gov/help/contact-your-local-irs-office"
+    },
+    {
+     "id": 67,
+     "role": "link",
+     "label": "Taxpayer Bill of Rights",
+     "href": "https://www.irs.gov/taxpayer-bill-of-rights"
+    },
+    {
+     "id": 68,
+     "role": "link",
+     "label": "Taxpayer Advocate Service",
+     "href": "https://www.irs.gov/taxpayer-advocate"
+    },
+    {
+     "id": 69,
+     "role": "link",
+     "label": "Independent Office of Appeals",
+     "href": "https://www.irs.gov/independent-office-of-appeals"
+    },
+    {
+     "id": 70,
+     "role": "link",
+     "label": "Civil Rights",
+     "href": "https://www.irs.gov/about-irs/protecting-taxpayer-civil-rights"
+    },
+    {
+     "id": 71,
+     "role": "link",
+     "label": "FOIA",
+     "href": "https://www.irs.gov/privacy-disclosure/irs-freedom-of-information"
+    },
+    {
+     "id": 72,
+     "role": "link",
+     "label": "No FEAR Act Data",
+     "href": "https://home.treasury.gov/footer/no-fear-act"
+    },
+    {
+     "id": 73,
+     "role": "link",
+     "label": "Reliance on Guidance",
+     "href": "https://www.irs.gov/newsroom/general-overview-of-taxpayer-reliance-on-guidance-published-in-the-internal-revenue-bulletin-and-faqs"
+    },
+    {
+     "id": 74,
+     "role": "link",
+     "label": "IRS Notices and Letters",
+     "href": "https://www.irs.gov/individuals/understanding-your-irs-notice-or-letter"
+    },
+    {
+     "id": 75,
+     "role": "link",
+     "label": "Identity Theft",
+     "href": "https://www.irs.gov/identity-theft-central"
+    },
+    {
+     "id": 76,
+     "role": "link",
+     "label": "Tax scams",
+     "href": "https://www.irs.gov/help/tax-scams"
+    },
+    {
+     "id": 77,
+     "role": "link",
+     "label": "Tax Fraud",
+     "href": "https://www.irs.gov/compliance/criminal-investigation/tax-fraud-alerts"
+    },
+    {
+     "id": 78,
+     "role": "link",
+     "label": "Criminal Investigation",
+     "href": "https://www.irs.gov/compliance/criminal-investigation"
+    },
+    {
+     "id": 79,
+     "role": "link",
+     "label": "Whistleblower Office",
+     "href": "https://www.irs.gov/compliance/whistleblower-office"
+    },
+    {
+     "id": 80,
+     "role": "link",
+     "label": "Español",
+     "href": "https://www.irs.gov/es"
+    },
+    {
+     "id": 81,
+     "role": "link",
+     "label": "中文 (简体)",
+     "href": "https://www.irs.gov/zh-hans"
+    },
+    {
+     "id": 82,
+     "role": "link",
+     "label": "中文 (繁體)",
+     "href": "https://www.irs.gov/zh-hant"
+    },
+    {
+     "id": 83,
+     "role": "link",
+     "label": "한국어",
+     "href": "https://www.irs.gov/ko"
+    },
+    {
+     "id": 84,
+     "role": "link",
+     "label": "Pусский",
+     "href": "https://www.irs.gov/ru"
+    },
+    {
+     "id": 85,
+     "role": "link",
+     "label": "Tiếng Việt",
+     "href": "https://www.irs.gov/vi"
+    },
+    {
+     "id": 86,
+     "role": "link",
+     "label": "Kreyòl ayisyen",
+     "href": "https://www.irs.gov/ht"
+    },
+    {
+     "id": 87,
+     "role": "link",
+     "label": "U.S. Treasury",
+     "href": "https://www.treasury.gov/"
+    },
+    {
+     "id": 88,
+     "role": "link",
+     "label": "Treasury Inspector General for Tax Administration",
+     "href": "https://www.treasury.gov/tigta/"
+    },
+    {
+     "id": 89,
+     "role": "link",
+     "label": "USA.gov",
+     "href": "https://www.usa.gov/"
+    },
+    {
+     "id": 90,
+     "role": "link",
+     "label": "USAspending.gov",
+     "href": "https://www.usaspending.gov/"
+    },
+    {
+     "id": 91,
+     "role": "link",
+     "label": "Vote.gov",
+     "href": "https://vote.gov/"
+    },
+    {
+     "id": 92,
+     "role": "link",
+     "label": "IRS Facebook",
+     "href": "https://www.facebook.com/IRS"
+    },
+    {
+     "id": 93,
+     "role": "link",
+     "label": "IRS X.com",
+     "href": "https://x.com/irs"
+    },
+    {
+     "id": 94,
+     "role": "link",
+     "label": "Instagram",
+     "href": "http://www.instagram.com/irs"
+    },
+    {
+     "id": 95,
+     "role": "link",
+     "label": "IRS LinkedIn",
+     "href": "https://www.linkedin.com/company/irs"
+    },
+    {
+     "id": 96,
+     "role": "link",
+     "label": "IRS Youtube",
+     "href": "https://www.youtube.com/user/irsvideos"
+    },
+    {
+     "id": 97,
+     "role": "link",
+     "label": "Privacy Policy",
+     "href": "https://www.irs.gov/privacy-disclosure/irs-privacy-policy"
+    },
+    {
+     "id": 98,
+     "role": "link",
+     "label": "Accessibility",
+     "href": "https://www.irs.gov/accessibility"
+    }
+   ]
+  }
+ },
+ {
+  "task": 13,
+  "goal": "log in to my account",
+  "snapshot": {
+   "title": "Home | Federal Student Aid",
+   "url": "https://studentaid.gov/",
+   "heading": "Manage and Repay Your Federal Student Loans",
+   "text": "tab 1 of 4 selectedConsidering SchoolI'm thinking about going to college or a career school. I'm thinking about going to college or a career school. tab 2 of 4 In SchoolI'm in the process of earning a degree or certificate. I'm in the process of earning a degree or certificate. tab 3 of 4 ParentI want to help my child pay for college. I want to help my child pay for college. tab 4 of 4 In Repaymen",
+   "elements": [
+    {
+     "id": 1,
+     "role": "button",
+     "label": "Get Repayment Tips"
+    },
+    {
+     "id": 2,
+     "role": "button",
+     "label": "View Your Loans"
+    },
+    {
+     "id": 3,
+     "role": "link",
+     "label": "Compare Plans With Our Repayment Calculator >",
+     "href": "https://studentaid.gov/repayment-calculator"
+    },
+    {
+     "id": 4,
+     "role": "link",
+     "label": "Find Your Student Loan Servicer >",
+     "href": "https://studentaid.gov/manage-loans/repayment/servicers"
+    },
+    {
+     "id": 5,
+     "role": "link",
+     "label": "Apply for a Direct Consolidation Loan >",
+     "href": "https://studentaid.gov/loan-consolidation"
+    },
+    {
+     "id": 6,
+     "role": "link",
+     "label": "Apply for an Income-Driven Repayment Plan >",
+     "href": "https://studentaid.gov/idr"
+    },
+    {
+     "id": 7,
+     "role": "link",
+     "label": "Fill Out a FAFSA® Form >",
+     "href": "https://studentaid.gov/h/apply-for-aid/fafsa"
+    },
+    {
+     "id": 8,
+     "role": "button",
+     "label": "Apply for a PLUS Loan for Graduate School"
+    },
+    {
+     "id": 9,
+     "role": "button",
+     "label": "Complete a Loan Agreement (Master Promissory Note/MPN)"
+    },
+    {
+     "id": 10,
+     "role": "button",
+     "label": "Complete Loan Entrance Counseling"
+    },
+    {
+     "id": 11,
+     "role": "button",
+     "label": "Use Our Repayment Calculator"
+    },
+    {
+     "id": 12,
+     "role": "button",
+     "label": "Complete TEACH Grant Counseling and Agreement"
+    },
+    {
+     "id": 13,
+     "role": "button",
+     "label": "Complete Loan Exit Counseling"
+    },
+    {
+     "id": 14,
+     "role": "link",
+     "label": "Start Planning Early",
+     "href": "https://studentaid.gov/resources/prepare-for-college/checklists"
+    },
+    {
+     "id": 15,
+     "role": "link",
+     "label": "Fill Out the FAFSA® Form",
+     "href": "https://studentaid.gov/h/apply-for-aid/fafsa"
+    },
+    {
+     "id": 16,
+     "role": "link",
+     "label": "Review Your Aid Offer",
+     "href": "https://studentaid.gov/complete-aid-process/comparing-aid-offers"
+    },
+    {
+     "id": 17,
+     "role": "link",
+     "label": "Get Your Aid",
+     "href": "https://studentaid.gov/complete-aid-process/receive-aid"
+    },
+    {
+     "id": 18,
+     "role": "link",
+     "label": "Repay Your Loans",
+     "href": "https://studentaid.gov/h/manage-loans"
+    },
+    {
+     "id": 19,
+     "role": "button",
+     "label": "See More News and Events"
+    },
+    {
+     "id": 20,
+     "role": "link",
+     "label": "One Big Beautiful Bill Act Updates",
+     "href": "https://studentaid.gov/announcements-events/big-updates"
+    },
+    {
+     "id": 21,
+     "role": "link",
+     "label": "Exciting Announcement: Larger Temporary Interest Rate Reduct",
+     "href": "https://studentaid.gov/announcements-events/auto-pay-interest-rate-reduction"
+    },
+    {
+     "id": 22,
+     "role": "link",
+     "label": "2027–28 FAFSA® Form Now Available",
+     "href": "https://studentaid.gov/announcements-events/fafsa-support"
+    },
+    {
+     "id": 23,
+     "role": "button",
+     "label": "Read Articles"
+    }
+   ]
+  }
+ },
+ {
+  "task": 14,
+  "goal": "apply for retirement benefits",
+  "snapshot": {
+   "title": "The United States Social Security Administration",
+   "url": "https://www.ssa.gov/",
+   "text": "With a secure my Social Security account, you can get services and manage your benefits—anywhere, anytime. Sign in or create an account Get a benefits estimate Sign in to calculate your benefits estimate. Check eligibility See what benefits you may qualify for. Then, we'll tell you how to apply. Check your status See where you are in your application or appeal process. Replace your card Find the b",
+   "elements": [
+    {
+     "id": 1,
+     "role": "button",
+     "label": "Here's how you know"
+    },
+    {
+     "id": 2,
+     "role": "link",
+     "label": "Social Security's digital-first strategy delivers best perfo",
+     "href": "https://www.ssa.gov/wins/"
+    },
+    {
+     "id": 3,
+     "role": "button",
+     "label": "Benefits"
+    },
+    {
+     "id": 4,
+     "role": "button",
+     "label": "Medicare"
+    },
+    {
+     "id": 5,
+     "role": "button",
+     "label": "Card & record"
+    },
+    {
+     "id": 6,
+     "role": "input:search",
+     "label": "Search",
+     "state": "empty",
+     "form": 1
+    },
+    {
+     "id": 7,
+     "role": "input:submit",
+     "label": "Search",
+     "form": 1
+    },
+    {
+     "id": 8,
+     "role": "link",
+     "label": "Español",
+     "href": "https://www.ssa.gov/es"
+    },
+    {
+     "id": 9,
+     "role": "link",
+     "label": "Sign in",
+     "href": "https://secure.ssa.gov/RIL/SiView.action"
+    },
+    {
+     "id": 10,
+     "role": "link",
+     "label": "Sign in or create an account",
+     "href": "https://www.ssa.gov/myaccount/"
+    },
+    {
+     "id": 11,
+     "role": "link",
+     "label": "Get a benefits estimate",
+     "href": "https://www.ssa.gov/prepare/get-benefits-estimate"
+    },
+    {
+     "id": 12,
+     "role": "link",
+     "label": "Check eligibility",
+     "href": "https://www.ssa.gov/prepare/check-eligibility-for-benefits"
+    },
+    {
+     "id": 13,
+     "role": "link",
+     "label": "Check your status",
+     "href": "https://www.ssa.gov/apply/check-application-or-appeal-status"
+    },
+    {
+     "id": 14,
+     "role": "link",
+     "label": "Replace your card",
+     "href": "https://www.ssa.gov/number-card/replace-card"
+    },
+    {
+     "id": 15,
+     "role": "link",
+     "label": "Approaching age 65 (Medicare eligibility)",
+     "href": "https://www.ssa.gov/medicare/plan/when-to-sign-up"
+    },
+    {
+     "id": 16,
+     "role": "link",
+     "label": "Approaching Retirement",
+     "href": "https://www.ssa.gov/retirement/plan-for-retirement"
+    },
+    {
+     "id": 17,
+     "role": "link",
+     "label": "Becoming an adult",
+     "href": "https://www.ssa.gov/life-events/becoming-adult"
+    },
+    {
+     "id": 18,
+     "role": "link",
+     "label": "Disability, injury, or illness",
+     "href": "https://www.ssa.gov/disability"
+    },
+    {
+     "id": 19,
+     "role": "link",
+     "label": "Staying at a medical facility",
+     "href": "https://www.ssa.gov/life-events/staying-medical-facility"
+    },
+    {
+     "id": 20,
+     "role": "link",
+     "label": "Need help managing money",
+     "href": "https://www.ssa.gov/life-events/need-help-managing-money"
+    },
+    {
+     "id": 21,
+     "role": "link",
+     "label": "Immigration",
+     "href": "https://www.ssa.gov/personal-record/update-citizenship-or-immigration-status"
+    },
+    {
+     "id": 22,
+     "role": "link",
+     "label": "Incarceration",
+     "href": "https://www.ssa.gov/life-events/incarceration"
+    },
+    {
+     "id": 23,
+     "role": "link",
+     "label": "Name change",
+     "href": "https://www.ssa.gov/life-events/change-name"
+    },
+    {
+     "id": 24,
+     "role": "link",
+     "label": "Contact information change",
+     "href": "https://www.ssa.gov/life-events/update-contact-information"
+    },
+    {
+     "id": 25,
+     "role": "link",
+     "label": "Communication preferences",
+     "href": "https://www.ssa.gov/personal-record/communication-preferences"
+    },
+    {
+     "id": 26,
+     "role": "link",
+     "label": "Apply for benefits",
+     "href": "https://www.ssa.gov/apply"
+    },
+    {
+     "id": 27,
+     "role": "link",
+     "label": "Make an appointment",
+     "href": "https://www.ssa.gov/manage-benefits/make-an-appointment"
+    },
+    {
+     "id": 28,
+     "role": "link",
+     "label": "Find an office",
+     "href": "https://www.ssa.gov/locator"
+    },
+    {
+     "id": 29,
+     "role": "link",
+     "label": "Continue an application",
+     "href": "https://www.ssa.gov/apply/return-saved-application"
+    },
+    {
+     "id": 30,
+     "role": "link",
+     "label": "Appeal a decision",
+     "href": "https://www.ssa.gov/apply/appeal-decision-we-made"
+    },
+    {
+     "id": 31,
+     "role": "link",
+     "label": "Protect yourself from scams",
+     "href": "https://www.ssa.gov/scam"
+    },
+    {
+     "id": 32,
+     "role": "link",
+     "label": "Get benefit verification letter",
+     "href": "https://www.ssa.gov/manage-benefits/get-benefit-letter"
+    },
+    {
+     "id": 33,
+     "role": "link",
+     "label": "Get tax form (1099/1042S)",
+     "href": "https://www.ssa.gov/manage-benefits/get-tax-form-10991042s"
+    },
+    {
+     "id": 34,
+     "role": "link",
+     "label": "Submit forms & upload documents",
+     "href": "https://www.ssa.gov/manage-benefits/submit-forms-upload-documents"
+    },
+    {
+     "id": 35,
+     "role": "link",
+     "label": "Update direct deposit",
+     "href": "https://www.ssa.gov/manage-benefits/update-direct-deposit"
+    },
+    {
+     "id": 36,
+     "role": "link",
+     "label": "Resolve an overpayment",
+     "href": "https://www.ssa.gov/manage-benefits/resolve-overpayment"
+    },
+    {
+     "id": 37,
+     "role": "link",
+     "label": "Request to withhold taxes",
+     "href": "https://www.ssa.gov/manage-benefits/request-withhold-taxes"
+    },
+    {
+     "id": 38,
+     "role": "link",
+     "label": "View benefit payment schedule",
+     "href": "https://www.ssa.gov/manage-benefits/view-benefit-payment-schedule"
+    },
+    {
+     "id": 39,
+     "role": "link",
+     "label": "Replace card",
+     "href": "https://www.ssa.gov/number-card/replace-card"
+    },
+    {
+     "id": 40,
+     "role": "link",
+     "label": "Request a number for the first time",
+     "href": "https://www.ssa.gov/number-card/request-number-first-time"
+    },
+    {
+     "id": 41,
+     "role": "link",
+     "label": "Report a stolen number",
+     "href": "https://www.ssa.gov/number-card/report-stolen-number"
+    },
+    {
+     "id": 42,
+     "role": "link",
+     "label": "Change name",
+     "href": "https://www.ssa.gov/life-events/change-name"
+    },
+    {
+     "id": 43,
+     "role": "link",
+     "label": "Update contact information",
+     "href": "https://www.ssa.gov/life-events/update-contact-information"
+    },
+    {
+     "id": 44,
+     "role": "link",
+     "label": "Update citizenship or immigration status",
+     "href": "https://www.ssa.gov/personal-record/update-citizenship-or-immigration-status"
+    },
+    {
+     "id": 45,
+     "role": "link",
+     "label": "Report a death",
+     "href": "https://www.ssa.gov/personal-record/when-someone-dies"
+    },
+    {
+     "id": 46,
+     "role": "link",
+     "label": "Businesses and employers",
+     "href": "https://www.ssa.gov/employer"
+    },
+    {
+     "id": 47,
+     "role": "link",
+     "label": "Representative payees",
+     "href": "https://www.ssa.gov/payee"
+    },
+    {
+     "id": 48,
+     "role": "link",
+     "label": "Appointed representatives",
+     "href": "https://www.ssa.gov/representation"
+    },
+    {
+     "id": 49,
+     "role": "link",
+     "label": "Government services",
+     "href": "https://www.ssa.gov/government-services"
+    },
+    {
+     "id": 50,
+     "role": "link",
+     "label": "See how we're doing",
+     "href": "https://www.ssa.gov/ssa-performance"
+    },
+    {
+     "id": 51,
+     "role": "link",
+     "label": "Learn more",
+     "href": "https://www.ssa.gov/myaccount/account-faqs-and-help.html"
+    },
+    {
+     "id": 52,
+     "role": "link",
+     "label": "Visit our FAQs",
+     "href": "https://www.ssa.gov/faqs/en/"
+    },
+    {
+     "id": 53,
+     "role": "button",
+     "label": "Previous"
+    },
+    {
+     "id": 54,
+     "role": "button",
+     "label": "Slide Slide 1 of 5 of 5"
+    },
+    {
+     "id": 55,
+     "role": "button",
+     "label": "Slide Slide 2 of 5 of 5"
+    },
+    {
+     "id": 56,
+     "role": "button",
+     "label": "Slide Slide 3 of 5 of 5"
+    },
+    {
+     "id": 57,
+     "role": "button",
+     "label": "Slide Slide 4 of 5 of 5"
+    },
+    {
+     "id": 58,
+     "role": "button",
+     "label": "Slide Slide 5 of 5 of 5"
+    },
+    {
+     "id": 59,
+     "role": "button",
+     "label": "Next"
+    },
+    {
+     "id": 60,
+     "role": "link",
+     "label": "Social Security Administration Releases Fiscal Year 2026 Age",
+     "href": "https://www.ssa.gov/news/en/press/releases/2026-11-19.html"
+    },
+    {
+     "id": 61,
+     "role": "link",
+     "label": "Visit our Communications Corner",
+     "href": "https://www.ssa.gov/news/en/"
+    },
+    {
+     "id": 62,
+     "role": "link",
+     "label": "Social Security on Facebook",
+     "href": "https://www.facebook.com/socialsecurity/posts"
+    },
+    {
+     "id": 63,
+     "role": "link",
+     "label": "Social Security on Twitter",
+     "href": "https://x.com/socialsecurity"
+    },
+    {
+     "id": 64,
+     "role": "link",
+     "label": "Social Security on Youtube",
+     "href": "https://www.youtube.com/user/socialsecurityonline"
+    },
+    {
+     "id": 65,
+     "role": "link",
+     "label": "Social Security on Instagram",
+     "href": "https://www.instagram.com/socialsecurity"
+    },
+    {
+     "id": 66,
+     "role": "link",
+     "label": "Social Security on LinkedIn",
+     "href": "https://www.linkedin.com/company/ssa"
+    },
+    {
+     "id": 67,
+     "role": "link",
+     "label": "Contact us",
+     "href": "https://www.ssa.gov/agency/contact/"
+    },
+    {
+     "id": 68,
+     "role": "link",
+     "label": "FAQs",
+     "href": "https://www.ssa.gov/faqs/en/"
+    },
+    {
+     "id": 69,
+     "role": "link",
+     "label": "Forms",
+     "href": "https://www.ssa.gov/forms/"
+    },
+    {
+     "id": 70,
+     "role": "link",
+     "label": "Publications",
+     "href": "https://www.ssa.gov/pubs/"
+    },
+    {
+     "id": 71,
+     "role": "link",
+     "label": "Report fraud",
+     "href": "https://secure.ssa.gov/oig/fraud/"
+    },
+    {
+     "id": 72,
+     "role": "link",
+     "label": "Other languages",
+     "href": "https://www.ssa.gov/multilanguage/"
+    },
+    {
+     "id": 73,
+     "role": "link",
+     "label": "Plain language",
+     "href": "https://www.ssa.gov/agency/plain-language"
+    },
+    {
+     "id": 74,
+     "role": "link",
+     "label": "Employers & businesses",
+     "href": "https://www.ssa.gov/employer/"
+    },
+    {
+     "id": 75,
+     "role": "link",
+     "label": "Government agencies",
+     "href": "https://www.ssa.gov/about-ssa/agency-resources#government-agencies"
+    },
+    {
+     "id": 76,
+     "role": "link",
+     "label": "Other groups",
+     "href": "https://www.ssa.gov/about-ssa/agency-resources#other-groups"
+    },
+    {
+     "id": 77,
+     "role": "link",
+     "label": "Representatives",
+     "href": "https://www.ssa.gov/about-ssa/agency-resources#representatives"
+    },
+    {
+     "id": 78,
+     "role": "link",
+     "label": "Careers",
+     "href": "https://www.ssa.gov/careers/"
+    },
+    {
+     "id": 79,
+     "role": "link",
+     "label": "Chief actuary data",
+     "href": "https://www.ssa.gov/OACT/"
+    },
+    {
+     "id": 80,
+     "role": "link",
+     "label": "Communications",
+     "href": "https://www.ssa.gov/about-ssa/agency-resources#communications"
+    },
+    {
+     "id": 81,
+     "role": "link",
+     "label": "Financial reports",
+     "href": "https://www.ssa.gov/finance/"
+    },
+    {
+     "id": 82,
+     "role": "link",
+     "label": "Initiatives",
+     "href": "https://www.ssa.gov/about-ssa/agency-resources#initiatives"
+    },
+    {
+     "id": 83,
+     "role": "link",
+     "label": "Research & policy",
+     "href": "https://www.ssa.gov/about-ssa/agency-resources#research-policy"
+    },
+    {
+     "id": 84,
+     "role": "link",
+     "label": "Social Security Administration",
+     "href": "https://ssa.gov/"
+    },
+    {
+     "id": 85,
+     "role": "link",
+     "label": "About SSA",
+     "href": "https://www.ssa.gov/about-ssa"
+    },
+    {
+     "id": 86,
+     "role": "link",
+     "label": "Civil rights and compliance",
+     "href": "https://www.ssa.gov/eeo"
+    },
+    {
+     "id": 87,
+     "role": "link",
+     "label": "Privacy policy",
+     "href": "https://www.ssa.gov/agency/privacy.html"
+    },
+    {
+     "id": 88,
+     "role": "link",
+     "label": "Office of the Inspector General",
+     "href": "https://oig.ssa.gov/"
+    },
+    {
+     "id": 89,
+     "role": "link",
+     "label": "Accessibility statement",
+     "href": "https://www.ssa.gov/accessibility/"
+    },
+    {
+     "id": 90,
+     "role": "link",
+     "label": "FOIA requests",
+     "href": "https://www.ssa.gov/foia/"
+    },
+    {
+     "id": 91,
+     "role": "link",
+     "label": "Performance reports",
+     "href": "https://ssa.gov/agency/performance/"
+    },
+    {
+     "id": 92,
+     "role": "link",
+     "label": "System status",
+     "href": "https://status.ssa.gov/"
+    },
+    {
+     "id": 93,
+     "role": "link",
+     "label": "Visit USA.gov",
+     "href": "https://usa.gov/"
+    }
+   ]
+  }
+ },
+ {
+  "task": 15,
+  "goal": "see if I can get help paying for my plan",
+  "snapshot": {
+   "title": "Welcome to the Health Insurance Marketplace® | HealthCare.gov",
+   "url": "https://www.healthcare.gov/",
+   "heading": "Welcome to the Health Insurance Marketplace®",
+   "text": "Save money on your Marketplace plan costs. Get tips to confirm info on your application. Know which changes to report and how to report them. New to the Marketplace? Applying could be easier than you think. Make sure you get the right plan for you, including any savings you may qualify for. Learn how to check if your coverage started and how to get to your plan's website to pay your premium. Find ",
+   "elements": [
+    {
+     "id": 1,
+     "role": "button",
+     "label": "Here's how you know"
+    },
+    {
+     "id": 2,
+     "role": "link",
+     "label": "CuidadoDeSalud.gov en Español",
+     "href": "https://www.cuidadodesalud.gov/es/"
+    },
+    {
+     "id": 3,
+     "role": "link",
+     "label": "Log in",
+     "href": "https://www.healthcare.gov/login"
+    },
+    {
+     "id": 4,
+     "role": "link",
+     "label": "Get Coverage",
+     "href": "https://www.healthcare.gov/get-coverage/"
+    },
+    {
+     "id": 5,
+     "role": "link",
+     "label": "Keep or Update Your Plan",
+     "href": "https://www.healthcare.gov/have-coverage/"
+    },
+    {
+     "id": 6,
+     "role": "button",
+     "label": "See Topics"
+    },
+    {
+     "id": 7,
+     "role": "link",
+     "label": "Get Answers",
+     "href": "https://www.healthcare.gov/get-answers/"
+    },
+    {
+     "id": 8,
+     "role": "input:text",
+     "label": "Site Search",
+     "state": "empty",
+     "form": 1
+    },
+    {
+     "id": 9,
+     "role": "button",
+     "label": "Search",
+     "form": 1
+    },
+    {
+     "id": 10,
+     "role": "link",
+     "label": "Act now",
+     "href": "https://www.healthcare.gov/apply-and-enroll/how-to-apply/"
+    },
+    {
+     "id": 11,
+     "role": "link",
+     "label": "Apply for coverage",
+     "href": "https://www.healthcare.gov/create-account"
+    },
+    {
+     "id": 12,
+     "role": "link",
+     "label": "Get Marketplace basics",
+     "href": "https://www.healthcare.gov/quick-guide/one-page-guide-to-the-marketplace/"
+    },
+    {
+     "id": 13,
+     "role": "link",
+     "label": "Log in to make changes",
+     "href": "https://www.healthcare.gov/login"
+    },
+    {
+     "id": 14,
+     "role": "link",
+     "label": "Browse plans & costs",
+     "href": "https://www.healthcare.gov/see-plans/#/"
+    },
+    {
+     "id": 15,
+     "role": "link",
+     "label": "Find local help",
+     "href": "https://www.healthcare.gov/find-assistance/"
+    },
+    {
+     "id": 16,
+     "role": "link",
+     "label": "Get small business coverage info",
+     "href": "https://www.healthcare.gov/small-businesses/"
+    },
+    {
+     "id": 17,
+     "role": "link",
+     "label": "Check if you qualify for savings",
+     "href": "https://www.healthcare.gov/lower-costs/"
+    },
+    {
+     "id": 18,
+     "role": "link",
+     "label": "Discover how to submit documents",
+     "href": "https://www.healthcare.gov/verify-information/"
+    },
+    {
+     "id": 19,
+     "role": "link",
+     "label": "Learn how to report changes",
+     "href": "https://www.healthcare.gov/reporting-changes/which-changes-to-report/"
+    },
+    {
+     "id": 20,
+     "role": "link",
+     "label": "Get covered in 4 steps",
+     "href": "https://www.healthcare.gov/quick-guide/getting-marketplace-health-insurance/"
+    },
+    {
+     "id": 21,
+     "role": "link",
+     "label": "Check what to consider when picking a plan",
+     "href": "https://www.healthcare.gov/choose-a-plan/comparing-plans/"
+    },
+    {
+     "id": 22,
+     "role": "link",
+     "label": "Pay your first premium to start 2027 coverage",
+     "href": "https://www.healthcare.gov/apply-and-enroll/complete-your-enrollment/"
+    },
+    {
+     "id": 23,
+     "role": "link",
+     "label": "Recent court decisions about DACA recipients and Marketplace",
+     "href": "https://www.healthcare.gov/court-decisions/"
+    },
+    {
+     "id": 24,
+     "role": "input:text",
+     "label": "Enter your email address",
+     "state": "empty",
+     "form": 2
+    },
+    {
+     "id": 25,
+     "role": "button",
+     "label": "Continue",
+     "form": 2
+    },
+    {
+     "id": 26,
+     "role": "link",
+     "label": "Privacy Policy",
+     "href": "https://www.healthcare.gov/privacy/"
+    },
+    {
+     "id": 27,
+     "role": "link",
+     "label": "About the Affordable Care Act",
+     "href": "https://www.hhs.gov/healthcare/index.html"
+    },
+    {
+     "id": 28,
+     "role": "link",
+     "label": "Regulatory and Policy Information",
+     "href": "https://www.cms.gov/marketplace/about/oversight"
+    },
+    {
+     "id": 29,
+     "role": "link",
+     "label": "For Navigators, Assisters & Partners",
+     "href": "https://www.cms.gov/marketplace/in-person-assisters/information-partners"
+    },
+    {
+     "id": 30,
+     "role": "link",
+     "label": "For Agents and Brokers",
+     "href": "https://www.cms.gov/marketplace/agents-brokers/resources"
+    },
+    {
+     "id": 31,
+     "role": "link",
+     "label": "For the Media",
+     "href": "https://www.cms.gov/about-cms/contact/newsroom"
+    },
+    {
+     "id": 32,
+     "role": "link",
+     "label": "For Researchers",
+     "href": "https://www.healthcare.gov/health-and-dental-plan-datasets-for-researchers-and-issuers/"
+    },
+    {
+     "id": 33,
+     "role": "link",
+     "label": "For States",
+     "href": "https://www.cms.gov/marketplace/states/state-marketplace-resources"
+    },
+    {
+     "id": 34,
+     "role": "link",
+     "label": "Information in other languages",
+     "href": "https://www.healthcare.gov/language-resource/"
+    },
+    {
+     "id": 35,
+     "role": "link",
+     "label": "Questions? Call 1-800-318-2596",
+     "href": "https://www.healthcare.gov/contact-us/"
+    },
+    {
+     "id": 36,
+     "role": "link",
+     "label": "Find Local Help",
+     "href": "https://localhelp.healthcare.gov/"
+    },
+    {
+     "id": 37,
+     "role": "link",
+     "label": "Facebook HealthCare.gov",
+     "href": "https://www.facebook.com/Healthcare.gov"
+    },
+    {
+     "id": 38,
+     "role": "link",
+     "label": "Twitter HealthCare.gov",
+     "href": "https://twitter.com/HealthCareGov"
+    },
+    {
+     "id": 39,
+     "role": "link",
+     "label": "YouTube HealthCare.gov",
+     "href": "https://www.youtube.com/HealthCareGov"
+    },
+    {
+     "id": 40,
+     "role": "link",
+     "label": "Contact us",
+     "href": "https://www.healthcare.gov/contact-us"
+    },
+    {
+     "id": 41,
+     "role": "link",
+     "label": "Archive",
+     "href": "https://www.healthcare.gov/archive"
+    },
+    {
+     "id": 42,
+     "role": "link",
+     "label": "Accessibility",
+     "href": "http://www.cms.gov/About-CMS/Agency-Information/Aboutwebsite/CMSNondiscriminationNotice.html"
+    },
+    {
+     "id": 43,
+     "role": "button",
+     "label": "Privacy settings"
+    },
+    {
+     "id": 44,
+     "role": "link",
+     "label": "Privacy policy",
+     "href": "https://www.healthcare.gov/privacy"
+    },
+    {
+     "id": 45,
+     "role": "link",
+     "label": "Using this site",
+     "href": "https://www.healthcare.gov/using-this-site"
+    },
+    {
+     "id": 46,
+     "role": "link",
+     "label": "中文",
+     "href": "https://www.healthcare.gov/language-resource/#chinese"
+    },
+    {
+     "id": 47,
+     "role": "link",
+     "label": "Kreyòl",
+     "href": "https://www.healthcare.gov/language-resource/#creole"
+    },
+    {
+     "id": 48,
+     "role": "link",
+     "label": "Français",
+     "href": "https://www.healthcare.gov/language-resource/#french"
+    },
+    {
+     "id": 49,
+     "role": "link",
+     "label": "Deutsch",
+     "href": "https://www.healthcare.gov/language-resource/#german"
+    },
+    {
+     "id": 50,
+     "role": "link",
+     "label": "ગુજરાતી",
+     "href": "https://www.healthcare.gov/language-resource/#gujarati"
+    },
+    {
+     "id": 51,
+     "role": "link",
+     "label": "हिंदी",
+     "href": "https://www.healthcare.gov/language-resource/#hindi"
+    },
+    {
+     "id": 52,
+     "role": "link",
+     "label": "Italiano",
+     "href": "https://www.healthcare.gov/language-resource/#italian"
+    },
+    {
+     "id": 53,
+     "role": "link",
+     "label": "日本語",
+     "href": "https://www.healthcare.gov/language-resource/#japanese"
+    },
+    {
+     "id": 54,
+     "role": "link",
+     "label": "한국어",
+     "href": "https://www.healthcare.gov/language-resource/#korean"
+    },
+    {
+     "id": 55,
+     "role": "link",
+     "label": "Polski",
+     "href": "https://www.healthcare.gov/language-resource/#polish"
+    },
+    {
+     "id": 56,
+     "role": "link",
+     "label": "Português",
+     "href": "https://www.healthcare.gov/language-resource/#portuguese"
+    },
+    {
+     "id": 57,
+     "role": "link",
+     "label": "Русский",
+     "href": "https://www.healthcare.gov/language-resource/#russian"
+    },
+    {
+     "id": 58,
+     "role": "link",
+     "label": "Español",
+     "href": "https://www.healthcare.gov/language-resource/#spanish"
+    },
+    {
+     "id": 59,
+     "role": "link",
+     "label": "Tagalog",
+     "href": "https://www.healthcare.gov/language-resource/#tagalog"
+    },
+    {
+     "id": 60,
+     "role": "link",
+     "label": "Tiếng Việt",
+     "href": "https://www.healthcare.gov/language-resource/#vietnamese"
+    }
+   ]
+  }
+ }
+]

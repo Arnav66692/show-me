@@ -27,7 +27,7 @@ export interface GuideRequest {
 
 export class GuideError extends Error {}
 
-function redactPage(page: PageSnapshot): PageSnapshot {
+export function redactPage(page: PageSnapshot): PageSnapshot {
   return {
     title: redact(page.title),
     url: page.url,

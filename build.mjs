@@ -9,7 +9,7 @@ await build({ ...common, entryPoints: { sidepanel: 'src/extension/sidepanel.ts',
 for (const f of ['manifest.json', 'sidepanel.html', 'panel.css']) cpSync(`src/extension/${f}`, `dist/extension/${f}`);
 
 mkdir('dist/web');
-await build({ ...common, format: 'esm', splitting: true, entryPoints: { app: 'web/app.ts' }, outdir: 'dist/web' });
-for (const f of ['index.html', 'site.css', 'widget.css']) cpSync(`web/${f}`, `dist/web/${f}`);
+await build({ ...common, format: 'esm', splitting: true, entryPoints: { app: 'web/app.ts', pilot: 'web/pilot.ts' }, outdir: 'dist/web' });
+for (const f of ['index.html', 'site.css', 'widget.css', 'pilot.html']) cpSync(`web/${f}`, `dist/web/${f}`);
 
 function mkdir(p) { mkdirSync(p, { recursive: true }); }
