@@ -25,6 +25,9 @@ describe('recording check', () => {
   it('flags a silent microphone', () => {
     expect(checkRecording(40000, 2000, 0.001)).toBe('silent');
   });
+  it('does not call a recording silent when the level meter never ran', () => {
+    expect(checkRecording(40000, 2000, null)).toBeNull();
+  });
   it('passes a normal spoken recording', () => {
     expect(checkRecording(37004, 2280, 0.4)).toBeNull();
   });

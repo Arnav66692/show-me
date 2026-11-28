@@ -25,9 +25,9 @@ export const SILENCE_PEAK = 0.02;
 
 export type RecordingProblem = 'too_short' | 'silent' | null;
 
-export function checkRecording(bytes: number, ms: number, peak: number): RecordingProblem {
+export function checkRecording(bytes: number, ms: number, peak: number | null): RecordingProblem {
   if (ms < MIN_RECORD_MS) return 'too_short';
-  if (peak < SILENCE_PEAK) return 'silent';
+  if (peak !== null && peak < SILENCE_PEAK) return 'silent';
   if (bytes < MIN_BYTES) return 'too_short';
   return null;
 }
@@ -46,6 +46,7 @@ export class Recorder {
   private starting: Promise<void> | null = null;
   private startedAt = 0;
   private peak = 0;
+  private meterRan = false;
   private meter: { ctx: AudioContext; timer: ReturnType<typeof setInterval> } | null = null;
 
   start(): Promise<void> {
@@ -58,6 +59,7 @@ export class Recorder {
     this.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
     this.chunks = [];
     this.peak = 0;
+    this.meterRan = false;
     this.recorder = new MediaRecorder(this.stream, { mimeType: 'audio/webm' });
     this.recorder.ondataavailable = (e) => {
       if (e.data.size) this.chunks.push(e.data);
@@ -74,13 +76,16 @@ export class Recorder {
       analyser.fftSize = 1024;
       ctx.createMediaStreamSource(stream).connect(analyser);
       const data = new Float32Array(analyser.fftSize);
+      void ctx.resume().catch(() => undefined);
       const timer = setInterval(() => {
+        if (ctx.state !== 'running') return;
+        this.meterRan = true;
         analyser.getFloatTimeDomainData(data);
         for (const v of data) this.peak = Math.max(this.peak, Math.abs(v));
       }, 60);
       this.meter = { ctx, timer };
     } catch {
-      this.peak = 1;
+      this.meterRan = false;
     }
   }
 
@@ -106,7 +111,7 @@ export class Recorder {
     this.stream = null;
     this.recorder = null;
     this.starting = null;
-    const problem = checkRecording(blob.size, held < MIN_RECORD_MS ? held : ms, this.peak);
+    const problem = checkRecording(blob.size, held < MIN_RECORD_MS ? held : ms, this.meterRan ? this.peak : null);
     if (problem) throw new RecordingError(PROBLEM_TEXT[problem]);
     return blob;
   }
