@@ -1,9 +1,18 @@
 import { REASON_TEXT, type LogEvent } from './session';
+import { CHECK_ICON, CLOUD_ICON, LAPTOP_ICON } from './icons';
 import type { Step } from './types';
 
 export interface Counters {
   device: HTMLElement;
   cloud: HTMLElement;
+}
+
+function meta(icon: string, text: string, className = 'meta-item'): HTMLSpanElement {
+  const span = document.createElement('span');
+  span.className = className;
+  span.innerHTML = icon;
+  span.append(text);
+  return span;
 }
 
 export class LogView {
@@ -19,9 +28,11 @@ export class LogView {
 
   handle(e: LogEvent): void {
     if (e.kind === 'finished') {
-      const li = Object.assign(document.createElement('li'), { className: 'finished', textContent: `All done. ${e.say}` });
+      const li = document.createElement('li');
+      li.className = 'finished';
+      li.append(meta(CHECK_ICON, `All done. ${e.say}`, 'done-line'));
       this.list.append(li);
-      this.onShow();
+      this.scroll(li);
       return;
     }
     if (e.kind === 'step') {
@@ -30,34 +41,37 @@ export class LogView {
     }
     const li = this.items.get(e.key);
     if (!li) return;
-    if (e.kind === 'agreed') li.querySelector('.meta')?.append(this.tag('Cloud agreed', 'tag check'));
-    if (e.kind === 'check-failed') li.querySelector('.meta')?.append(this.tag('cloud check unavailable', ''));
+    const row = li.querySelector('.meta');
+    if (e.kind === 'agreed') row?.append(meta(CHECK_ICON, 'Cloud agreed', 'meta-item agreed'));
+    if (e.kind === 'check-failed') row?.append(meta('', 'Cloud check unavailable'));
     if (e.kind === 'replaced') {
       li.classList.add('replaced');
       this.add(e.by);
     }
   }
 
-  private tag(text: string, className: string): HTMLSpanElement {
-    return Object.assign(document.createElement('span'), { className, textContent: text });
+  private scroll(li: HTMLElement) {
+    li.scrollIntoView({ block: 'nearest' });
+    this.onShow();
   }
 
   private add(step: Step): HTMLLIElement {
     const li = document.createElement('li');
-    li.textContent = step.say;
-    const meta = document.createElement('div');
-    meta.className = 'meta';
+    const say = document.createElement('p');
+    say.className = 'say';
+    say.textContent = step.say;
+    const row = document.createElement('div');
+    row.className = 'meta';
     const cloud = step.source === 'in_cloud';
-    meta.append(this.tag(cloud ? 'Asked the cloud' : 'On this laptop', cloud ? 'tag cloud' : 'tag'));
-    meta.append(this.tag(`${(step.ms / 1000).toFixed(1)} s`, ''));
-    if (step.escalation) meta.append(this.tag(`because ${REASON_TEXT[step.escalation]}`, ''));
-    li.append(meta);
+    row.append(meta(cloud ? CLOUD_ICON : LAPTOP_ICON, `${cloud ? 'Cloud' : 'Laptop'}, ${(step.ms / 1000).toFixed(1)} s`, cloud ? 'meta-item cloud' : 'meta-item'));
+    if (step.escalation) row.append(meta('', REASON_TEXT[step.escalation].replace(/^./, (c) => c.toUpperCase())));
+    li.append(say, row);
     this.list.append(li);
     if (cloud) this.counts.cloud++;
     else this.counts.device++;
     this.counters.device.textContent = String(this.counts.device);
     this.counters.cloud.textContent = String(this.counts.cloud);
-    this.onShow();
+    this.scroll(li);
     return li;
   }
 }

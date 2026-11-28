@@ -13,3 +13,9 @@ await build({ ...common, format: 'esm', splitting: true, entryPoints: { app: 'we
 for (const f of ['index.html', 'site.css', 'widget.css', 'pilot.html']) cpSync(`web/${f}`, `dist/web/${f}`);
 
 function mkdir(p) { mkdirSync(p, { recursive: true }); }
+
+const FONT_DIR = 'node_modules/@fontsource/atkinson-hyperlegible-next/files';
+for (const out of ['dist/extension/fonts', 'dist/web/fonts']) {
+  mkdir(out);
+  for (const w of ['400', '700']) cpSync(`${FONT_DIR}/atkinson-hyperlegible-next-latin-${w}-normal.woff2`, `${out}/hyperlegible-${w}.woff2`);
+}

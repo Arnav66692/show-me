@@ -9,5 +9,6 @@
   "permissions": ["sidePanel", "tabs", "scripting", "storage"],
   "host_permissions": ["<all_urls>"],
   "content_scripts": [{ "matches": ["http://*/*", "https://*/*"], "js": ["content.js"], "run_at": "document_idle" }],
+  "web_accessible_resources": [{ "resources": ["fonts/*.woff2"], "matches": ["http://*/*", "https://*/*"] }],
   "minimum_chrome_version": "139"
 }

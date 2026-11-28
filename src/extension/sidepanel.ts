@@ -44,8 +44,8 @@ function tabAdapter(tabId: number): PageAdapter {
       if (!r.ok) throw new GuideError(r.error);
       return r.snapshot;
     },
-    point: async (id, say, source) => {
-      const r = await toContent<PointReply>(tabId, { type: 'point', id, say, source });
+    point: async (id, say, source, rerouted) => {
+      const r = await toContent<PointReply>(tabId, { type: 'point', id, say, source, rerouted });
       if (!r.ok) throw new GuideError(r.error);
     },
     clear: async () => {

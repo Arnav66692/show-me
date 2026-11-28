@@ -3,7 +3,7 @@ import type { EscalationReason, PageSnapshot, Source, Step } from './types';
 
 export interface PageAdapter {
   snapshot: () => Promise<PageSnapshot>;
-  point: (id: number, say: string, source: Source) => Promise<void>;
+  point: (id: number, say: string, source: Source, rerouted?: boolean) => Promise<void>;
   clear: () => Promise<void>;
 }
 
@@ -70,7 +70,7 @@ export class GuideSession {
       const step = await nextStep(this.models, req);
       if (this.stopped || token !== this.token) return;
       if (step.finished) {
-        this.view.status(`All done. ${step.say}`);
+        this.view.status('');
         this.view.log({ kind: 'finished', say: step.say });
         await this.stop();
         return;
@@ -97,12 +97,12 @@ export class GuideSession {
         return;
       }
       if (result.kind === 'finished') {
-        this.view.status(`All done. ${result.say}`);
+        this.view.status('');
         this.view.log({ kind: 'finished', say: result.say });
         await this.stop();
         return;
       }
-      await this.page.point(result.step.element.id, result.step.say, 'in_cloud');
+      await this.page.point(result.step.element.id, result.step.say, 'in_cloud', true);
       this.lastStep = result.step;
       this.view.log({ kind: 'replaced', key, by: result.step });
       this.view.status('The cloud check found a better button. Follow the arrow.');

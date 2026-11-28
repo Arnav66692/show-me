@@ -1,8 +1,13 @@
 import { extractElements } from './elements';
-import { Pointer } from './pointer';
+import { installFont, Pointer } from './pointer';
 import type { PageSnapshot, Source } from './types';
 
 const TYPING = 'input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]),textarea,select';
+
+export interface FontUrls {
+  regular: string;
+  bold: string;
+}
 
 export interface InPageEvents {
   onAdvance: () => void;
@@ -14,7 +19,13 @@ export class InPageGuide {
   private pointer: Pointer | null = null;
   private armed: Element | null = null;
 
-  constructor(private readonly doc: Document, private readonly events: InPageEvents, private readonly skip?: (el: Element) => boolean) {
+  constructor(
+    private readonly doc: Document,
+    private readonly events: InPageEvents,
+    fonts: FontUrls,
+    private readonly skip?: (el: Element) => boolean,
+  ) {
+    installFont(doc, fonts.regular, fonts.bold);
     doc.addEventListener('click', this.onClick, true);
   }
 
@@ -24,11 +35,11 @@ export class InPageGuide {
     return result.snapshot;
   }
 
-  async point(id: number, say: string, source: Source): Promise<void> {
+  async point(id: number, say: string, source: Source, rerouted = false): Promise<void> {
     const target = this.nodes.get(id);
     if (!target || !target.isConnected) throw new Error('That button is no longer on the page.');
     this.armed = target;
-    await this.ensurePointer().show({ target, say, source, needsTyping: target.matches(TYPING) });
+    await this.ensurePointer().show({ target, say, source, rerouted, needsTyping: target.matches(TYPING) });
   }
 
   clear(): void {

@@ -2,7 +2,7 @@ import type { PageSnapshot, Source } from '../core/types';
 
 export type ToContent =
   | { type: 'extract' }
-  | { type: 'point'; id: number; say: string; source: Source }
+  | { type: 'point'; id: number; say: string; source: Source; rerouted?: boolean }
   | { type: 'clear' };
 
 export type FromContent =

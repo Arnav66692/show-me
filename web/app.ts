@@ -56,6 +56,7 @@ let session: GuideSession | null = null;
 const inPage = new InPageGuide(
   document,
   { onAdvance: () => session?.advance(900), onReject: () => session?.reject() },
+  { regular: new URL('fonts/hyperlegible-400.woff2', location.href).href, bold: new URL('fonts/hyperlegible-700.woff2', location.href).href },
   (el) => widget.contains(el) || !!el.closest('.practice-bar'),
 );
 
@@ -74,7 +75,7 @@ q<HTMLFormElement>('.sm-box').addEventListener('submit', async (e) => {
   try {
     const m = await models();
     if (!m.cloud) setStatus('Running on this laptop only. The cloud check turns on once Firebase is set up.');
-    session = new GuideSession(goal, { snapshot: async () => inPage.snapshot(), point: (id, say, src) => inPage.point(id, say, src), clear: async () => inPage.clear() }, m.models, { status: setStatus, log: (ev) => logView.handle(ev) }, m.cloud);
+    session = new GuideSession(goal, { snapshot: async () => inPage.snapshot(), point: (id, say, src, rerouted) => inPage.point(id, say, src, rerouted), clear: async () => inPage.clear() }, m.models, { status: setStatus, log: (ev) => logView.handle(ev) }, m.cloud);
     stopBtn.hidden = false;
     await session.guide();
   } catch (err) {

@@ -10,10 +10,11 @@ declare global {
 if (!window.__showMeLoaded) {
   window.__showMeLoaded = true;
   const send = (msg: FromContent) => chrome.runtime.sendMessage(msg).catch(() => undefined);
-  const guide = new InPageGuide(document, {
-    onAdvance: () => send({ type: 'target-clicked' }),
-    onReject: () => send({ type: 'reject' }),
-  });
+  const guide = new InPageGuide(
+    document,
+    { onAdvance: () => send({ type: 'target-clicked' }), onReject: () => send({ type: 'reject' }) },
+    { regular: chrome.runtime.getURL('fonts/hyperlegible-400.woff2'), bold: chrome.runtime.getURL('fonts/hyperlegible-700.woff2') },
+  );
 
   chrome.runtime.onMessage.addListener((msg: ToContent, _sender, reply) => {
     if (msg.type === 'extract') {
@@ -22,7 +23,7 @@ if (!window.__showMeLoaded) {
     }
     if (msg.type === 'point') {
       guide
-        .point(msg.id, msg.say, msg.source)
+        .point(msg.id, msg.say, msg.source, msg.rerouted)
         .then(() => reply({ ok: true }))
         .catch((err: unknown) => reply({ ok: false, error: err instanceof Error ? err.message : String(err) }));
       return true;
