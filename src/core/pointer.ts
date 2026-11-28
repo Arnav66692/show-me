@@ -1,4 +1,5 @@
 import type { Source } from './types';
+import { OVERLAY_HOST_ID } from './overlay-id';
 import { CLOUD_ICON, LAPTOP_ICON, PEOPLE_ICON } from './icons';
 import {
   arcControl,
@@ -16,7 +17,7 @@ import {
   type SpringState,
 } from './motion';
 
-const HOST_ID = 'show-me-overlay-host';
+const HOST_ID = OVERLAY_HOST_ID;
 const FONT_STYLE_ID = 'show-me-font-face';
 const PAD = 8;
 const BLUE = '#1f5eff';

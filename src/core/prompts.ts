@@ -13,7 +13,7 @@ export const GUIDE_SCHEMA = {
 } as const;
 
 export function formatElements(elements: PageElement[]): string {
-  return elements.map((e) => `${e.id} ${e.role} "${e.label}"${e.state ? ` (${e.state})` : ''}`).join('\n');
+  return elements.map((e) => `${e.id} ${e.role} "${e.label}"${e.state ? ` (${e.state})` : ''}${e.inside ? ` (inside menu ${e.inside})` : ''}`).join('\n');
 }
 
 export function guidePrompt(goal: string, page: PageSnapshot, planStep?: string, exclude: number[] = []): string {
@@ -23,7 +23,7 @@ export function guidePrompt(goal: string, page: PageSnapshot, planStep?: string,
 ${plan}Page title: ${page.title}
 ${page.heading ? `Main heading: ${page.heading}\n` : ''}${page.text ? `Page text: ${page.text}\n` : ''}Clickable elements on this page:
 ${formatElements(page.elements)}
-${skip}Pick the single element they should click or fill next to move toward the goal. Prefer the element whose words most directly match the goal. Fill empty fields before pressing a button that continues. Return its number, its exact label copied from the list, one short plain sentence telling them what to click and what it will do, and how sure you are from 1 (guessing) to 5 (certain). If the page says the goal is already done, set finished to true and say so in one sentence. No jargon.`;
+${skip}Pick the single element they should click or fill next to move toward the goal. Prefer the element whose words most directly match the goal. Fill empty fields before pressing a button that continues. Items marked inside a menu can be picked directly, the menu opens for them. Return its number, its exact label copied from the list, one short plain sentence, under 20 words, telling them what to click and what it will do, and how sure you are from 1 (guessing) to 5 (certain). If the page says the goal is already done, set finished to true and say so in one sentence. No jargon.`;
 }
 
 export function planPrompt(goal: string, url: string): string {

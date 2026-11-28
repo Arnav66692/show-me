@@ -23,7 +23,7 @@ export function directTarget(goal: string, elements: PageElement[]): PageElement
   if (!wanted || wanted.split(' ').length > MAX_WORDS) return null;
   const hits = elements.filter((e) => norm(e.label) === wanted);
   if (!hits.length) return null;
-  return [...hits].sort((a, b) => (ROLE_RANK[a.role] ?? 3) - (ROLE_RANK[b.role] ?? 3) || a.id - b.id)[0];
+  return [...hits].sort((a, b) => Number(!!a.inside) - Number(!!b.inside) || (ROLE_RANK[a.role] ?? 3) - (ROLE_RANK[b.role] ?? 3) || a.id - b.id)[0];
 }
 
 export function directSay(el: PageElement): string {

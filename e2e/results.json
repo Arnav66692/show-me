@@ -1,0 +1,428 @@
+{
+ "build": "ca0d2d1295a3bb0d",
+ "at": "2026-11-28T22:56:42.998Z",
+ "partial": false,
+ "passed": 26,
+ "total": 30,
+ "sites": 21,
+ "results": [
+  {
+   "i": 0,
+   "site": "www.dmv.ca.gov",
+   "say": "vehicle registration",
+   "expect": "^vehicle registration",
+   "pass": true,
+   "ms": 5029,
+   "spotOn": "Vehicle Registration",
+   "controls": "Answered on this laptop",
+   "bubble": "Here is Vehicle Registration. Click it to open its menu.",
+   "status": "Showing you \"Vehicle Registration\".",
+   "log": []
+  },
+  {
+   "i": 1,
+   "site": "www.dmv.ca.gov",
+   "say": "what is a payment",
+   "expect": "make a payment",
+   "pass": true,
+   "ms": 6129,
+   "spotOn": "Make a Payment",
+   "controls": "Answered in the cloud",
+   "bubble": "You can handle all your payments, refunds, and fee calculations by checking out the Make a Payment section.",
+   "status": "Answered in the cloud.",
+   "log": []
+  },
+  {
+   "i": 2,
+   "site": "www.python.org",
+   "say": "downloads",
+   "expect": "^downloads",
+   "pass": true,
+   "ms": 4521,
+   "spotOn": "Downloads",
+   "controls": "Answered on this laptop",
+   "bubble": "Here is Downloads. Click it to go there.",
+   "status": "Showing you \"Downloads\".",
+   "log": []
+  },
+  {
+   "i": 3,
+   "site": "www.python.org",
+   "say": "download python",
+   "expect": "download",
+   "pass": true,
+   "ms": 6740,
+   "spotOn": "Downloads",
+   "controls": "Picked in the cloudNot this one",
+   "bubble": "Click Downloads at the top to find the installer for Python.",
+   "status": "Follow the arrow.",
+   "log": [
+    "Click Downloads at the top to find the installer for Python.Cloud, 1.0 sNo model on this laptop yet"
+   ]
+  },
+  {
+   "i": 4,
+   "site": "www.python.org",
+   "say": "what is python?",
+   "expect": "answered",
+   "pass": true,
+   "ms": 5726,
+   "spotOn": "Get Started Whether you're new to programming or an experien",
+   "controls": "Answered in the cloud",
+   "bubble": "If you are new to programming and want to learn about Python, you can check out the Beginner's Guide link.",
+   "status": "Answered in the cloud.",
+   "log": []
+  },
+  {
+   "i": 5,
+   "site": "en.wikipedia.org",
+   "say": "random article",
+   "expect": "random article",
+   "pass": true,
+   "ms": 7243,
+   "spotOn": "Random article",
+   "controls": "Picked in the cloudNot this one",
+   "bubble": "Click on 'Visit a randomly selected article' in the menu to open a random page.",
+   "status": "Follow the arrow.",
+   "log": [
+    "Click on 'Visit a randomly selected article' in the menu to open a random page.Cloud, 1.0 sNo model on this laptop yet"
+   ]
+  },
+  {
+   "i": 6,
+   "site": "en.wikipedia.org",
+   "say": "create an account",
+   "expect": "create account",
+   "pass": true,
+   "ms": 7239,
+   "spotOn": "Create account",
+   "controls": "Picked in the cloudNot this one",
+   "bubble": "Please click the 'Create account' link at the top to start making your new account.",
+   "status": "Follow the arrow.",
+   "log": [
+    "Please click the 'Create account' link at the top to start making your new account.Cloud, 1.1 sNo model on this laptop yet"
+   ]
+  },
+  {
+   "i": 7,
+   "site": "en.wikipedia.org",
+   "say": "what is wikipedia?",
+   "expect": "answered",
+   "pass": false,
+   "ms": 2720,
+   "spotOn": "About Wikipedia",
+   "controls": "Picked in the cloudNot this one",
+   "bubble": "Click Create account to begin making your new account.",
+   "status": "Answered in the cloud.",
+   "log": []
+  },
+  {
+   "i": 8,
+   "site": "www.usps.com",
+   "say": "track my package",
+   "expect": "track",
+   "pass": true,
+   "ms": 8764,
+   "spotOn": "Track a Package",
+   "controls": "Picked in the cloudNot this one",
+   "bubble": "Click Track a Package to open the tracking page for your delivery.",
+   "status": "Follow the arrow.",
+   "log": [
+    "Click Track a Package to open the tracking page for your delivery.Cloud, 1.1 sNo model on this laptop yet"
+   ]
+  },
+  {
+   "i": 9,
+   "site": "www.usps.com",
+   "say": "buy stamps",
+   "expect": "stamps",
+   "pass": false,
+   "ms": 3513,
+   "spotOn": "Shop",
+   "controls": "Answered on this laptop",
+   "bubble": "Here is Buy Stamps. Click it to go there.",
+   "status": "Showing you \"Buy Stamps\".",
+   "log": []
+  },
+  {
+   "i": 10,
+   "site": "www.irs.gov",
+   "say": "pay my taxes",
+   "expect": "^pay",
+   "pass": true,
+   "ms": 6738,
+   "spotOn": "Pay menu has additional options. Use the spacebar to open th",
+   "controls": "Picked in the cloudNot this one",
+   "bubble": "Click the Pay menu to see your options for paying your taxes.",
+   "status": "Follow the arrow.",
+   "log": [
+    "Click the Pay menu to see your options for paying your taxes.Cloud, 1.0 sNo model on this laptop yet"
+   ]
+  },
+  {
+   "i": 11,
+   "site": "www.irs.gov",
+   "say": "what is a refund?",
+   "expect": "refund",
+   "pass": true,
+   "ms": 5724,
+   "spotOn": "Refunds menu has additional options. Use the spacebar to ope",
+   "controls": "Answered in the cloud",
+   "bubble": "A refund is money you get back if you paid more tax than you actually owed, and you can check its status using the Refunds menu.",
+   "status": "Answered in the cloud.",
+   "log": []
+  },
+  {
+   "i": 12,
+   "site": "www.ssa.gov",
+   "say": "replace my social security card",
+   "expect": "replace",
+   "pass": true,
+   "ms": 7751,
+   "spotOn": "Replace your card",
+   "controls": "Picked in the cloudNot this one",
+   "bubble": "Click \"Replace your card\" to start the process of getting a new social security card.",
+   "status": "Follow the arrow.",
+   "log": [
+    "Click \"Replace your card\" to start the process of getting a new social security card.Cloud, 1.0 sNo model on this laptop yet"
+   ]
+  },
+  {
+   "i": 13,
+   "site": "www.healthcare.gov",
+   "say": "sign up for health insurance",
+   "expect": "get coverage|apply|sign up|log in|create",
+   "pass": true,
+   "ms": 10282,
+   "spotOn": "Apply for coverage",
+   "controls": "Picked in the cloudNot this one",
+   "bubble": "Click Apply for coverage to start your health insurance sign-up.",
+   "status": "Follow the arrow.",
+   "log": [
+    "Click Apply for coverage to start your health insurance sign-up.Cloud, 0.8 sNo model on this laptop yet"
+   ]
+  },
+  {
+   "i": 14,
+   "site": "www.weather.gov",
+   "say": "see the forecast for San Diego",
+   "expect": "city|zip|location|search",
+   "pass": true,
+   "ms": 8261,
+   "spotOn": "Enter location ...",
+   "controls": "Picked in the cloudNot this oneDone, next",
+   "bubble": "Type San Diego into the local forecast box to look up the weather there.",
+   "status": "Follow the arrow.",
+   "log": [
+    "Type San Diego into the local forecast box to look up the weather there.Cloud, 1.1 sNo model on this laptop yet"
+   ]
+  },
+  {
+   "i": 15,
+   "site": "www.medicare.gov",
+   "say": "find a doctor near me",
+   "expect": "find care|provider|doctor",
+   "pass": true,
+   "ms": 8819,
+   "spotOn": "Find care providers",
+   "controls": "Picked in the cloudNot this one",
+   "bubble": "Click Find care providers to search for doctors near you.",
+   "status": "Follow the arrow.",
+   "log": [
+    "Click Find care providers to search for doctors near you.Cloud, 0.9 sNo model on this laptop yet"
+   ]
+  },
+  {
+   "i": 16,
+   "site": "github.com",
+   "say": "sign up",
+   "expect": "sign up",
+   "pass": true,
+   "ms": 3517,
+   "spotOn": "Sign up",
+   "controls": "Answered on this laptop",
+   "bubble": "Here is Sign up. Click it to go there.",
+   "status": "Showing you \"Sign up\".",
+   "log": []
+  },
+  {
+   "i": 17,
+   "site": "github.com",
+   "say": "pricing",
+   "expect": "pricing",
+   "pass": true,
+   "ms": 3921,
+   "spotOn": "Pricing",
+   "controls": "Answered on this laptop",
+   "bubble": "Here is Pricing. Click it to go there.",
+   "status": "Showing you \"Pricing\".",
+   "log": []
+  },
+  {
+   "i": 18,
+   "site": "www.nps.gov",
+   "say": "find a national park",
+   "expect": "find a park|park",
+   "pass": true,
+   "ms": 7747,
+   "spotOn": "Find a Park",
+   "controls": "Picked in the cloudNot this one",
+   "bubble": "Click on Find a Park to start searching for a national park.",
+   "status": "Follow the arrow.",
+   "log": [
+    "Click on Find a Park to start searching for a national park.Cloud, 1.0 sNo model on this laptop yet"
+   ]
+  },
+  {
+   "i": 19,
+   "site": "www.cdc.gov",
+   "say": "where can I learn about vaccines?",
+   "expect": "vaccin|immuniz",
+   "pass": true,
+   "ms": 2210,
+   "spotOn": "Adult Vaccinations",
+   "controls": "Picked in the cloudNot this one",
+   "bubble": "Click on search to look for a national park.",
+   "status": "Answered in the cloud.",
+   "log": []
+  },
+  {
+   "i": 20,
+   "site": "www.nasa.gov",
+   "say": "watch nasa live",
+   "expect": "live|nasa\\+|watch|stream",
+   "pass": true,
+   "ms": 5730,
+   "spotOn": "NASA Live",
+   "controls": "Picked in the cloudNot this one",
+   "bubble": "Click NASA Live to watch the live broadcast.",
+   "status": "Follow the arrow.",
+   "log": [
+    "Click NASA Live to watch the live broadcast.Cloud, 1.1 sNo model on this laptop yet"
+   ]
+  },
+  {
+   "i": 21,
+   "site": "developer.mozilla.org",
+   "say": "search the docs",
+   "expect": "search",
+   "pass": true,
+   "ms": 6234,
+   "spotOn": "Search the site",
+   "controls": "Picked in the cloudNot this one",
+   "bubble": "Click the search button to look through the documentation.",
+   "status": "Follow the arrow.",
+   "log": [
+    "Click the search button to look through the documentation.Cloud, 1.0 sNo model on this laptop yet"
+   ]
+  },
+  {
+   "i": 22,
+   "site": "www.apple.com",
+   "say": "iphone",
+   "expect": "^iphone",
+   "pass": true,
+   "ms": 3515,
+   "spotOn": "iPhone",
+   "controls": "Answered on this laptop",
+   "bubble": "Here is iPhone. Click it to go there.",
+   "status": "Showing you \"iPhone\".",
+   "log": []
+  },
+  {
+   "i": 23,
+   "site": "www.apple.com",
+   "say": "how much does an iphone cost?",
+   "expect": "iphone|buy|answered",
+   "pass": true,
+   "ms": 6029,
+   "spotOn": "Shop iPhone",
+   "controls": "Answered in the cloud",
+   "bubble": "To see the prices for different models, you can click on Shop iPhone.",
+   "status": "Answered in the cloud.",
+   "log": []
+  },
+  {
+   "i": 24,
+   "site": "www.bbc.com",
+   "say": "sport",
+   "expect": "^sport",
+   "pass": true,
+   "ms": 3919,
+   "spotOn": "Sport",
+   "controls": "Answered on this laptop",
+   "bubble": "Here is Sport. Click it to go there.",
+   "status": "Showing you \"Sport\".",
+   "log": []
+  },
+  {
+   "i": 25,
+   "site": "www.craigslist.org",
+   "say": "post an ad",
+   "expect": "post|create a posting",
+   "pass": true,
+   "ms": 4522,
+   "spotOn": "post an ad",
+   "controls": "Answered on this laptop",
+   "bubble": "Here is post an ad. Click it to go there.",
+   "status": "Showing you \"post an ad\".",
+   "log": []
+  },
+  {
+   "i": 26,
+   "site": "studentaid.gov",
+   "say": "fill out the fafsa",
+   "expect": "fafsa",
+   "pass": false,
+   "ms": 7733,
+   "spotOn": null,
+   "controls": null,
+   "bubble": "",
+   "status": "Something went wrong: Frame with ID 0 is showing error page",
+   "log": []
+  },
+  {
+   "i": 27,
+   "site": "www.amtrak.com",
+   "say": "book a train ticket",
+   "expect": "book|from|origin|depart|find trains|search",
+   "pass": true,
+   "ms": 8206,
+   "spotOn": "From",
+   "controls": "Picked in the cloudNot this oneDone, next",
+   "bubble": "Please click the 'From' input field to enter your departure station.",
+   "status": "Follow the arrow.",
+   "log": [
+    "Please click the 'From' input field to enter your departure station.Cloud, 1.3 sNo model on this laptop yet"
+   ]
+  },
+  {
+   "i": 28,
+   "site": "www.wikihow.com",
+   "say": "what is wikihow?",
+   "expect": "answered",
+   "pass": true,
+   "ms": 5839,
+   "spotOn": "Search how to...",
+   "controls": "Answered in the cloud",
+   "bubble": "WikiHow is a website with trusted how-to instructions, and you can search for advice using the search box.",
+   "status": "Answered in the cloud.",
+   "log": []
+  },
+  {
+   "i": 29,
+   "site": "www.nih.gov",
+   "say": "health information",
+   "expect": "health information",
+   "pass": false,
+   "ms": 6392,
+   "spotOn": "Click to reveal",
+   "controls": "Picked in the cloudNot this one",
+   "bubble": "Click the reveal button to try and pass the security check.",
+   "status": "Follow the arrow.",
+   "log": [
+    "Click the reveal button to try and pass the security check.Cloud, 1.0 sNo model on this laptop yet"
+   ]
+  }
+ ]
+}

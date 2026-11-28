@@ -1,8 +1,12 @@
+import { OVERLAY_HOST_ID } from './overlay-id';
+import { openerOf } from './reveal';
 import type { FieldState, PageElement, PageSnapshot } from './types';
 
 const SELECTOR =
   'a[href],button,input:not([type=hidden]),select,textarea,[role=button],[role=link],[role=tab],[role=menuitem],summary';
-const MAX_ELEMENTS = 120;
+const MAX_ELEMENTS = 110;
+const MAX_HIDDEN = 40;
+const VALUE_AS_HINT = /^(enter|search|type|find|your)\b/i;
 const MAX_LABEL = 60;
 
 function ownText(label: Element): string {
@@ -76,11 +80,12 @@ export function clippedAway(box: Box, clips: Box[]): boolean {
 
 const MAX_CLIP_DEPTH = 12;
 
-function isVisible(el: Element): boolean {
+export function isVisible(el: Element): boolean {
   const r = el.getBoundingClientRect();
   if (r.width < 4 || r.height < 4) return false;
   const docWidth = el.ownerDocument.documentElement.scrollWidth;
   if (r.right <= 0 || r.left >= Math.max(docWidth, window.innerWidth)) return false;
+  if (r.top + r.height / 2 + window.scrollY < 0) return false;
   const check = (el as HTMLElement & { checkVisibility?: (o: object) => boolean }).checkVisibility;
   if (check && !check.call(el, { opacityProperty: true, visibilityProperty: true, contentVisibilityAuto: true })) return false;
   const st = getComputedStyle(el);
@@ -91,14 +96,35 @@ function isVisible(el: Element): boolean {
     const ps = getComputedStyle(p);
     if (/(hidden|clip|auto|scroll)/.test(ps.overflow + ps.overflowX + ps.overflowY)) clips.push(p.getBoundingClientRect());
   }
-  return !clippedAway(r, clips);
+  return !clippedAway(r, clips) && !covered(el, r);
+}
+
+function pinned(el: Element): boolean {
+  for (let a: Element | null = el; a; a = a.parentElement) {
+    const p = getComputedStyle(a).position;
+    if (p === 'fixed' || p === 'sticky') return true;
+  }
+  return false;
+}
+
+function covered(el: Element, r: DOMRect): boolean {
+  const x = r.left + r.width / 2;
+  const y = r.top + Math.min(r.height / 2, 12);
+  const win = el.ownerDocument.defaultView;
+  if (!win || x < 0 || y < 0 || x >= win.innerWidth || y >= win.innerHeight) return false;
+  const root = el.getRootNode() as Document | ShadowRoot;
+  const hit = root.elementsFromPoint(x, y).find((h) => h.id !== OVERLAY_HOST_ID && !h.closest(`#${OVERLAY_HOST_ID}`));
+  if (!hit || el.contains(hit) || hit.contains(el)) return false;
+  return !pinned(hit);
 }
 
 function stateOf(el: Element): FieldState | undefined {
   if (el instanceof HTMLInputElement) {
     if (el.type === 'radio' || el.type === 'checkbox') return el.checked ? 'chosen' : 'not chosen';
     if (['submit', 'button', 'reset', 'image'].includes(el.type)) return undefined;
-    return el.value.trim() ? 'filled' : 'empty';
+    const v = el.value.trim();
+    if (v && v === el.getAttribute('value')?.trim() && VALUE_AS_HINT.test(v)) return 'empty';
+    return v ? 'filled' : 'empty';
   }
   if (el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement) return el.value.trim() ? 'filled' : 'empty';
   return undefined;
@@ -131,7 +157,7 @@ export function extractElements(root: Document, skip?: (el: Element) => boolean)
   const elements: PageElement[] = [];
   const nodes = new Map<number, Element>();
   const forms = [...root.forms];
-  for (const el of root.querySelectorAll(SELECTOR)) {
+  for (const el of deepQuery(root, SELECTOR)) {
     if (skip?.(el) || !isVisible(el)) continue;
     const rawHref = el.getAttribute('href');
     const toggle = isMenuToggle(el);
@@ -154,5 +180,55 @@ export function extractElements(root: Document, skip?: (el: Element) => boolean)
     nodes.set(id, el);
     if (elements.length >= MAX_ELEMENTS) break;
   }
+  addHidden(root, skip, here, seen, elements, nodes);
   return { snapshot: { title: root.title, url: root.location.href, ...pageText(root, skip), elements }, nodes };
+}
+
+function skippedLink(el: Element, here: string): boolean {
+  if (el.tagName !== 'A') return false;
+  const raw = el.getAttribute('href') ?? '';
+  if (raw.startsWith('javascript') || (raw.startsWith('#') && !raw.startsWith('#/'))) return true;
+  return ((el as HTMLAnchorElement).href || '').split('#')[0].split('?')[0].replace(/\/$/, '') === here && !raw.startsWith('#/');
+}
+
+function addHidden(root: Document, skip: ((el: Element) => boolean) | undefined, here: string, seen: Set<string>, elements: PageElement[], nodes: Map<number, Element>): void {
+  const ids = new Map<Element, number>();
+  for (const [id, el] of nodes) ids.set(el, id);
+  let added = 0;
+  for (const el of deepQuery(root, SELECTOR)) {
+    if (added >= MAX_HIDDEN) return;
+    if (ids.has(el) || skip?.(el) || skippedLink(el, here) || isVisible(el)) continue;
+    const label = labelFor(el);
+    const role = roleOf(el);
+    if (!label || seen.has(role + label)) continue;
+    const opener = openerOf(el, isVisible);
+    if (!opener || skip?.(opener)) continue;
+    let inside = ids.get(opener);
+    if (inside === undefined) {
+      const openerLabel = labelFor(opener);
+      if (!openerLabel) continue;
+      inside = elements.length + 1;
+      elements.push({ id: inside, role: 'menu', label: openerLabel });
+      nodes.set(inside, opener);
+      ids.set(opener, inside);
+    }
+    seen.add(role + label);
+    const id = elements.length + 1;
+    const href = ((el as HTMLAnchorElement).href || '').split('?')[0];
+    elements.push(href ? { id, role, label, href, inside } : { id, role, label, inside });
+    nodes.set(id, el);
+    ids.set(el, id);
+    added++;
+  }
+}
+
+const MAX_SHADOW_DEPTH = 6;
+
+export function deepQuery(root: Document | ShadowRoot, selector: string, depth = 0): Element[] {
+  const out = [...root.querySelectorAll(selector)];
+  if (depth >= MAX_SHADOW_DEPTH) return out;
+  for (const el of root.querySelectorAll('*')) {
+    if (el.shadowRoot) out.push(...deepQuery(el.shadowRoot, selector, depth + 1));
+  }
+  return out;
 }

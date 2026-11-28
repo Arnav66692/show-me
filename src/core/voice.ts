@@ -143,8 +143,10 @@ export async function transcribe(audio: Blob, cloud?: CloudTranscriber): Promise
   return { text: cleanTranscript(await cloud(audio)), source: 'in_cloud' };
 }
 
+declare const __SILENT__: boolean;
+
 export function speak(text: string): void {
-  if (!('speechSynthesis' in globalThis)) return;
+  if ((typeof __SILENT__ !== 'undefined' && __SILENT__) || !('speechSynthesis' in globalThis)) return;
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   const voices = speechSynthesis.getVoices().filter((v) => v.lang.startsWith('en'));

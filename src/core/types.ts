@@ -9,6 +9,7 @@ export interface PageElement {
   href?: string;
   state?: FieldState;
   form?: number;
+  inside?: number;
 }
 
 export interface GuideAnswer {

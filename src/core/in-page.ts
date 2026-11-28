@@ -1,4 +1,5 @@
-import { extractElements } from './elements';
+import { extractElements, isVisible } from './elements';
+import { closeForced, reveal } from './reveal';
 import { installFont, Pointer, type VoiceState } from './pointer';
 import type { PageSnapshot, Source } from './types';
 
@@ -18,6 +19,7 @@ export interface InPageEvents {
 export class InPageGuide {
   private nodes = new Map<number, Element>();
   private labels = new Map<number, string>();
+  private inside = new Map<number, number>();
   private pointer: Pointer | null = null;
   private armed: Element | null = null;
 
@@ -35,20 +37,40 @@ export class InPageGuide {
     const result = extractElements(this.doc, (el) => Pointer.isOwn(el) || !!this.skip?.(el));
     this.nodes = result.nodes;
     this.labels = new Map(result.snapshot.elements.map((e) => [e.id, e.label]));
+    this.inside = new Map(result.snapshot.elements.flatMap((e) => (e.inside ? [[e.id, e.inside] as [number, number]] : [])));
     return result.snapshot;
   }
 
-  private resolve(id: number, label?: string): Element | undefined {
-    if (!label || this.labels.get(id) === label) return this.nodes.get(id);
-    for (const [k, v] of this.labels) if (v === label) return this.nodes.get(k);
+  private resolveId(id: number, label?: string): number | undefined {
+    if (!label || this.labels.get(id) === label) return this.nodes.has(id) ? id : undefined;
+    for (const [k, v] of this.labels) if (v === label) return k;
     return undefined;
   }
 
+  private resolve(id: number, label?: string): Element | undefined {
+    const k = this.resolveId(id, label);
+    return k === undefined ? undefined : this.nodes.get(k);
+  }
+
+  private async uncover(id: number, label: string | undefined, say: string): Promise<{ target: Element; say: string } | undefined> {
+    const k = this.resolveId(id, label);
+    const target = k === undefined ? undefined : this.nodes.get(k);
+    if (!target?.isConnected) return undefined;
+    const openerId = k === undefined ? undefined : this.inside.get(k);
+    const opener = openerId === undefined ? undefined : this.nodes.get(openerId);
+    closeForced(this.doc);
+    if (!opener || isVisible(target)) return { target, say };
+    this.armed = null;
+    if (await reveal(opener, target, isVisible)) return { target, say };
+    return { target: opener, say: `Open ${this.labels.get(openerId!) ?? 'this menu'} first. ${this.labels.get(k!) ?? 'It'} is inside.` };
+  }
+
   async point(id: number, say: string, source: Source, rerouted = false, label?: string): Promise<void> {
-    const target = this.resolve(id, label);
-    if (!target || !target.isConnected) throw new Error('That button is no longer on the page.');
+    const found = await this.uncover(id, label, say);
+    if (!found) throw new Error('That button is no longer on the page.');
+    const { target } = found;
     this.armed = target;
-    await this.ensurePointer().show({ target, say, source, rerouted, needsTyping: target.matches(TYPING) });
+    await this.ensurePointer().show({ target, say: found.say, source, rerouted, needsTyping: target.matches(TYPING) });
   }
 
   showBuddy(): void {
@@ -60,9 +82,9 @@ export class InPageGuide {
   }
 
   async answerAt(id: number | null, text: string, source: Source, label?: string): Promise<void> {
-    const target = id === null ? undefined : this.resolve(id, label);
-    if (!target || !target.isConnected) return this.sayHere(text, source);
-    await this.ensurePointer().show({ target, say: text, source, needsTyping: false, answer: true });
+    const found = id === null ? undefined : await this.uncover(id, label, text);
+    if (!found) return this.sayHere(text, source);
+    await this.ensurePointer().show({ target: found.target, say: found.say === text ? text : `${text} ${found.say}`, source, needsTyping: false, answer: true });
   }
 
   async sayHere(text: string, source: Source): Promise<void> {
@@ -76,6 +98,7 @@ export class InPageGuide {
 
   clear(destroy = false): void {
     this.armed = null;
+    closeForced(this.doc);
     if (!destroy) {
       this.pointer?.hide();
       return;

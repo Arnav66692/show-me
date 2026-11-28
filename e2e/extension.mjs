@@ -3,7 +3,7 @@ import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
-const EXT = resolve('dist/extension');
+const EXT = resolve('dist/extension-test');
 const CHROME = process.env.CHROME ?? "/Users/arnavsingh/Desktop/Business/AI-ML-Business-Research/work/browser-runtime/chromium-1208/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing";
 const SITE = process.env.SITE ?? 'https://www.dmv.ca.gov/portal/';
 const MIC = resolve(process.env.MIC ?? 'e2e/fake-mic-question.wav');
@@ -16,6 +16,7 @@ const ctx = await chromium.launchPersistentContext(mkdtempSync(join(tmpdir(), 's
     `--disable-extensions-except=${EXT}`,
     `--load-extension=${EXT}`,
     '--headless=new',
+    '--mute-audio',
     '--use-fake-ui-for-media-stream',
     '--use-fake-device-for-media-stream',
     `--use-file-for-fake-audio-capture=${MIC}`,

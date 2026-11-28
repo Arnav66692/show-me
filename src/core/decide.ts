@@ -31,8 +31,17 @@ export function parseAnswer(raw: string): GuideAnswer | null {
     const v = JSON.parse(raw) as Partial<GuideAnswer>;
     if (typeof v.element_id !== 'number' || typeof v.label !== 'string' || typeof v.say !== 'string') return null;
     const sure = typeof v.sure === 'number' ? v.sure : 0;
-    return { element_id: v.element_id, label: v.label, say: v.say, sure, finished: v.finished === true };
+    return { element_id: v.element_id, label: v.label, say: oneSentence(v.say), sure, finished: v.finished === true };
   } catch {
     return null;
   }
+}
+
+const MAX_SAY = 160;
+
+export function oneSentence(text: string): string {
+  const t = text.replace(/\s+/g, ' ').trim();
+  const m = t.match(/^.+?[.!?](?=\s|$)/);
+  const first = m ? m[0] : t;
+  return first.length <= MAX_SAY ? first : `${first.slice(0, MAX_SAY - 1).replace(/\s+\S*$/, '')}.`;
 }
