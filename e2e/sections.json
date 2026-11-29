@@ -1,0 +1,10 @@
+{ "cases": [
+  { "site": "https://show-me-hybrid.web.app/", "say": "where are vehicles", "expect": "^vehicles$" },
+  { "site": "https://www.dmv.ca.gov/portal/", "say": "where are vehicles", "expect": "vehicle" },
+  { "site": "https://show-me-hybrid.web.app/", "say": "where is the stuff about driver licenses", "expect": "driver licen" },
+  { "site": "https://show-me-hybrid.web.app/", "say": "show me the online services part", "expect": "online services" },
+  { "site": "https://show-me-hybrid.web.app/", "say": "how do I talk to someone", "expect": "contact" },
+  { "site": "https://show-me-hybrid.web.app/", "say": "i lost my license what do i do", "expect": "lost" },
+  { "site": "https://www.python.org/", "say": "where is the news", "expect": "news" },
+  { "site": "https://github.com/", "say": "where do i log in", "expect": "sign in" }
+] }

@@ -6,6 +6,8 @@ const SELECTOR =
   'a[href],button,input:not([type=hidden]),select,textarea,[role=button],[role=link],[role=tab],[role=menuitem],summary';
 const MAX_ELEMENTS = 110;
 const MAX_HIDDEN = 40;
+const HEADINGS = 'h1,h2,h3,[role=heading]';
+const MAX_HEADINGS = 20;
 const HIDDEN_BUDGET_MS = 250;
 const VALUE_AS_HINT = /^(enter|search|type|find|your)\b/i;
 const MAX_LABEL = 60;
@@ -191,6 +193,7 @@ export function extractElements(root: Document, skip?: (el: Element) => boolean)
     nodes.set(id, el);
     if (elements.length >= MAX_ELEMENTS) break;
   }
+  addHeadings(root, skip, seen, elements, nodes);
   addHidden(root, skip, here, seen, elements, nodes);
   return { snapshot: { title: root.title, url: root.location.href, ...pageText(root, skip), elements }, nodes };
 }
@@ -243,4 +246,19 @@ export function deepQuery(root: Document | ShadowRoot, selector: string, depth =
     if (el.shadowRoot) out.push(...deepQuery(el.shadowRoot, selector, depth + 1));
   }
   return out;
+}
+
+function addHeadings(root: Document, skip: ((el: Element) => boolean) | undefined, seen: Set<string>, elements: PageElement[], nodes: Map<number, Element>): void {
+  let added = 0;
+  for (const el of deepQuery(root, HEADINGS)) {
+    if (added >= MAX_HEADINGS) return;
+    if (skip?.(el) || !isVisible(el)) continue;
+    const label = (el.textContent ?? '').replace(/\s+/g, ' ').trim().slice(0, MAX_LABEL);
+    if (!label || seen.has('heading' + label)) continue;
+    seen.add('heading' + label);
+    const id = elements.length + 1;
+    elements.push({ id, role: 'heading', label });
+    nodes.set(id, el);
+    added++;
+  }
 }

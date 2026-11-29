@@ -33,6 +33,10 @@ export interface Step {
   ms: number;
 }
 
+export function clickableOnly(page: PageSnapshot): PageSnapshot {
+  return { ...page, elements: page.elements.filter((e) => e.role !== 'heading') };
+}
+
 export interface PageSnapshot {
   title: string;
   url: string;

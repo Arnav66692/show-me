@@ -2,7 +2,7 @@ import type { PageElement } from './types';
 
 const LEAD = /^(where('s| is| are)?|show me|find|go to|open|take me to|the|a|an|my)\s+/;
 const MAX_WORDS = 6;
-const ROLE_RANK: Record<string, number> = { menu: 0, link: 1, button: 1, tab: 1, menuitem: 2 };
+const ROLE_RANK: Record<string, number> = { menu: 0, link: 1, button: 1, tab: 1, menuitem: 2, heading: 4 };
 
 function norm(s: string): string {
   return s.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
@@ -15,7 +15,7 @@ function stripLead(s: string): string {
     if (next === out) break;
     out = next;
   }
-  return out.replace(/\s+(page|menu|button|link|tab|section)$/, '');
+  return out.replace(/\s+(page|menu|button|link|tab|section|part|area|bit)$/, '');
 }
 
 export function directTarget(goal: string, elements: PageElement[]): PageElement | null {
@@ -27,6 +27,7 @@ export function directTarget(goal: string, elements: PageElement[]): PageElement
 }
 
 export function directSay(el: PageElement): string {
+  if (el.role === 'heading') return `Here is the ${el.label} section.`;
   if (el.role === 'menu') return `Here is ${el.label}. Click it to open its menu.`;
   if (el.role.startsWith('input')) return `Here is the ${el.label} box.`;
   return `Here is ${el.label}. Click it to go there.`;

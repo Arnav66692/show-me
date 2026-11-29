@@ -56,7 +56,7 @@ ${page.heading ? `Main heading: ${page.heading}\n` : ''}Page text: ${page.text ?
 Clickable elements on this page:
 ${formatElements(page.elements)}
 Answer in one or two short warm sentences, written to be spoken out loud. If it is about this page, use the page text. If it is general knowledge, answer it directly from what you know. Do not praise the question. No jargon, no lists.
-Then point. If one element on this page is where they would go to do or see what they asked about, give its number and its exact label copied from the list, and mention it in your answer. Lean toward pointing. Only if nothing on the page relates to the question, give element_id 0 and an empty label.`;
+Then point. Pick the element whose words match what they actually asked, not just something related. If they ask where something is and a heading names it, point at that heading. Otherwise, if one element is where they would go to do or see what they asked about, give its number and its exact label copied from the list, and mention it in your answer. Lean toward pointing. Only if nothing on the page relates to the question, give element_id 0 and an empty label.`;
 }
 
 export interface ParsedAnswer {

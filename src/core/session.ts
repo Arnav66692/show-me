@@ -1,5 +1,5 @@
 import { cloudCheck, GuideError, nextStep, type GuideModels, type GuideRequest } from './guide';
-import type { EscalationReason, PageSnapshot, Source, Step } from './types';
+import { clickableOnly, type EscalationReason, type PageSnapshot, type Source, type Step } from './types';
 import { RecordingError } from './voice';
 
 export interface PageAdapter {
@@ -68,7 +68,7 @@ export class GuideSession {
     const token = ++this.token;
     this.view.status(forceCloud ? 'Asking the cloud for a better pick...' : 'Reading this page on your laptop...');
     try {
-      const snap = await this.page.snapshot();
+      const snap = clickableOnly(await this.page.snapshot());
       this.lastPage = snap;
       if (snap.elements.length === 0) throw new GuideError('I could not find any buttons on this page yet.');
       const req: GuideRequest = {
@@ -131,7 +131,7 @@ export class GuideSession {
   }
 
   async currentPage(): Promise<PageSnapshot> {
-    this.lastPage = await this.page.snapshot();
+    this.lastPage = clickableOnly(await this.page.snapshot());
     return this.lastPage;
   }
 
