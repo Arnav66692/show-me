@@ -55,8 +55,8 @@ async function toContent<T>(tabId: number, msg: ToContent): Promise<T> {
   try {
     return (await withTimeout(chrome.tabs.sendMessage(tabId, msg))) as T;
   } catch {
-    await chrome.scripting.executeScript({ target: { tabId }, files: ['content.js'] });
     try {
+      await withTimeout(chrome.scripting.executeScript({ target: { tabId }, files: ['content.js'] }));
       return (await withTimeout(chrome.tabs.sendMessage(tabId, msg))) as T;
     } catch {
       throw new GuideError('This page is still loading or stopped answering. Wait a moment and try again.');

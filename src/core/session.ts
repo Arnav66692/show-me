@@ -2,6 +2,18 @@ import { cloudCheck, GuideError, nextStep, type GuideModels, type GuideRequest }
 import { clickableOnly, type EscalationReason, type PageSnapshot, type Source, type Step } from './types';
 import { RecordingError } from './voice';
 
+const STEP_TIMEOUT_MS = 25000;
+
+export function withinTime<T>(work: Promise<T>, ms: number): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const timer = setTimeout(() => reject(new GuideError('This step is taking too long. Try again in a moment.')), ms);
+    work.then(
+      (v) => (clearTimeout(timer), resolve(v)),
+      (e) => (clearTimeout(timer), reject(e)),
+    );
+  });
+}
+
 export interface PageAdapter {
   snapshot: () => Promise<PageSnapshot>;
   point: (id: number, say: string, source: Source, rerouted?: boolean, label?: string) => Promise<void>;
@@ -78,7 +90,7 @@ export class GuideSession {
         exclude: [...this.rejected],
         forceCloud,
       };
-      const step = await nextStep(this.models, req);
+      const step = await withinTime(nextStep(this.models, req), STEP_TIMEOUT_MS);
       if (this.stopped || token !== this.token) return;
       if (step.finished) {
         this.view.status('');

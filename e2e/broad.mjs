@@ -87,7 +87,7 @@ const results = [];
 for (const [i, c] of cases.entries()) {
   if (only && !only.includes(i)) continue;
   let r = await runCase(c);
-  if (!r.pass && /busy/i.test(`${r.status} ${r.log}`)) {
+  if (!r.pass && /busy|too long/i.test(`${r.status} ${r.log}`)) {
     await sleep(30000);
     r = await runCase(c);
   }

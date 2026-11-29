@@ -30,3 +30,13 @@ describe('filler words', () => {
     expect(directTarget('show me the online services part', els)?.id).toBe(2);
   });
 });
+
+import { withinTime } from '../src/core/session';
+describe('step time limit', () => {
+  it('turns a stalled model call into a clear error', async () => {
+    await expect(withinTime(new Promise(() => undefined), 20)).rejects.toThrow('taking too long');
+  });
+  it('passes a fast answer through', async () => {
+    await expect(withinTime(Promise.resolve(7), 20)).resolves.toBe(7);
+  });
+});
