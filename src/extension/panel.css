@@ -36,7 +36,7 @@ ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; counter-r
 .meta-item svg, .done-line svg { width: 15px; height: 15px; flex: none; }
 .meta-item.cloud { color: var(--blue-deep); }
 .meta-item.agreed { color: var(--green); }
-footer { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; border-top: 1px solid var(--line); padding-top: 16px; }
+footer { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; border-top: 1px solid var(--line); padding-top: 16px; }
 footer div { display: grid; gap: 2px; }
 footer strong { font-size: 28px; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
 footer span { font-size: 13px; color: var(--muted); line-height: 1.3; }

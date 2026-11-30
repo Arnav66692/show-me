@@ -5,7 +5,7 @@ import { GuideSession, explain } from '../src/core/session';
 import { LogView } from '../src/core/logview';
 import { isConfigured } from '../src/config';
 import { deviceOnlyModels } from '../src/core/device-only';
-import type { GuideModels } from '../src/core/guide';
+import { redactPage, type GuideModels } from '../src/core/guide';
 import { warmUpDeviceModel } from '../src/core/warmup';
 import { openRelay, type RelayHandle } from '../src/core/relay-view';
 import { bindPushToTalk, isQuestion, Recorder, speak, stopSpeaking, transcribe } from '../src/core/voice';
@@ -48,7 +48,7 @@ widget.innerHTML = `
   <div class="relay" hidden></div>
   <p class="sm-status" role="status" aria-live="polite"></p>
   <ol class="sm-log"></ol>
-  <div class="sm-count"><div><strong class="sm-n-device">0</strong><span>picked on this laptop</span></div><div><strong class="sm-n-cloud">0</strong><span>picked in the cloud</span></div><div><strong>0</strong><span>screenshots uploaded</span></div></div>
+  <div class="sm-count"><div><strong class="sm-n-device">0</strong><span>picked on this laptop</span></div><div><strong class="sm-n-cloud">0</strong><span>picked in the cloud</span></div></div><p class="sm-hint">Only button names and short page text leave this laptop, never a screenshot.</p>
 </form>`;
 
 const q = <T extends HTMLElement>(sel: string) => widget.querySelector(sel) as T;
@@ -86,7 +86,7 @@ async function answer(question: string) {
   setStatus('Thinking on your laptop...');
   try {
     const snap = inPage.snapshot();
-    const reply = await ai.answerQuestion(answerPrompt(question, snap));
+    const reply = await ai.answerQuestion(answerPrompt(question, redactPage(snap)));
     const target = pointTarget(reply, snap.elements);
     inPage.setVoice('idle');
     setStatus(target ? `Showing you "${target.label}".` : reply.source === 'on_device' ? 'Answered on this laptop.' : 'Answered in the cloud.');

@@ -30,7 +30,7 @@
 #show-me .meta-item svg, #show-me .done-line svg { width: 14px; height: 14px; flex: none; }
 #show-me .meta-item.cloud { color: var(--blue-deep); }
 #show-me .meta-item.agreed { color: var(--green); }
-#show-me .sm-count { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; border-top: 1px solid var(--line); padding-top: 12px; }
+#show-me .sm-count { display: grid; grid-template-columns: repeat(2,1fr); gap: 8px; border-top: 1px solid var(--line); padding-top: 12px; }
 #show-me .sm-count div { display: grid; gap: 2px; }
 #show-me .sm-count strong { font-size: 24px; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
 #show-me .sm-count span { font-size: 12px; color: var(--muted); line-height: 1.3; }

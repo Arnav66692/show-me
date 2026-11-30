@@ -51,7 +51,7 @@ async function askCloud(models: GuideModels, req: GuideRequest, reason: Escalati
 async function checkFinished(models: GuideModels, req: GuideRequest): Promise<Step | null> {
   if (!models.localFinished || req.forceCloud || !mayBeFinished(req.page)) return null;
   const t0 = performance.now();
-  const reply = await models.localFinished(finishedPrompt(req.goal, req.page));
+  const reply = await models.localFinished(finishedPrompt(req.goal, redactPage(req.page)));
   const v = parseFinished(reply.text);
   if (!v?.finished) return null;
   return { finished: true, element: req.page.elements[0], say: v.say, source: reply.source, ms: Math.round(performance.now() - t0) };
@@ -70,7 +70,7 @@ async function pickStep(models: GuideModels, req: GuideRequest): Promise<Step> {
   const t0 = performance.now();
   if (req.forceCloud) return askCloud(models, req, req.forceCloud, t0);
 
-  const reply = await models.local(guidePrompt(req.goal, req.page, req.planStep, req.exclude));
+  const reply = await models.local(guidePrompt(req.goal, redactPage(req.page), req.planStep, req.exclude));
   const answer = parseAnswer(reply.text);
   if (reply.source === 'in_cloud') {
     const res = answer ? resolveAnswer(answer, req.page.elements, 0) : null;

@@ -10,18 +10,18 @@ Live practice site: https://show-me-hybrid.web.app
 
 ## How the hybrid split works
 
-Every model call goes through Firebase AI Logic (`firebase/ai`). When what you typed is the exact name of a button on the page, Show Me points at it without any model, and the badge says "Found by its name, no AI needed". Gemini Nano runs on the laptop through Chrome's built-in Prompt API. Gemini runs in the cloud when the device can't, or when the job needs the web.
+Every model call that reads the page goes through Firebase AI Logic (`firebase/ai`). Two small calls use Chrome's Prompt API directly: speech to text on the laptop, and a warm-up that loads Nano before the first step. When what you typed is the exact name of a button on the page, Show Me points at it without any model, and the badge says "Found by its name, no AI needed". Gemini Nano runs on the laptop through Chrome's built-in Prompt API. Gemini runs in the cloud when the device can't, or when the job needs the web.
 
 | Job | Where it runs | Why |
 |---|---|---|
-| Pick the next button on each screen | On device first (`PREFER_ON_DEVICE`) | Fast and free per step. The pick itself is made on the laptop. |
+| Pick the next button on each screen | On device first (`PREFER_ON_DEVICE`) | Fast, and the pick itself is made on the laptop. Only the quick check below goes to the cloud. |
 | Check each step | Cloud (`gemini-3.5-flash-lite`) | A second opinion on the redacted button list. It agrees, reroutes to a better button, or says the task is done. |
 | Unsure or mismatched picks | Cloud | When Nano is unsure, or its label does not match the list, the cloud decides. The badge says so. |
 | Plan a task from official instructions | Cloud (`gemini-3.8-flash` with Google Search grounding) | Grounding only exists in the cloud. |
 | Answer a question and point | On device first, cloud when nothing on the page fits | Short answers stay local. |
 | Turn speech into text | On device (Nano audio), cloud on failure | |
 
-On a real desktop Chrome with Gemini Nano, the full practice renewal took 10 steps. Nano picked all 9 clicks and fields on the laptop, the cloud check agreed, and the cloud never had to correct a step. The first step took 9.5 s while the model warmed up, and the rest took 1.3 to 1.8 s each. The record is in `e2e/nano-run.json`.
+On a real desktop Chrome with Gemini Nano, the full practice renewal took 10 steps. Nano picked all 9 clicks and fields on the laptop, and the cloud never had to take over a step. The first step took 9.5 s while the model warmed up, and the rest took 1.3 to 1.8 s each. The record is in `e2e/nano-run.json`.
 
 Each bubble shows a badge, "Answered on this laptop" or "Picked in the cloud", so you can always see which model made the call.
 
@@ -29,7 +29,7 @@ Before anything goes to the cloud, the page is reduced to a numbered list of but
 
 ## Firebase products
 
-- **AI Logic** for every model call, on device and in the cloud.
+- **AI Logic** for every model call that reads the page, on device and in the cloud.
 - **App Check** is enforced on the AI and database calls. The hosted site attests with reCAPTCHA Enterprise. The extension uses an App Check debug token in local development, because Chrome extensions cannot load reCAPTCHA.
 - **Firestore and anonymous Auth** carry the family relay. When you are stuck, one tap sends a redacted snapshot of the step. A family member opens the link on their phone, taps the right button, and the arrow on your screen flies there. Relays expire after 30 minutes. The rules in `firestore.rules` let only someone with the link read a relay, let it be answered once, and let only its owner delete it.
 - **Hosting** serves the practice site and the family page.

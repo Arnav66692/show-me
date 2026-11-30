@@ -2,7 +2,7 @@ import { guideModels, planTask, deviceModelStatus, NotConfiguredError, answerQue
 import { bindPushToTalk, isQuestion, Recorder, transcribe } from '../core/voice';
 import { answerPrompt, pointTarget } from '../core/prompts';
 import { directSay, directTarget } from '../core/direct';
-import { GuideError } from '../core/guide';
+import { GuideError, redactPage } from '../core/guide';
 import { explain, GuideSession, type PageAdapter } from '../core/session';
 import { LogView } from '../core/logview';
 import { warmUpDeviceModel } from '../core/warmup';
@@ -125,7 +125,7 @@ async function answer(question: string) {
   await toContent(tabId, { type: 'voice', state: 'processing' });
   setStatus('Thinking on your laptop...');
   const snap = await page.snapshot();
-  const reply = await answerQuestion(answerPrompt(question, snap));
+  const reply = await answerQuestion(answerPrompt(question, redactPage(snap)));
   const target = pointTarget(reply, snap.elements);
   await toContent(tabId, { type: 'voice', state: 'idle' });
   await toContent(tabId, { type: 'answer', id: target?.id ?? null, text: reply.answer, source: reply.source, label: target?.label });

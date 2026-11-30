@@ -94,7 +94,7 @@ export const guideModels: GuideModels = {
 };
 
 export async function planTask(goal: string, url: string): Promise<{ steps: string[]; source: Source }> {
-  const reply = await run(get().planner, planPrompt(goal, url));
+  const reply = await run(get().planner, planPrompt(goal, url.split(/[?#]/)[0]));
   return { steps: parsePlan(reply.text), source: reply.source };
 }
 
