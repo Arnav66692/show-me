@@ -1,0 +1,9 @@
+{
+  "what": "Second practice renewal in a real desktop Chrome with Gemini Nano, Nov 29 2026 PT, model warmed first. Steps driven by a script that clicks or fills whatever the arrow points at. Values copied from the panel log.",
+  "picked_on_device": 9,
+  "picked_in_cloud": 1,
+  "cloud_reroute": "Step 1: Nano picked Vehicle Registration (2.2 s), the cloud check moved the arrow to Registration services (1.3 s).",
+  "cloud_check_agreed_on_steps": [2, 3, 4, 5, 6, 7, 8],
+  "laptop_step_seconds": [2.2, 2.0, 2.5, 2.0, 2.1, 1.9, 2.8, 1.6, 2.0],
+  "finished": "All done shown on the review page"
+}

@@ -21,7 +21,7 @@ Every model call that reads the page goes through Firebase AI Logic (`firebase/a
 | Answer a question and point | On device first, cloud when nothing on the page fits | Short answers stay local. |
 | Turn speech into text | On device (Nano audio), cloud on failure | |
 
-On a real desktop Chrome with Gemini Nano, the full practice renewal took 10 steps. Nano picked all 9 clicks and fields on the laptop, and the cloud never had to take over a step. The first step took 9.5 s while the model warmed up, and the rest took 1.3 to 1.8 s each. The record is in `e2e/nano-run.json`.
+On a real desktop Chrome with Gemini Nano, the full practice renewal took 10 steps. Nano picked all 9 clicks and fields on the laptop, and the cloud never had to take over a step. The first step took 9.5 s while the model warmed up, and the rest took 1.3 to 1.8 s each. The record is in `e2e/nano-run.json`. A second run on Nov 29 (`e2e/nano-run-2.json`) shows the check doing its job: Nano's first pick was Vehicle Registration, the cloud moved the arrow to the more direct Registration services link, and Nano then made the next 8 picks on the laptop at 1.6 to 2.8 s each with the cloud agreeing.
 
 Each bubble shows a badge, "Answered on this laptop" or "Picked in the cloud", so you can always see which model made the call.
 
