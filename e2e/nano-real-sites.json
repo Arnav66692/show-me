@@ -1,0 +1,186 @@
+{
+ "date": "2026-11-30",
+ "what": "Gemini Nano first pick on real public sites. Page button lists captured by e2e/nano-snaps.mjs in the test browser (studentaid.gov and nih.gov blocked it and are excluded, question cases excluded). Each prompt then run through Gemini Nano in a real desktop Chrome by pilot/nano-run.ts, one fresh session per prompt. kept = resolveAnswer accepted it on device, otherwise the product hands that step to the cloud.",
+ "cases": 22,
+ "nano_right": 16,
+ "kept_on_device": 16,
+ "kept_and_right": 14,
+ "results": [
+  {
+   "say": "vehicle registration",
+   "nano_pick": "Renew Registration",
+   "right": false,
+   "kept_on_device": false,
+   "handoff_reason": "label_mismatch",
+   "ms": 15075
+  },
+  {
+   "say": "downloads",
+   "nano_pick": "Downloads",
+   "right": true,
+   "kept_on_device": true,
+   "handoff_reason": null,
+   "ms": 7041
+  },
+  {
+   "say": "download python",
+   "nano_pick": "Search This Site",
+   "right": false,
+   "kept_on_device": true,
+   "handoff_reason": null,
+   "ms": 6592
+  },
+  {
+   "say": "random article",
+   "nano_pick": "Wikipedia",
+   "right": false,
+   "kept_on_device": true,
+   "handoff_reason": null,
+   "ms": 7892
+  },
+  {
+   "say": "create an account",
+   "nano_pick": "Create account",
+   "right": true,
+   "kept_on_device": true,
+   "handoff_reason": null,
+   "ms": 6902
+  },
+  {
+   "say": "track my package",
+   "nano_pick": "Track a Package",
+   "right": true,
+   "kept_on_device": false,
+   "handoff_reason": "label_mismatch",
+   "ms": 5867
+  },
+  {
+   "say": "buy stamps",
+   "nano_pick": "Stamps & Supplies",
+   "right": true,
+   "kept_on_device": true,
+   "handoff_reason": null,
+   "ms": 5932
+  },
+  {
+   "say": "pay my taxes",
+   "nano_pick": "Search IRS tasks, forms, and answers",
+   "right": false,
+   "kept_on_device": false,
+   "handoff_reason": "label_mismatch",
+   "ms": 6741
+  },
+  {
+   "say": "replace my social security card",
+   "nano_pick": "Replace your card",
+   "right": true,
+   "kept_on_device": true,
+   "handoff_reason": null,
+   "ms": 6430
+  },
+  {
+   "say": "sign up for health insurance",
+   "nano_pick": "Apply for coverage",
+   "right": true,
+   "kept_on_device": true,
+   "handoff_reason": null,
+   "ms": 5007
+  },
+  {
+   "say": "see the forecast for San Diego",
+   "nano_pick": "Local forecast by \"City, St\" or ZIP code",
+   "right": true,
+   "kept_on_device": false,
+   "handoff_reason": "label_mismatch",
+   "ms": 6750
+  },
+  {
+   "say": "find a doctor near me",
+   "nano_pick": "Find care providers",
+   "right": true,
+   "kept_on_device": true,
+   "handoff_reason": null,
+   "ms": 5781
+  },
+  {
+   "say": "sign up",
+   "nano_pick": "GitHub on LinkedIn",
+   "right": false,
+   "kept_on_device": false,
+   "handoff_reason": "label_mismatch",
+   "ms": 6433
+  },
+  {
+   "say": "pricing",
+   "nano_pick": "Pricing",
+   "right": true,
+   "kept_on_device": true,
+   "handoff_reason": null,
+   "ms": 6441
+  },
+  {
+   "say": "find a national park",
+   "nano_pick": "Find a Park",
+   "right": true,
+   "kept_on_device": true,
+   "handoff_reason": null,
+   "ms": 6188
+  },
+  {
+   "say": "where can I learn about vaccines?",
+   "nano_pick": "Measles",
+   "right": false,
+   "kept_on_device": false,
+   "handoff_reason": null,
+   "ms": 6304
+  },
+  {
+   "say": "watch nasa live",
+   "nano_pick": "NASA Live",
+   "right": true,
+   "kept_on_device": true,
+   "handoff_reason": null,
+   "ms": 7047
+  },
+  {
+   "say": "search the docs",
+   "nano_pick": "Search the site",
+   "right": true,
+   "kept_on_device": true,
+   "handoff_reason": null,
+   "ms": 6616
+  },
+  {
+   "say": "iphone",
+   "nano_pick": "iPhone",
+   "right": true,
+   "kept_on_device": true,
+   "handoff_reason": null,
+   "ms": 5860
+  },
+  {
+   "say": "sport",
+   "nano_pick": "Sport",
+   "right": true,
+   "kept_on_device": true,
+   "handoff_reason": null,
+   "ms": 7408
+  },
+  {
+   "say": "post an ad",
+   "nano_pick": "post an ad",
+   "right": true,
+   "kept_on_device": true,
+   "handoff_reason": null,
+   "ms": 6509
+  },
+  {
+   "say": "book a train ticket",
+   "nano_pick": "From",
+   "right": true,
+   "kept_on_device": true,
+   "handoff_reason": null,
+   "ms": 4343
+  }
+ ]
+}
